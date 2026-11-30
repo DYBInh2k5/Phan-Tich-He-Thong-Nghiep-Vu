@@ -65,13 +65,21 @@ Trong buổi thực hành Tuần 12, sinh viên Võ Duy Bình đã trực tiếp
 
 ### 2. Hình ảnh minh chứng giao dịch thực tế do sinh viên thực hiện:
 
-#### Minh chứng 1: Đơn bán hàng `S00001` tự động áp dụng giá hợp đồng
-![Đơn bán hàng S00001](image/odoo_sales_order_s00001.png)
-*Hình 12.1: Đơn bán hàng B2B S00001 do Võ Duy Bình tạo lập — Hệ thống tự động áp đơn giá chiết khấu theo hợp đồng 65.000 ₫/ream và tính đúng thuế GTGT 10%.*
+#### Minh chứng 1: Bàn làm việc Odoo và các phân hệ của OfficePro Distribution
+![Odoo Dashboard Overview](image/Week12/odoo_dashboard_overview.png)
+*Hình 12.1: Giao diện Trung tâm điều hành 25 ứng dụng Odoo SaaS Enterprise của doanh nghiệp OfficePro Distribution Co., Ltd.*
 
-#### Minh chứng 2: Hóa đơn điện tử `INV/2026/00001` ghi sổ và thanh toán ngân hàng
-![Hóa đơn bán hàng INV/2026/00001](image/odoo_invoice_inv00001.png)
-*Hình 12.2: Hóa đơn bán lẻ INV/2026/00001 liên kết trực tiếp với SO và DO, đối soát 3 bên và đã khớp thanh toán Vietcombank (In Payment).*
+#### Minh chứng 2: Đơn bán hàng `S00001` tự động áp dụng giá hợp đồng
+![Đơn bán hàng S00001](image/Week12/odoo_sales_order_s00001.png)
+*Hình 12.2: Đơn bán hàng B2B S00001 do Võ Duy Bình tạo lập — Hệ thống tự động áp đơn giá chiết khấu theo hợp đồng 65.000 ₫/ream và tính đúng thuế GTGT 10%.*
+
+#### Minh chứng 3: Hóa đơn điện tử `INV/2026/00001` ghi sổ và đối soát thanh toán
+![Hóa đơn bán hàng INV/2026/00001](image/Week12/odoo_invoice_inv00001.png)
+*Hình 12.3: Hóa đơn bán lẻ INV/2026/00001 liên kết trực tiếp với SO và DO, đối soát 3 bên và đã khớp thanh toán Vietcombank (In Payment).*
+
+#### Minh chứng 4: Cảnh báo hạn mức tín dụng Credit Limit Warning trên báo giá `S00003` (Bằng chứng Gap Analysis)
+![Cảnh báo công nợ S00003](image/Week12/odoo_quotation_credit_hold_s00003.png)
+*Hình 12.4: Báo giá S00003 cho Công ty Hoàng Gia bị gắn cờ cảnh báo Credit Limit Warning khi khách nợ vượt 50 triệu và có hóa đơn quá hạn — Bằng chứng thực tế cho bài làm Exit Ticket.*
 
 ---
 

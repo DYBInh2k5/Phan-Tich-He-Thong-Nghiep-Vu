@@ -105,26 +105,39 @@ Nhóm 6 đã vận hành quy trình End-to-End hoàn chỉnh trên database đá
 | **Phiếu xuất kho** | `WH/OUT/00002` | Inventory | **Done** (Completed) | 50 Ream xuất từ `Aisle-02/Bin-04` | Kho đã Pick & Pack và xuất hàng thành công. |
 | **Hóa đơn GTGT** | `INV/2026/00001` | Invoicing | **In Payment** (Reconciled) | 3.575.000 ₫ (Khớp đối soát Vietcombank) | Đối soát 3 bên khớp 100% giữa SO - DO - INV. |
 | **Đơn mua bù tồn kho** | `P00001` | Purchase | **Purchase Order** (Confirmed) | 230 Ream ST-001 (13.156.000 ₫) | Tự động sinh từ Reordering Rule `RR/ST-001/01`. |
+| **Báo giá chặn nợ quá hạn** | `S00003` | Sales | **Quotation** (Credit Hold) | 8.250.000 ₫ (Khách nợ > 50 triệu) | Kích hoạt cảnh báo Credit Limit Warning (Minh chứng GAP-03). |
 
 ---
 
 ### 3.2. Hình ảnh minh chứng các giao dịch thực tế:
 
-#### Hình 1: Đơn bán hàng B2B `S00001` áp dụng tự động giá hợp đồng
-![Đơn bán hàng S00001](image/odoo_sales_order_s00001.png)
-*Hình 3.1: Đơn hàng S00001 bán cho Tập đoàn ABC — Hệ thống Odoo tự động nhận diện Bảng giá hợp đồng, áp dụng mức giá chiết khấu 65.000 ₫/ream và gắn Smart Buttons liên kết trực tiếp sang Phiếu xuất kho và Hóa đơn.*
+#### Hình 3.1: Trung tâm điều hành 25 ứng dụng Odoo của OfficePro Distribution Co., Ltd.
+![Odoo Dashboard Overview](image/Week12/odoo_dashboard_overview.png)
+*Hình 3.1: Màn hình Home Dashboard của doanh nghiệp OfficePro Distribution Co., Ltd. trên hệ thống Odoo SaaS Enterprise 18.0.*
 
-#### Hình 2: Phiếu xuất kho giao hàng `WH/OUT/00002` hoàn tất xuất kho
-![Phiếu xuất kho WH/OUT/00002](image/odoo_delivery_whout00002.png)
-*Hình 3.2: Phiếu giao hàng WH/OUT/00002 ở trạng thái Done — Toàn bộ 50 ream giấy đã được thủ kho xuất khỏi vị trí lưu kho Aisle-02/Bin-04, tự động trừ tồn kho On-hand tức thời.*
+#### Hình 3.2: Đơn bán hàng B2B `S00001` áp dụng tự động giá hợp đồng
+![Đơn bán hàng S00001](image/Week12/odoo_sales_order_s00001.png)
+*Hình 3.2: Đơn hàng S00001 bán cho Tập đoàn ABC — Hệ thống Odoo tự động nhận diện Bảng giá hợp đồng, áp dụng mức giá chiết khấu 65.000 ₫/ream và gắn Smart Buttons liên kết trực tiếp sang Phiếu xuất kho và Hóa đơn.*
 
-#### Hình 3: Hóa đơn GTGT bán lẻ `INV/2026/00001` đối soát 3 chiều và thanh toán
-![Hóa đơn bán lẻ INV/2026/00001](image/odoo_invoice_inv00001.png)
-*Hình 3.3: Hóa đơn điện tử INV/2026/00001 được sinh tự động từ đơn hàng và phiếu xuất, hiển thị trạng thái In Payment sau khi kế toán khớp lệnh đối soát qua tài khoản ngân hàng Vietcombank.*
+#### Hình 3.3: Phiếu xuất kho giao hàng `WH/OUT/00002` hoàn tất xuất kho
+![Phiếu xuất kho WH/OUT/00002](image/Week12/odoo_delivery_whout00002.png)
+*Hình 3.3: Phiếu giao hàng WH/OUT/00002 ở trạng thái Done — Toàn bộ 50 ream giấy đã được thủ kho xuất khỏi vị trí lưu kho Aisle-02/Bin-04, tự động trừ tồn kho On-hand tức thời.*
 
-#### Hình 4: Đơn mua hàng tự động bù kho `P00001` gửi Nhà cung cấp
-![Đơn mua hàng P00001](image/odoo_purchase_order_p00001.png)
-*Hình 3.4: Đơn mua hàng P00001 trị giá 13.156.000 ₫ gửi Nhà cung cấp Giấy Bến Cát được hệ thống tự động khởi tạo khi tồn kho kho chính chạm ngưỡng tối thiểu 100 ream.*
+#### Hình 3.4: Hóa đơn GTGT bán lẻ `INV/2026/00001` đối soát 3 chiều và thanh toán
+![Hóa đơn bán lẻ INV/2026/00001](image/Week12/odoo_invoice_inv00001.png)
+*Hình 3.4: Hóa đơn điện tử INV/2026/00001 được sinh tự động từ đơn hàng và phiếu xuất, hiển thị trạng thái In Payment sau khi kế toán khớp lệnh đối soát qua tài khoản ngân hàng Vietcombank.*
+
+#### Hình 3.5: Đơn mua hàng tự động bù kho `P00001` gửi Nhà cung cấp
+![Đơn mua hàng P00001](image/Week12/odoo_purchase_order_p00001.png)
+*Hình 3.5: Đơn mua hàng P00001 trị giá 13.156.000 ₫ gửi Nhà cung cấp Giấy Bến Cát được hệ thống tự động khởi tạo khi tồn kho kho chính chạm ngưỡng tối thiểu 100 ream.*
+
+#### Hình 3.6: Quản lý tồn kho thực tế và danh mục Master Data sản phẩm
+![Danh mục tồn kho sản phẩm](image/Week12/odoo_products_inventory.png)
+*Hình 3.6: Màn hình quản lý sản phẩm trong phân hệ Inventory — Hiển thị tồn kho On Hand thực tế của ST-001 (278 ream), ST-002 (149 ream), ST-003 (189 hộp), CB-001 (110 bộ).*
+
+#### Hình 3.7: Bằng chứng phân tích Gap — Cảnh báo hạn mức công nợ trên báo giá `S00003`
+![Cảnh báo công nợ S00003](image/Week12/odoo_quotation_credit_hold_s00003.png)
+*Hình 3.7: Báo giá S00003 cho Cty Hoàng Gia bị hệ thống kích hoạt cảnh báo Credit Limit Warning (Minh chứng GAP-03 trong Bảng phân tích khoảng trống ERP).*
 
 ---
 
