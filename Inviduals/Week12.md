@@ -1,92 +1,137 @@
 # FACULTY OF TECHNOLOGY — HOA SEN UNIVERSITY
 ## COURSE: BUSINESS SYSTEMS ANALYSIS (BSA) — ACADEMIC YEAR 2026–2027, SEMESTER 1
-### WEEK 12: INDIVIDUAL ASSIGNMENT & EXIT TICKET
+### WEEK 12: INDIVIDUAL ASSIGNMENT REPORT & EXIT TICKET
 **Topic:** TO-BE Validation & ERP Gap Analysis
 
 ---
 
-# BÁO CÁO KẾT QUẢ THỰC HÀNH CÁ NHÂN & PHIẾU EXIT TICKET (TUẦN 12)
+# INDIVIDUAL PRACTICE REPORT & EXIT TICKET (WEEK 12)
 
-* **Họ và tên sinh viên:** **Võ Duy Bình**
-* **Mã số sinh viên (MSSV):** **22301500**
-* **Lớp:** BA2631 — Semester 1 (2026–2027)
-* **Giảng viên hướng dẫn:** ThS. Nguyễn Thị Thanh Thanh
-* **Nhóm thực hiện:** Nhóm 6 (Scenario B: B2B Wholesale & Distribution — Office Supplies & Stationery)
-* **Doanh nghiệp mô phỏng:** Công ty TNHH Phân phối Văn phòng phẩm OfficePro (`OfficePro Distribution Co., Ltd.`)
-* **Vai trò trong nhóm:** **Nhóm trưởng (Team Leader) / Lead Business Analyst**
-* **Tài khoản Odoo cá nhân:** `Võ Duy Bình` (Email: `binh.vd22301500@sinhvien.hoasen.edu.vn` — Quyền: Administrator / Lead BA — Mã NV: `041223015001`)
-* **Hệ thống ERP thực nghiệm:** Odoo SaaS Enterprise 18.0 ([https://edu-officeprodistribution.odoo.com/odoo](https://edu-officeprodistribution.odoo.com/odoo))
-
----
-
-## 📌 PHẦN 1: EXIT TICKET (THEO YÊU CẦU SLIDE 20)
-
-### Câu hỏi Exit Ticket:
-> *"What is one difference between your TO-BE process and the Odoo workflow? Explain why this difference does or does not require customization."*  
-> *(Nêu một điểm khác biệt giữa quy trình TO-BE của nhóm bạn và luồng làm việc thực tế trên Odoo? Giải thích vì sao điểm khác biệt này CẦN hoặc KHÔNG CẦN phải lập trình tùy biến - Customization?)*
+* **Student Full Name:** **Vo Duy Binh**
+* **Student ID (MSSV):** **22301500**
+* **Class:** BA2631 — Semester 1 (2026–2027)
+* **Course Instructor:** MSc. Nguyen Thi Thanh Thanh
+* **Assigned Team:** Group 6 (Scenario B: B2B Wholesale & Distribution — Office Supplies & Stationery)
+* **Simulated Enterprise:** OfficePro Distribution Co., Ltd.
+* **Role in Project:** **Team Leader / Lead Business Analyst & Solutions Architect**
+* **Odoo User Account:** `Vo Duy Binh` (Email: `binh.vd22301500@sinhvien.hoasen.edu.vn` — Role: Administrator / System Admin / Lead BA — Badge ID: `041223015001`)
+* **ERP Validation Environment:** Odoo Enterprise Cloud SaaS v18.0 ([https://edu-officeprodistribution.odoo.com/odoo](https://edu-officeprodistribution.odoo.com/odoo))
+* **Submission Date:** November 30, 2026
 
 ---
 
-### Bài làm Exit Ticket của sinh viên Võ Duy Bình:
+## 📌 SECTION 1: INDIVIDUAL EXIT TICKET (PER SLIDE 20 GUIDELINES)
 
-#### 1. Điểm khác biệt cụ thể giữa quy trình TO-BE và luồng Odoo Standard (The Identified Difference):
-* **Thiết kế quy trình TO-BE của nhóm:**
-  Trong quy trình xử lý đơn hàng bán sỉ B2B (`BP1: B2B Order Fulfillment`), nhóm đặt ra quy tắc nghiệp vụ kiểm soát rủi ro công nợ **`BR-R03 (Strict Credit Limit Enforcement)`**: Khi nhân viên kinh doanh tạo đơn bán hàng cho khách hàng doanh nghiệp, nếu tổng dư nợ hiện tại cộng với giá trị đơn hàng mới vượt quá hạn mức tín dụng được cấp (ví dụ: 50.000.000 VNĐ) hoặc khách hàng có hóa đơn quá hạn > 30 ngày, hệ thống **bắt buộc phải khóa cứng đơn hàng (Hard Blocking / Credit Hold)**. Nhân viên kinh doanh tuyệt đối không thể tự bấm nút Xác nhận đơn hàng (`Confirm Order`) để ngăn chặn việc tuồn hàng cho khách nợ xấu.
-* **Luồng làm việc thực tế trên Odoo Standard:**
-  Khi cấu hình tính năng `Sales Credit Limit` mặc định trong phân hệ Bán hàng (Sales App) của Odoo Enterprise, khi nhân viên kinh doanh tạo báo giá cho khách hàng vượt hạn mức nợ (ví dụ: Khách hàng `Cty TNHH Hoàng Gia` với đơn `S00003`), hệ thống hiển thị một **thông báo cảnh báo màu cam/đỏ (Soft Warning Ribbon)** thông báo khách hàng đã vượt hạn mức. Tuy nhiên, nút **"Confirm"** trên giao diện vẫn có thể nhấp được (clickable) nếu nhân viên có quyền Sales User cơ bản, cho phép đơn hàng tiếp tục được chuyển sang trạng thái Sales Order nếu không có phân quyền bổ sung.
-
-#### 2. Phân tích: Điểm khác biệt này KHÔNG CẦN phải lập trình tùy biến (Does NOT Require Customization):
-Dựa trên nguyên tắc cốt lõi của bài học Tuần 12: *"A difference between the design and the system does not automatically mean the software must be customized"*, sinh viên kết luận điểm khác biệt này **hoàn toàn KHÔNG CẦN lập trình viết code Python (Customization)**, vì các lý do sau:
-
-1. **Áp dụng Tái thiết kế quy trình kết hợp Phân quyền (Process Reengineering & Role Authorization):**
-   * Thay vì can thiệp vào mã nguồn Odoo để khóa nút Confirm (vốn tốn chi phí phát triển và gây khó khăn khi nâng cấp hệ thống Odoo sau này), doanh nghiệp điều chỉnh quy trình quản lý:
-   * **Cấu hình phân quyền (Role/Permission):** Thiết lập phân quyền hai cấp: Nhân viên kinh doanh thông thường (`Sales / User: Own Documents Only`) chỉ có quyền tạo Báo giá (`Quotation`). Chỉ có **Trưởng phòng Kinh doanh (Sales Manager)** hoặc **Kế toán trưởng (Billing Officer)** mới có quyền nhấn `Confirm` các đơn hàng bị gắn cờ cảnh báo nợ.
-   * Đây là một giải pháp giải quyết khoảng trống theo nhóm **Process Gap & Role/Permission Gap** chuẩn mực, vừa đáp ứng 100% mục tiêu kiểm soát rủi ro tài chính của doanh nghiệp, vừa giữ cho hệ thống Odoo nguyên bản (Pure Standard Out-of-the-box).
-
-2. **Tận dụng công cụ cấu hình không cần code (No-Code Automated Actions):**
-   * Trên Odoo Studio / Automated Actions sẵn có, người quản trị có thể dễ dàng thiết lập một Trigger: *"Khi đơn hàng có trường Credit Limit Exceeded = True, chuyển đơn hàng sang trạng thái chờ duyệt (Waiting Approval) và gửi thông báo qua Discuss/Email đến Giám đốc Tài chính"*.
-   * Do đó, việc đòi hỏi lập trình code mới là không hợp lý và vi phạm nguyên tắc *"Customization comes last, not first"*.
+### Exit Ticket Question:
+> *"What is one difference between your TO-BE process and the Odoo workflow? Explain why this difference does or does not require customization."*
 
 ---
 
-## 📌 PHẦN 2: MINH CHỨNG THỰC THI GIAO DỊCH CÁ NHÂN TRÊN ODOO (INDIVIDUAL VALIDATION EVIDENCE)
+### Detailed Answer & Critical Analysis by Vo Duy Binh:
 
-Trong buổi thực hành Tuần 12, sinh viên Võ Duy Bình đã trực tiếp vận hành luồng giao dịch bán hàng B2B trên database thực tế của nhóm:
+#### 1. The Identified Difference Between Designed TO-BE Process and Odoo Workflow:
+* **Designed TO-BE Process Requirement:**
+  In the B2B Order Fulfillment process (`BP1: B2B Order Fulfillment`), the enterprise established Core Business Rule **`BR-R03 (Strict Credit Limit Enforcement)`**:
+  When a sales representative drafts a sales order for a corporate account, if the customer's total outstanding balance plus the new order amount exceeds their granted credit ceiling (e.g., **50,000,000 VND**) or if the customer has unpaid invoices overdue by more than 30 days, the system **must strictly enforce a Hard Blocking / Credit Hold state**. The standard sales representative must be physically barred from clicking the **"Confirm"** button to eliminate unauthorized shipment releases to high-risk debtors.
+* **Actual Standard Odoo Workflow Behavior:**
+  In the standard Odoo Enterprise Sales application with the default `Sales Credit Limit` feature enabled, when a quotation is generated for an over-limit customer (such as `Cong ty TNHH Giay & Bao Bi Hoang Gia` under Quotation `S00003`), Odoo displays an amber/red informational ribbon banner (**Soft Warning**). However, the **"Confirm"** button remains active and clickable for general sales users, allowing the order to transition into a confirmed Sales Order unless restricted by specialized permission groups.
 
-### 1. Bảng tóm tắt giao dịch cá nhân thực hiện:
+```mermaid
+flowchart TD
+    subgraph TO_BE["Designed TO-BE Process (Strict Rule)"]
+        A1["Create B2B Quotation"] --> B1{"Credit Limit > 50M VND\nOR Overdue > 30 Days?"}
+        B1 -- "Yes" --> C1["SYSTEM HARD BLOCK\n(Confirm Button Disabled)"]
+        C1 --> D1["Escalate to Finance Director for Review"]
+        B1 -- "No" --> E1["Standard Order Confirmation"]
+    end
 
-| Mã chứng từ | Phân hệ Odoo | Hành vi nghiệp vụ được xác thực | Trạng thái ghi nhận | Kết quả đối chiếu với TO-BE |
+    subgraph ODOO_STD["Standard Odoo Out-of-the-Box Behavior"]
+        A2["Create Quotation S00003"] --> B2["Odoo Triggers Warning Ribbon\n(Soft Alert Banner)"]
+        B2 --> C2{"Is Confirm Button Clickable?"}
+        C2 -- "Yes (Standard User)" --> D2["Order Confirmed into Sales Order\n(Risk of Bad Debt Leakage)"]
+    end
+
+    style C1 fill:#fee2e2,stroke:#ef4444,stroke-width:2px;
+    style B2 fill:#fef3c7,stroke:#f59e0b,stroke-width:2px;
+```
+
+#### 2. Evaluation: Why This Difference Does NOT Require Software Customization:
+Following the guiding principle of Week 12: *"A difference between the design and the system does not automatically mean the software must be customized"*, this gap **does NOT require custom Python code development (Customization)** due to the following business and architectural reasons:
+
+1. **Resolution via Process Reengineering & Role-Based Permissions (BPR & Role/Permission Gap):**
+   * Instead of spending developer resources modifying the underlying core codebase (which increases maintenance overhead and breaks future Odoo SaaS version upgrades), the organization adjusts the administrative workflow:
+   * **Two-Tier Approval Hierarchy:** Standard sales representatives (`Sales / User: Own Documents Only`) are only granted permission to create Quotations (`Draft`). If a quotation triggers the Credit Limit Warning, only users in the **Sales Manager** or **Finance Director / Billing Officer** role possess the security credentials to confirm the order.
+   * This aligns with the Business Process Reengineering principle: adapting the human approval procedure to standard ERP governance while fully satisfying the business risk objective.
+
+2. **Zero-Code Automated Actions (Configuration over Code):**
+   * Using native Odoo Studio / Automated Actions, an administrator can configure a trigger: *"When `credit_limit_exceeded = True`, assign the state to `Waiting for Manager Approval` and notify the Financial Controller"*.
+   * Hence, expensive custom code is unjustified, honoring the principle: *"Customization comes last, not first"*.
+
+---
+
+## 📌 SECTION 2: INDIVIDUAL WORKFLOW DEMONSTRATION & EVIDENCE
+
+During the Week 12 validation workshop, student Vo Duy Binh directly executed, verified, and audited the core Order-to-Cash B2B workflow on the team's live cloud database:
+
+### 1. Summary of Individual Transactions Executed on Odoo:
+
+| Record Reference | Odoo Module | Business Interaction Validated | System Status | Alignment with TO-BE Requirement |
 | :---: | :---: | :--- | :---: | :---: |
-| **`S00001`** | Sales | Tạo Báo giá B2B cho Tập đoàn ABC với 50 ream `ST-001`. Tự động áp dụng Bảng giá hợp đồng `CTR-2026-001` (đơn giá 65.000 ₫ thay vì 75.000 ₫). | **Sales Order** | **Trùng khớp 100%** với quy tắc `BR-R01` trong TO-BE. |
-| **`INV/2026/00001`** | Invoicing | Xuất hóa đơn GTGT điện tử từ đơn hàng `S00001` và phiếu xuất `WH/OUT/00002`. Đối chiếu 3 bên (3-Way Match) và hạch toán thanh toán qua Vietcombank. | **In Payment** | **Trùng khớp 100%** với quy tắc `BR-R04` (Khớp 3 bên tự động). |
-| **`S00003`** | Sales | Tạo báo giá bán hàng cho khách nợ xấu (Cty TNHH Hoàng Gia) có tổng dư nợ vượt hạn mức 50.000.000 VNĐ. Hệ thống kích hoạt cảnh báo Credit Limit Warning. | **Quotation (Hold)** | **Phát hiện Gap nghiệp vụ** (Soft Warning vs Hard Lock). |
+| **`S00001`** | Sales | Generated B2B Quotation for *Tap doan ABC* for 50 reams `ST-001`. The system automatically matched contract price rule `CTR-2026-001` (65,000 VND instead of 75,000 VND). | **Sales Order** (Confirmed) | **100% Match** with Business Rule `BR-R01` (Automated Contract Pricing). |
+| **`INV/2026/00001`** | Invoicing | Generated customer VAT e-Invoice linked 1-to-1 with SO `S00001` and picking slip `WH/OUT/00002`. Completed 3-way matching and bank reconciliation via Vietcombank. | **In Payment** (Reconciled) | **100% Match** with Rule `BR-R04` (Automated 3-Way Matching). |
+| **`S00003`** | Sales | Created quotation for *Cong ty TNHH Giay & Bao Bi Hoang Gia* exceeding credit limit of 50M VND. Observed system credit warning ribbon. | **Quotation** (Credit Alert) | **Empirical Proof for Gap Analysis** (Identified Soft vs Hard Hold gap). |
 
 ---
 
-### 2. Hình ảnh minh chứng giao dịch thực tế do sinh viên thực hiện:
+### 2. Individual Workflow Interaction Sequence:
 
-#### Minh chứng 1: Bàn làm việc Odoo và các phân hệ của OfficePro Distribution
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Binh as Vo Duy Binh (Lead BA)
+    participant Sales as Odoo Sales Module
+    participant Price as Contract Pricelist Engine
+    participant Wh as Warehouse (WH/OUT/00002)
+    participant Inv as Odoo Invoicing (INV/2026/00001)
+
+    Binh->>Sales: Create Quotation S00001 for Tap doan ABC (50 Reams ST-001)
+    Sales->>Price: Fetch contract price rule (CTR-2026-001)
+    Price-->>Sales: Apply fixed price 65,000 VND & VAT 10%
+    Binh->>Sales: Confirm Order -> Status: Sales Order
+    Sales->>Wh: Auto-generate Delivery Order WH/OUT/00002
+    Wh-->>Sales: Validate delivery (Pick & Pack Done: 50 reams)
+    Sales->>Inv: Generate invoice from delivered quantities
+    Inv-->>Binh: Invoice INV/2026/00001 posted & reconciled (In Payment via VCB)
+```
+
+---
+
+### 3. Visual Photographic Evidence Captured from Live Odoo Instance:
+
+#### Evidence 1: Home Dashboard & Enterprise Application Ecosystem
 ![Odoo Dashboard Overview](image/Week12/odoo_dashboard_overview.png)
-*Hình 12.1: Giao diện Trung tâm điều hành 25 ứng dụng Odoo SaaS Enterprise của doanh nghiệp OfficePro Distribution Co., Ltd.*
+*Figure 12.1: Main ERP operations dashboard for OfficePro Distribution Co., Ltd. running 25 integrated enterprise applications.*
 
-#### Minh chứng 2: Đơn bán hàng `S00001` tự động áp dụng giá hợp đồng
-![Đơn bán hàng S00001](image/Week12/odoo_sales_order_s00001.png)
-*Hình 12.2: Đơn bán hàng B2B S00001 do Võ Duy Bình tạo lập — Hệ thống tự động áp đơn giá chiết khấu theo hợp đồng 65.000 ₫/ream và tính đúng thuế GTGT 10%.*
+#### Evidence 2: B2B Sales Order `S00001` with Automated Contract Price Application
+![Sales Order S00001](image/Week12/odoo_sales_order_s00001.png)
+*Figure 12.2: Sales Order S00001 created by Vo Duy Binh — Demonstrating automated contract pricing of 65,000 VND/ream, VAT 10%, and active smart buttons to Delivery and Invoices.*
 
-#### Minh chứng 3: Hóa đơn điện tử `INV/2026/00001` ghi sổ và đối soát thanh toán
-![Hóa đơn bán hàng INV/2026/00001](image/Week12/odoo_invoice_inv00001.png)
-*Hình 12.3: Hóa đơn bán lẻ INV/2026/00001 liên kết trực tiếp với SO và DO, đối soát 3 bên và đã khớp thanh toán Vietcombank (In Payment).*
+#### Evidence 3: Customer VAT Invoice `INV/2026/00001` with 3-Way Matching & Bank Reconciliation
+![Customer Invoice INV/2026/00001](image/Week12/odoo_invoice_inv00001.png)
+*Figure 12.3: Posted electronic invoice INV/2026/00001 tied directly to SO S00001 and Delivery WH/OUT/00002, verified in "In Payment" status via Vietcombank.*
 
-#### Minh chứng 4: Cảnh báo hạn mức tín dụng Credit Limit Warning trên báo giá `S00003` (Bằng chứng Gap Analysis)
-![Cảnh báo công nợ S00003](image/Week12/odoo_quotation_credit_hold_s00003.png)
-*Hình 12.4: Báo giá S00003 cho Công ty Hoàng Gia bị gắn cờ cảnh báo Credit Limit Warning khi khách nợ vượt 50 triệu và có hóa đơn quá hạn — Bằng chứng thực tế cho bài làm Exit Ticket.*
-
----
-
-## 📌 PHẦN 3: BÀI HỌC KINH NGHIỆM CÁ NHÂN (PERSONAL LESSON LEARNED)
-
-1. **Tư duy của một Business Analyst hiện đại:** Khi triển khai ERP, BA không phải là người "ép" phần mềm phải làm giống 100% từng thói quen cũ của doanh nghiệp. Vai trò quan trọng nhất của BA là phân tích bản chất nhu cầu nghiệp vụ (Business Need) và hướng dẫn doanh nghiệp tận dụng các Best Practices có sẵn của ERP để tinh gọn quy trình (Business Process Reengineering).
-2. **Kỹ năng phân loại Gap:** Việc phân biệt rõ giữa 6 loại khoảng trống (Configuration, Process, Functional, Data, Role/Permission, Integration) giúp BA đưa ra đề xuất chính xác, tránh việc đội ngũ kỹ thuật lao vào viết code tùy biến tốn kém hàng trăm triệu đồng trong khi chỉ cần thay đổi quy trình nội bộ hoặc cấu hình thêm phân quyền là giải quyết xong vấn đề.
+#### Evidence 4: Empirical Proof for Exit Ticket — Credit Limit Warning on Quotation `S00003`
+![Quotation Credit Hold S00003](image/Week12/odoo_quotation_credit_hold_s00003.png)
+*Figure 12.4: Quotation S00003 for Hoang Gia Paper Co. flagged with an amber Credit Limit Warning ribbon due to debt exceeding 50M VND — Real-world evidence for the Gap Analysis.*
 
 ---
-*Báo cáo được hoàn thành và nộp đúng hạn vào ngày 30/11/2026 bởi sinh viên Võ Duy Bình (MSSV: 22301500).*
+
+## 📌 SECTION 3: INDIVIDUAL REFLECTION & LESSONS LEARNED
+
+1. **Shift from "Feature-Driven" to "Value-Driven" Business Analysis:**  
+   As an aspiring Business Analyst, this validation session taught me that evaluating an ERP system is not about checking off feature lists. It is about assessing how seamlessly the ERP enables end-to-end business outcomes. When software behavior diverges from initial process sketches, a BA must first ask whether the process should adapt to proven industry Best Practices before jumping to customization.
+2. **Mastery of the Six ERP Gap Categories:**  
+   Understanding the distinctions between Configuration, Process, Functional, Data, Role/Permission, and Integration gaps prevents costly organizational mistakes. Over 80% of perceived system flaws can be solved through configuration or workflow reengineering, preserving the integrity of standard enterprise software.
+
+---
+*Report compiled and submitted for BSA Week 12 by student Vo Duy Binh (Student ID: 22301500).*

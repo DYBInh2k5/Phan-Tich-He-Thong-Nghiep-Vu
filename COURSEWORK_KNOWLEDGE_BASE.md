@@ -2,7 +2,7 @@
 ## BUSINESS SYSTEMS ANALYSIS (BSA) — MASTER COURSEWORK & EXERCISES KNOWLEDGE BASE
 
 > 🔄 **AUTOMATED SYNCHRONIZATION STATUS: ACTIVE**  
-> **Last Auto-Updated:** `2026-11-30 03:21:33 (UTC)`  
+> **Last Auto-Updated:** `2026-11-30 03:46:21 (UTC)`  
 > **Sync Engine:** `scripts/auto_update_knowledge.js`  
 > **Target Tracking:** All Lecture Slides, Individual Deliverables, Group Submissions, and Project Phase 1/2 Artifacts.  
 > *Note: This file is dynamically re-compiled whenever new slides, assignments, or project files are committed or saved.*
@@ -75,7 +75,7 @@ Bảng thống kê trạng thái các tệp tin bài học và bài tập hiện
 | [`Week10.md`](file:///D:/HSU/2631Semester 1(2026-2027)/BA/Inviduals/Week10.md) | ✅ Completed (59.8 KB) | Individual Task Focus (from Lecture Slide Deck WEEK 10: USE CASE MODELING); INDIVIDUAL DELIVERABLE WEEK 10 — VÕ DUY BÌNH (ID: 22301500) |
 | [`Week11 odoo.md`](file:///D:/HSU/2631Semester 1(2026-2027)/BA/Inviduals/Week11 odoo.md) | ✅ Completed (9.7 KB) | BÁO CÁO KẾT QUẢ THỰC HÀNH CÁ NHÂN TRÊN ODOO ERP (TUẦN 11); 1. Bảng Tổng hợp Giao dịch Cá nhân Thực hiện trên Odoo (Personal Transaction Record References) |
 | [`Week11.md`](file:///D:/HSU/2631Semester 1(2026-2027)/BA/Inviduals/Week11.md) | ✅ Completed (83.8 KB) | HƯỚNG DẪN THỰC HÀNH & KỊCH BẢN DEMO ODOO ERP TUẦN 11; DỰA TRÊN MÔ HÌNH USE CASE & YÊU CẦU CHỨC NĂNG (TUẦN 10) |
-| [`Week12.md`](file:///D:/HSU/2631Semester 1(2026-2027)/BA/Inviduals/Week12.md) | ✅ Completed (9.4 KB) | FACULTY OF TECHNOLOGY — HOA SEN UNIVERSITY; COURSE: BUSINESS SYSTEMS ANALYSIS (BSA) — ACADEMIC YEAR 2026–2027, SEMESTER 1 |
+| [`Week12.md`](file:///D:/HSU/2631Semester 1(2026-2027)/BA/Inviduals/Week12.md) | ✅ Completed (9.6 KB) | FACULTY OF TECHNOLOGY — HOA SEN UNIVERSITY; COURSE: BUSINESS SYSTEMS ANALYSIS (BSA) — ACADEMIC YEAR 2026–2027, SEMESTER 1 |
 | [`Week13.md`](file:///D:/HSU/2631Semester 1(2026-2027)/BA/Inviduals/Week13.md) | ⏳ Template (0 B) | Pending |
 | [`Week14.md`](file:///D:/HSU/2631Semester 1(2026-2027)/BA/Inviduals/Week14.md) | ⏳ Template (0 B) | Pending |
 | [`Week15.md`](file:///D:/HSU/2631Semester 1(2026-2027)/BA/Inviduals/Week15.md) | ⏳ Template (0 B) | Pending |
@@ -96,7 +96,7 @@ Bảng thống kê trạng thái các tệp tin bài học và bài tập hiện
 | [`Week10.md`](file:///D:/HSU/2631Semester 1(2026-2027)/BA/Group/Week10.md) | ✅ Completed (37.0 KB) | Objective; Group Requirements |
 | [`Week11 odoo.md`](file:///D:/HSU/2631Semester 1(2026-2027)/BA/Group/Week11 odoo.md) | ✅ Completed (21.0 KB) | BÁO CÁO KẾT QUẢ THỰC HÀNH ODOO ERP (TUẦN 11) - BÀI LÀM NHÓM; 1. Database Readiness (Đánh giá mức độ sẵn sàng của Cơ sở dữ liệu) |
 | [`Week11.md`](file:///D:/HSU/2631Semester 1(2026-2027)/BA/Group/Week11.md) | ✅ Completed (26.1 KB) | BÁO CÁO THỰC HÀNH & KỊCH BẢN VẬN HÀNH ODOO ERP CLOUD — NHÓM 6 (TUẦN 11); HIỆN THỰC HÓA MÔ HÌNH ENTERPRISE USE CASE & YÊU CẦU CHỨC NĂNG (TUẦN 10) LÊN ODOO ERP |
-| [`Week12.md`](file:///D:/HSU/2631Semester 1(2026-2027)/BA/Group/Week12.md) | ✅ Completed (22.9 KB) | FACULTY OF TECHNOLOGY — HOA SEN UNIVERSITY; COURSE: BUSINESS SYSTEMS ANALYSIS (BSA) — ACADEMIC YEAR 2026–2027, SEMESTER 1 |
+| [`Week12.md`](file:///D:/HSU/2631Semester 1(2026-2027)/BA/Group/Week12.md) | ✅ Completed (21.3 KB) | FACULTY OF TECHNOLOGY — HOA SEN UNIVERSITY; COURSE: BUSINESS SYSTEMS ANALYSIS (BSA) — ACADEMIC YEAR 2026–2027, SEMESTER 1 |
 | [`Week13.md`](file:///D:/HSU/2631Semester 1(2026-2027)/BA/Group/Week13.md) | ⏳ Template (0 B) | Pending |
 | [`Week14.md`](file:///D:/HSU/2631Semester 1(2026-2027)/BA/Group/Week14.md) | ⏳ Template (0 B) | Pending |
 | [`Week15.md`](file:///D:/HSU/2631Semester 1(2026-2027)/BA/Group/Week15.md) | ⏳ Template (0 B) | Pending |

@@ -5,190 +5,262 @@
 
 ---
 
-# BÁO CÁO KẾT QUẢ THỰC HÀNH NHÓM (TUẦN 12)
-## XÁC THỰC QUY TRÌNH TO-BE & PHÂN TÍCH KHOẢNG TRỐNG HỆ THỐNG ERP ODOO
+# GROUP ASSIGNMENT REPORT (WEEK 12)
+## TO-BE PROCESS VALIDATION & ERP GAP ANALYSIS ON ODOO ENTERPRISE
 
-* **Môn học:** Business Systems Analysis (BSA) — Mã môn: 2631
-* **Giảng viên hướng dẫn:** ThS. Nguyễn Thị Thanh Thanh
-* **Nhóm thực hiện:** **Nhóm 6**
-* **Kịch bản doanh nghiệp:** Scenario B — B2B Wholesale & Distribution (Office Supplies & Stationery)
-* **Doanh nghiệp mô phỏng:** Công ty TNHH Phân phối Văn phòng phẩm OfficePro (`OfficePro Distribution Co., Ltd.`)
-* **Thành viên nhóm:**
-  1. **Võ Duy Bình (MSSV: 22301500)** — Nhóm trưởng / Lead BA & Solutions Architect
-  2. **Phạm Nguyễn Gia Thuận (MSSV: 22204631)** — QA Specialist & Inventory/Operations Analyst
-* **Hệ thống ERP thực nghiệm:** Odoo Enterprise Cloud SaaS v18.0 ([https://edu-officeprodistribution.odoo.com/odoo](https://edu-officeprodistribution.odoo.com/odoo))
-* **Thời gian thực hiện:** Ngày 30 tháng 11 năm 2026
-
----
-
-## 1. SELECTED USE CASES FOR VALIDATION (LỰA CHỌN USE CASES ĐỂ XÁC THỰC)
-
-Theo hướng dẫn tại Slide 5, nhóm lựa chọn **03 Use Cases cốt lõi** gắn liền với hoạt động kinh doanh sống còn của OfficePro, có các yêu cầu nghiệp vụ rõ ràng và tương tác trực tiếp với các phân hệ Odoo trên database thực tế:
-
-```
-+---------------------------------------------------------------------------------------------------+
-|                                 CORE BUSINESS USE CASES (NHÓM 6)                                  |
-+----------------------------------+----------------------------------+-----------------------------+
-| UC-01: B2B Contract Sales Order | UC-02: Available-to-Promise &    | UC-03: 3-Way Matching &     |
-| (Tạo & Xác nhận Đơn bán B2B)     | Warehouse Delivery Fulfillment   | Electronic Invoicing        |
-| -> App: Sales                    | -> App: Inventory                | -> App: Invoicing           |
-+----------------------------------+----------------------------------+-----------------------------+
-```
-
-### Chi tiết 03 Use Cases được lựa chọn:
-
-#### 1.1. Use Case 1 (`UC-01`): Tạo và Xác nhận Đơn bán hàng B2B theo Hợp đồng khung (Create and Confirm B2B Sales Order with Contract Pricing)
-* **Mục tiêu nghiệp vụ (Business Goal):** Loại bỏ hoàn toàn tỷ lệ sai lệch đơn giá hợp đồng 5–8% trên bảng tính Excel thủ công, bảo vệ biên lợi nhuận và ngăn chặn thất thoát ~50 triệu VNĐ/tháng.
-* **Tác nhân chính (Primary Actor):** Nhân viên Kinh doanh (Sales Staff / B2B Account Manager).
-* **Quy trình nghiệp vụ liên quan:** `BP1: B2B Order Fulfillment` (Xử lý đơn hàng B2B).
-* **Hoạt động TO-BE liên quan:**
-  1. Tiếp nhận đơn đặt hàng từ khách hàng doanh nghiệp qua Cổng thông tin/Email.
-  2. Tạo Báo giá B2B trên hệ thống, chọn khách hàng đã ký hợp đồng khung.
-  3. Hệ thống tự động kích hoạt Bảng giá Hợp đồng (`Pricelist`), tự động tính chiết khấu và kiểm tra hạn mức công nợ (`Credit Limit`).
-  4. Xác nhận Báo giá thành Đơn bán hàng chính thức (`Sales Order`).
-* **Kết quả kỳ vọng (Expected Business Outcome):** Đơn bán hàng được tạo với đơn giá chiết khấu chuẩn xác 100% theo hợp đồng, tự động khóa không cho nhân viên tự ý chỉnh sửa giá tùy tiện.
-
-#### 1.2. Use Case 2 (`UC-02`): Kiểm tra Khả năng Cung ứng và Xuất kho Giao hàng (Check Product Availability & Process Delivery Order)
-* **Mục tiêu nghiệp vụ (Business Goal):** Ngăn chặn triệt để tình trạng đứt hàng sau khi đã cam kết giao (Post-confirmation stockout: 3–4 vụ/tuần), rút ngắn thời gian chuẩn bị hàng từ 24–48 giờ xuống dưới 2 giờ.
-* **Tác nhân chính (Primary Actor):** Nhân viên Thủ kho / Điều phối kho (Warehouse Staff / Inventory Controller).
-* **Quy trình nghiệp vụ liên quan:** `BP1: B2B Order Fulfillment` & `BP3: Real-Time Inventory Control`.
-* **Hoạt động TO-BE liên quan:**
-  1. Kiểm tra tồn kho khả dụng thời gian thực (`Available-to-Promise - ATP`) trước khi cam kết ngày giao.
-  2. Tiếp nhận Phiếu xuất kho giao hàng (`Delivery Order`) tự động sinh từ đơn bán hàng đã duyệt.
-  3. Thực hiện Pick & Pack tại các vị trí kệ chính xác (`Aisle-02/Bin-04`) bằng mã vạch Barcode.
-  4. Xác nhận xuất kho giao hàng (`Validate Delivery`), tự động trừ số lượng tồn kho vật lý (`On Hand`).
-* **Kết quả kỳ vọng (Expected Business Outcome):** Hàng hóa được giao đúng tiến độ, số lượng tồn kho thực tế và dự báo được đồng bộ tức thời trên toàn hệ thống.
-
-#### 1.3. Use Case 3 (`UC-03`): Đối soát 3 Bên và Phát hành Hóa đơn VAT Điện tử (3-Way Matching & Electronic Invoicing)
-* **Mục tiêu nghiệp vụ (Business Goal):** Xóa bỏ 15–20 giờ làm việc thủ công mỗi tuần của phòng Kế toán trong việc đối chiếu giấy tờ, đảm bảo hóa đơn phát hành khớp đúng 100% với số lượng thực giao và điều khoản thanh toán Net 30.
-* **Tác nhân chính (Primary Actor):** Kế toán viên Công nợ (Accounts Receivable Accountant).
-* **Quy trình nghiệp vụ liên quan:** `BP1: B2B Order Fulfillment` (Giai đoạn Kế toán & Tài chính).
-* **Hoạt động TO-BE liên quan:**
-  1. Nhận thông báo xuất kho hoàn tất từ phân hệ Kho vận.
-  2. Tạo Hóa đơn GTGT điện tử từ Đơn bán hàng (`Create Invoice based on Delivered Quantities`).
-  3. Hệ thống thực hiện cơ chế đối soát 3 chiều tự động giữa SO - Phiếu xuất kho (DO) - Hóa đơn (INV).
-  4. Ghi sổ hóa đơn (`Post Invoice`), tự động theo dõi hạn nợ 30 ngày (`Net 30`) và khớp thanh toán ngân hàng.
-* **Kết quả kỳ vọng (Expected Business Outcome):** Hóa đơn điện tử hợp lệ được phát hành ngay lập tức sau khi giao hàng, giảm thời gian thu hồi công nợ quá hạn.
+* **Course Title:** Business Systems Analysis (BSA) — Course Code: 2631
+* **Course Instructor:** MSc. Nguyen Thi Thanh Thanh
+* **Assigned Team:** **Group 6**
+* **Project Domain / Scenario:** Scenario B — B2B Wholesale & Distribution (Office Supplies & Stationery)
+* **Simulated Enterprise:** OfficePro Distribution Co., Ltd.
+* **Team Members & Contribution:**
+  1. **Vo Duy Binh (Student ID: 22301500)** — Team Leader / Lead Business Analyst & Solutions Architect (50%)
+  2. **Pham Nguyen Gia Thuan (Student ID: 22204631)** — QA Specialist & Inventory/Operations Analyst (50%)
+* **ERP Validation Environment:** Odoo Enterprise Cloud SaaS v18.0 ([https://edu-officeprodistribution.odoo.com/odoo](https://edu-officeprodistribution.odoo.com/odoo))
+* **Submission Date:** November 30, 2026
 
 ---
 
-## 2. TO-BE TO ODOO WORKFLOW MAPPING (ÁNH XẠ HOẠT ĐỘNG TO-BE SANG ODOO)
+## 1. SELECTED USE CASES FOR ERP WORKFLOW VALIDATION
 
-Bảng ánh xạ toàn diện từ các hoạt động trong mô hình TO-BE Swimlane/BPMN sang các ứng dụng và hành vi phản hồi của Odoo:
+In strict accordance with Slide 5 of the Week 12 lecture guidelines, Group 6 selected **three core business use cases** that represent the critical operational backbone of OfficePro Distribution Co., Ltd. These use cases involve direct, meaningful transactions on our live Odoo database rather than theoretical assumptions:
 
-| Mã bước | Hoạt động TO-BE (TO-BE Activity) | Vai trò phụ trách (Role) | Phân hệ Odoo (Odoo App) | Hành vi kỳ vọng của hệ thống (Expected System Behavior) | Đánh giá độ tương thích (Compatibility Classification) |
+```mermaid
+flowchart LR
+    subgraph ACTORS["Enterprise Actors"]
+        SalesStaff["Sales Representative\n(B2B Account Manager)"]
+        WhStaff["Warehouse Operator\n(Inventory Controller)"]
+        Acct["AR Accountant\n(Billing Specialist)"]
+        Supplier["Paper Supplier\n(Double A / Ben Cat)"]
+    end
+
+    subgraph USE_CASES["Validated Odoo Use Cases (Week 12)"]
+        UC01(["UC-01: Create & Confirm B2B Sales Order\nwith Contract Pricelist"])
+        UC02(["UC-02: Check Product Availability (ATP) &\nFulfill Warehouse Delivery"])
+        UC03(["UC-03: Execute Automated 3-Way Matching &\nIssue VAT e-Invoice"])
+        UC04(["UC-04: Automated Reordering Rule &\nProcurement Purchase Order"])
+    end
+
+    SalesStaff --> UC01
+    WhStaff --> UC02
+    Acct --> UC03
+    WhStaff -.->|Stock Drop < Min 100| UC04
+    UC04 --> Supplier
+
+    style UC01 fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px;
+    style UC02 fill:#dcfce7,stroke:#15803d,stroke-width:2px;
+    style UC03 fill:#fef3c7,stroke:#b45309,stroke-width:2px;
+    style UC04 fill:#f3e8ff,stroke:#7e22ce,stroke-width:2px;
+```
+
+---
+
+### Detailed Specification of Selected Use Cases:
+
+#### 1.1. Use Case 1 (`UC-01`): Create and Confirm B2B Sales Order with Contract Pricing
+* **Business Goal:** Eliminate the 5–8% contract price discrepancy rate caused by manual Excel price entry, safeguarding enterprise operating margin and preventing ~50 million VND monthly in billing dispute adjustments.
+* **Primary Actor:** Sales Staff / Corporate Account Executive.
+* **Related Business Process:** `BP1: B2B Order Fulfillment` (Quotation & Sales Order Phase).
+* **Relevant TO-BE Activities:**
+  1. Receive purchasing requirements from corporate clients via email/portal.
+  2. Create a B2B quotation in Odoo, selecting the customer's verified master account.
+  3. System automatically attaches the agreed framework contract pricelist (`CTR-2026-001`), locks the unit price against manual overrides, and performs an automated credit check.
+  4. Confirm the quotation into a legally binding Sales Order (`S00001`).
+* **Expected Business Outcome:** 100% pricing accuracy matching corporate contract terms, with zero manual pricing adjustments required post-confirmation.
+
+#### 1.2. Use Case 2 (`UC-02`): Check Product Availability & Process Delivery Order
+* **Business Goal:** Prevent post-confirmation stockouts (which previously occurred 3–4 times weekly under paper-based records) and reduce warehouse pick-and-pack fulfillment turnaround from 24–48 hours to under 2 hours.
+* **Primary Actor:** Warehouse Staff / Inventory Controller.
+* **Related Business Process:** `BP1: B2B Order Fulfillment` & `BP3: Real-Time Inventory Control`.
+* **Relevant TO-BE Activities:**
+  1. Perform real-time Available-to-Promise (ATP) inventory forecast check during order drafting.
+  2. Receive the automatically generated Delivery Order (`WH/OUT/00002`) triggered by SO confirmation.
+  3. Execute barcode-guided picking and packing at designated warehouse bin locations (`Aisle-02/Bin-04`).
+  4. Validate the delivery order, updating physical stock (`On Hand`) and reservation balances instantaneously.
+* **Expected Business Outcome:** Accurate stock reservations, zero overselling, and automated dispatch traceability.
+
+#### 1.3. Use Case 3 (`UC-03`): Execute Automated 3-Way Matching & Issue Electronic VAT Invoice
+* **Business Goal:** Eliminate 15–20 hours weekly of manual paper document reconciliation by Accounts Receivable, ensuring invoice accuracy against actual delivered quantities under Net 30 payment terms.
+* **Primary Actor:** Accounts Receivable (AR) Accountant.
+* **Related Business Process:** `BP1: B2B Order Fulfillment` (Billing & Invoicing Phase).
+* **Relevant TO-BE Activities:**
+  1. Receive automated notification of successful warehouse dispatch.
+  2. Generate a customer VAT electronic invoice based strictly on delivered quantities (`Delivered Quantities` policy).
+  3. Perform system-automated 3-way matching between Sales Order (`S00001`), Delivery Order (`WH/OUT/00002`), and Customer Invoice (`INV/2026/00001`).
+  4. Post the invoice, record the accounts receivable debit (Account 131), and reconcile bank settlement.
+* **Expected Business Outcome:** Instantaneous billing release, zero reconciliation discrepancies, and automated aging reports.
+
+---
+
+## 2. TO-BE TO ODOO WORKFLOW MAPPING
+
+### 2.1. End-to-End TO-BE Cross-Functional Swimlane Model
+
+```mermaid
+flowchart TD
+    subgraph SALES["Sales Department (Sales Staff)"]
+        S1["Receive Customer Order\n(Corporate B2B)"] --> S2["Draft Quotation in Odoo\n(Select Customer Partner)"]
+        S2 --> S3{"Check Credit Limit\n& Overdue Invoices"}
+        S3 -- "Credit Alert > 50M" --> S3_Hold["Trigger Credit Hold Warning\n(Escalate to Manager)"]
+        S3 -- "Credit OK" --> S4["Check ATP Inventory Forecast\n(Real-Time Stock Widget)"]
+        S4 --> S5["Auto-apply Contract Pricelist\n(Fixed 65,000 VND / Ream)"]
+        S5 --> S6["Confirm Sales Order (S00001)"]
+    end
+
+    subgraph WAREHOUSE["Warehouse Operations (Inventory Staff)"]
+        W1["Auto-generate Delivery Order\n(WH/OUT/00002 - Ready)"] --> W2["Pick & Pack Stock at Kệ\n(Aisle-02/Bin-04 via Barcode)"]
+        W2 --> W3["Validate Delivery Order\n(Status: Done, Stock Deducted)"]
+        W3 --> W4{"Stock Level < Min\n(Safety Threshold: 100)"}
+        W4 -- "Yes" --> W5["Trigger Reordering Rule\n(RR/ST-001/01)"]
+    end
+
+    subgraph PURCHASING["Procurement (Purchasing Officer)"]
+        W5 --> P1["Auto-generate Purchase Order\n(P00001: 230 Reams from Ben Cat)"]
+        P1 --> P2["Inbound Receipt & Vendor Bill\n(WH/IN/00001 & BILL/2026/11/0001)"]
+    end
+
+    subgraph ACCOUNTING["Finance & Accounting (AR Accountant)"]
+        W3 -.->|Delivered Qty Trigger| A1["Generate Customer Invoice\n(Policy: Delivered Quantities)"]
+        A1 --> A2["Automated 3-Way Match\n(SO S00001 = DO WH/OUT = INV)"]
+        A2 --> A3["Post VAT Invoice (INV/2026/00001)\nStatus: Posted (Net 30)"]
+        A3 --> A4["Reconcile Bank Payment\nStatus: In Payment via Vietcombank"]
+    end
+
+    S6 ==> W1
+```
+
+---
+
+### 2.2. Detailed Activity-to-Odoo Mapping Table
+
+| Step ID | TO-BE Business Activity | Responsible Role | Target Odoo App | Expected System Behavior | Compatibility Classification |
 | :---: | :--- | :--- | :---: | :--- | :---: |
-| **ACT-01** | Tiếp nhận đơn và nhập Báo giá B2B | Nhân viên Kinh doanh | **Sales** | Mở form tạo Báo giá mới (`Quotation`), chọn khách hàng doanh nghiệp đã cấu hình hợp đồng. | **Supported by Standard Odoo** |
-| **ACT-02** | Tự động áp dụng giá theo hợp đồng | Hệ thống | **Sales** | Tự động chọn Bảng giá hợp đồng (`B2B Pricelist`), giảm giá 10% cho các SKU hợp đồng (ví dụ: `ST-001` từ 75.000₫ -> 65.000₫). | **Requiring Configuration** *(Cần bật tính năng Advanced Price Rules)* |
-| **ACT-03** | Kiểm tra hạn mức công nợ khách hàng | Hệ thống | **Sales** | Kiểm tra tổng nợ khách hàng. Nếu nợ > 50.000.000₫, hiển thị cảnh báo Credit Limit Warning và chặn xác nhận. | **Needing Process Adjustment** *(Odoo Standard chỉ cảnh báo mềm, cần phân quyền duyệt)* |
-| **ACT-04** | Kiểm tra tồn kho khả dụng (ATP) | Nhân viên Kinh doanh | **Sales / Inventory** | Hiển thị biểu tượng dự báo tồn kho thời gian thực; cảnh báo nếu số lượng đặt mua vượt quá tồn khả dụng. | **Supported by Standard Odoo** |
-| **ACT-05** | Xác nhận Đơn bán hàng chính thức | Trưởng phòng KD | **Sales** | Chuyển Báo giá thành Sales Order (`S00001`); tự động kích hoạt lệnh giao hàng sang phân hệ Kho. | **Supported by Standard Odoo** |
-| **ACT-06** | Tự động sinh Phiếu xuất kho giao hàng | Hệ thống | **Inventory** | Tự động tạo phiếu xuất kho `WH/OUT/00002` liên kết 1-1 với đơn `S00001` ở trạng thái chờ xử lý. | **Supported by Standard Odoo** |
-| **ACT-07** | Soạn hàng và quét Barcode tại kệ | Thủ kho | **Inventory / Barcode** | Hiển thị vị trí kệ lưu kho `Aisle-02/Bin-04`; quét mã vạch EAN-13 để xác nhận số lượng Pick & Pack. | **Supported by Standard Odoo** |
-| **ACT-08** | Hoàn tất xuất kho giao hàng | Thủ kho | **Inventory** | Nhấn `Validate` để hoàn tất phiếu xuất; hệ thống chuyển trạng thái `Done` và trừ tồn kho On Hand. | **Supported by Standard Odoo** |
-| **ACT-09** | Tự động sinh yêu cầu mua hàng bù kho | Hệ thống | **Purchase** | Khi tồn kho giảm xuống dưới mức an toàn (Min: 100 Ream), tự động sinh đơn mua hàng `P00001` gửi NCC. | **Requiring Configuration** *(Cấu hình Reordering Rule `RR/ST-001/01`)* |
-| **ACT-10** | Phát hành Hóa đơn bán hàng khớp 3 bên | Kế toán viên | **Invoicing** | Tự động tạo Hóa đơn điện tử `INV/2026/00001` căn cứ theo số lượng thực xuất trên `WH/OUT/00002`. | **Supported by Standard Odoo** |
-| **ACT-11** | Ghi sổ và theo dõi công nợ Net 30 | Kế toán viên | **Invoicing** | Chuyển hóa đơn sang trạng thái `Posted`, ghi nhận nợ Tài khoản 131 với thời hạn thanh toán 30 ngày. | **Supported by Standard Odoo** |
-| **ACT-12** | Khớp đối soát sao kê ngân hàng | Kế toán viên | **Accounting** | Tự động đối chiếu sao kê tài khoản Vietcombank với hóa đơn `INV/2026/00001`, chuyển trạng thái `In Payment`. | **Supported by Standard Odoo** |
+| **ACT-01** | Create B2B quotation for corporate customer | Sales Representative | **Sales** | Form opens with pre-configured corporate billing and shipping addresses. | **Supported by Standard Odoo** |
+| **ACT-02** | Enforce fixed framework contract pricing | System Engine | **Sales** | Automatically applies linked pricelist (`CTR-2026-001`), setting unit price to 65,000 VND. | **Requiring Configuration** *(Enable Advanced Price Rules)* |
+| **ACT-03** | Evaluate customer credit limit & overdue status | System Engine | **Sales** | Checks outstanding balance against 50M VND limit; flags over-limit accounts with warning. | **Needing Process Adjustment** *(Standard warns; requires approval hierarchy)* |
+| **ACT-04** | Verify real-time stock availability (ATP) | Sales Representative | **Sales / Inventory** | Forecasted stock widget indicates quantity available before committing to customer. | **Supported by Standard Odoo** |
+| **ACT-05** | Confirm quotation into binding sales order | Sales Manager / Staff | **Sales** | Quotation transitions to Sales Order `S00001`; creates delivery order in warehouse queue. | **Supported by Standard Odoo** |
+| **ACT-06** | Generate warehouse delivery order | System Engine | **Inventory** | Creates `WH/OUT/00002` tied 1-to-1 to SO `S00001` in Ready status with reserved quantities. | **Supported by Standard Odoo** |
+| **ACT-07** | Perform bin picking and barcode scanning | Warehouse Operator | **Inventory / Barcode** | Displays specific location `Aisle-02/Bin-04`; verifies scanned EAN-13 barcode against demand. | **Supported by Standard Odoo** |
+| **ACT-08** | Validate physical dispatch and stock deduction | Warehouse Operator | **Inventory** | Validates `WH/OUT/00002` to `Done`; instantly deducts 50 reams from physical On Hand stock. | **Supported by Standard Odoo** |
+| **ACT-09** | Automated replenishment upon stock depletion | System Engine | **Purchase** | Detects warehouse balance below safety threshold (100); auto-generates PO `P00001` for 230 reams. | **Requiring Configuration** *(Configure Reordering Rule `RR/ST-001/01`)* |
+| **ACT-10** | Generate 3-way matched customer VAT invoice | AR Accountant | **Invoicing** | Creates draft invoice `INV/2026/00001` pulling quantities strictly from `WH/OUT/00002`. | **Supported by Standard Odoo** *(Delivered Quantities policy)* |
+| **ACT-11** | Post invoice and monitor Net 30 aging | AR Accountant | **Invoicing** | Posts invoice to General Ledger (Dr 131 / Cr 511, 3331) with payment due date calculated in 30 days. | **Supported by Standard Odoo** |
+| **ACT-12** | Reconcile bank settlement against invoice | AR Accountant | **Accounting** | Matches bank bank feed from Vietcombank against invoice balance, marking invoice `In Payment`. | **Supported by Standard Odoo** |
 
 ---
 
-## 3. ODOO DEMONSTRATION EVIDENCE (BẰNG CHỨNG THAO TÁC GIAO DỊCH TRÊN ODOO)
+## 3. ODOO WORKFLOW DEMONSTRATION & EVIDENCE
 
-Nhóm 6 đã vận hành quy trình End-to-End hoàn chỉnh trên database đám mây độc lập của nhóm ([https://edu-officeprodistribution.odoo.com/odoo](https://edu-officeprodistribution.odoo.com/odoo)). Dưới đây là 04 giao dịch minh chứng đại diện:
+Group 6 executed a complete end-to-end transaction cycle on our live dedicated cloud instance ([https://edu-officeprodistribution.odoo.com/odoo](https://edu-officeprodistribution.odoo.com/odoo)). Below is the audit trail of live transactions:
 
-### 3.1. Bảng tổng hợp chứng từ giao dịch thực tế đã ghi sổ:
+### 3.1. Master Transaction Audit Trail Table:
 
-| Giao dịch | Mã chứng từ thực tế | Phân hệ Odoo | Trạng thái ghi nhận | Giá trị / Khối lượng | Bằng chứng kiểm thử |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| **Đơn bán hàng B2B** | `S00001` | Sales | **Sales Order** (Confirmed) | 50 Ream ST-001 (3.575.000 ₫) | Áp tự động giá hợp đồng 65.000 ₫, VAT 10%. |
-| **Phiếu xuất kho** | `WH/OUT/00002` | Inventory | **Done** (Completed) | 50 Ream xuất từ `Aisle-02/Bin-04` | Kho đã Pick & Pack và xuất hàng thành công. |
-| **Hóa đơn GTGT** | `INV/2026/00001` | Invoicing | **In Payment** (Reconciled) | 3.575.000 ₫ (Khớp đối soát Vietcombank) | Đối soát 3 bên khớp 100% giữa SO - DO - INV. |
-| **Đơn mua bù tồn kho** | `P00001` | Purchase | **Purchase Order** (Confirmed) | 230 Ream ST-001 (13.156.000 ₫) | Tự động sinh từ Reordering Rule `RR/ST-001/01`. |
-| **Báo giá chặn nợ quá hạn** | `S00003` | Sales | **Quotation** (Credit Hold) | 8.250.000 ₫ (Khách nợ > 50 triệu) | Kích hoạt cảnh báo Credit Limit Warning (Minh chứng GAP-03). |
+| Ref Number | Transaction Type | Primary Partner | System Timestamp | Financial / Volume Data | System Status | Verification Outcome |
+| :---: | :--- | :--- | :---: | :--- | :---: | :--- |
+| **`S00001`** | Sales Order (B2B) | Tap doan ABC | Nov 16, 1:42 PM | 50 Reams ST-001 (3,575,000 VND) | **Sales Order** | Contract price 65,000 VND applied automatically. |
+| **`WH/OUT/00002`** | Delivery Order | Tap doan ABC | Nov 16, 1:44 PM | 50 Reams from `Aisle-02/Bin-04` | **Done** | Stock deducted; pick-pack verified. |
+| **`INV/2026/00001`**| Customer Invoice | Tap doan ABC | Nov 16, 1:47 PM | 3,575,000 VND (VAT 10% included) | **In Payment** | Matched 3 ways; reconciled via Vietcombank. |
+| **`P00001`** | Purchase Order | NCC Giay Ben Cat | Nov 16, 2:10 PM | 230 Reams ST-001 (13,156,000 VND) | **Purchase Order**| Auto-triggered by Reordering Rule `RR/ST-001/01`. |
+| **`S00003`** | Quotation (Credit Hold)| Cty Hoang Gia | Nov 22, 3:43 PM | 8,250,000 VND (Debt > 50M VND) | **Quotation (Hold)**| Credit Limit Warning triggered (Proof for GAP-03). |
 
 ---
 
-### 3.2. Hình ảnh minh chứng các giao dịch thực tế:
+### 3.2. Visual Transaction Evidence Captured from Live System:
 
-#### Hình 3.1: Trung tâm điều hành 25 ứng dụng Odoo của OfficePro Distribution Co., Ltd.
+#### Figure 3.1: Enterprise Main Application Hub (25 Modules Configured)
 ![Odoo Dashboard Overview](image/Week12/odoo_dashboard_overview.png)
-*Hình 3.1: Màn hình Home Dashboard của doanh nghiệp OfficePro Distribution Co., Ltd. trên hệ thống Odoo SaaS Enterprise 18.0.*
+*Figure 3.1: Live home dashboard for OfficePro Distribution Co., Ltd. running full ERP suite including Sales, Purchase, Inventory, Accounting, Manufacturing, and Barcode.*
 
-#### Hình 3.2: Đơn bán hàng B2B `S00001` áp dụng tự động giá hợp đồng
-![Đơn bán hàng S00001](image/Week12/odoo_sales_order_s00001.png)
-*Hình 3.2: Đơn hàng S00001 bán cho Tập đoàn ABC — Hệ thống Odoo tự động nhận diện Bảng giá hợp đồng, áp dụng mức giá chiết khấu 65.000 ₫/ream và gắn Smart Buttons liên kết trực tiếp sang Phiếu xuất kho và Hóa đơn.*
+#### Figure 3.2: B2B Sales Order `S00001` Demonstrating Contract Pricelist Application
+![Sales Order S00001](image/Week12/odoo_sales_order_s00001.png)
+*Figure 3.2: Confirmed Sales Order S00001 for Tap doan ABC — Odoo automatically applied framework contract rate of 65,000 VND/ream (10% discount off retail) with direct links to Delivery and Invoices.*
 
-#### Hình 3.3: Phiếu xuất kho giao hàng `WH/OUT/00002` hoàn tất xuất kho
-![Phiếu xuất kho WH/OUT/00002](image/Week12/odoo_delivery_whout00002.png)
-*Hình 3.3: Phiếu giao hàng WH/OUT/00002 ở trạng thái Done — Toàn bộ 50 ream giấy đã được thủ kho xuất khỏi vị trí lưu kho Aisle-02/Bin-04, tự động trừ tồn kho On-hand tức thời.*
+#### Figure 3.3: Completed Delivery Order `WH/OUT/00002` from Central Warehouse
+![Delivery Order WH/OUT/00002](image/Week12/odoo_delivery_whout00002.png)
+*Figure 3.3: Delivery Order WH/OUT/00002 in Done status — 50 reams dispatched from location WH/Stock (Aisle-02/Bin-04), instantaneously updating real-time stock balances.*
 
-#### Hình 3.4: Hóa đơn GTGT bán lẻ `INV/2026/00001` đối soát 3 chiều và thanh toán
-![Hóa đơn bán lẻ INV/2026/00001](image/Week12/odoo_invoice_inv00001.png)
-*Hình 3.4: Hóa đơn điện tử INV/2026/00001 được sinh tự động từ đơn hàng và phiếu xuất, hiển thị trạng thái In Payment sau khi kế toán khớp lệnh đối soát qua tài khoản ngân hàng Vietcombank.*
+#### Figure 3.4: 3-Way Matched Electronic VAT Invoice `INV/2026/00001`
+![Customer Invoice INV/2026/00001](image/Week12/odoo_invoice_inv00001.png)
+*Figure 3.4: Customer Invoice INV/2026/00001 in "In Payment" status — Generated from delivered quantities, recorded under Account 5110, and reconciled with Vietcombank payment feed.*
 
-#### Hình 3.5: Đơn mua hàng tự động bù kho `P00001` gửi Nhà cung cấp
-![Đơn mua hàng P00001](image/Week12/odoo_purchase_order_p00001.png)
-*Hình 3.5: Đơn mua hàng P00001 trị giá 13.156.000 ₫ gửi Nhà cung cấp Giấy Bến Cát được hệ thống tự động khởi tạo khi tồn kho kho chính chạm ngưỡng tối thiểu 100 ream.*
+#### Figure 3.5: Automated Procurement Purchase Order `P00001`
+![Purchase Order P00001](image/Week12/odoo_purchase_order_p00001.png)
+*Figure 3.5: Purchase Order P00001 for 230 reams from Ben Cat Paper Supplier (13,156,000 VND) auto-generated when stock dropped below the safety minimum of 100 units.*
 
-#### Hình 3.6: Quản lý tồn kho thực tế và danh mục Master Data sản phẩm
-![Danh mục tồn kho sản phẩm](image/Week12/odoo_products_inventory.png)
-*Hình 3.6: Màn hình quản lý sản phẩm trong phân hệ Inventory — Hiển thị tồn kho On Hand thực tế của ST-001 (278 ream), ST-002 (149 ream), ST-003 (189 hộp), CB-001 (110 bộ).*
+#### Figure 3.6: Real-Time Inventory Master Data & Physical On-Hand Balances
+![Inventory Products Catalog](image/Week12/odoo_products_inventory.png)
+*Figure 3.6: Products catalog in Inventory module verifying actual on-hand stock for primary SKUs: ST-001 (278 reams), ST-002 (149 reams), ST-003 (189 boxes), and CB-001 (110 sets).*
 
-#### Hình 3.7: Bằng chứng phân tích Gap — Cảnh báo hạn mức công nợ trên báo giá `S00003`
-![Cảnh báo công nợ S00003](image/Week12/odoo_quotation_credit_hold_s00003.png)
-*Hình 3.7: Báo giá S00003 cho Cty Hoàng Gia bị hệ thống kích hoạt cảnh báo Credit Limit Warning (Minh chứng GAP-03 trong Bảng phân tích khoảng trống ERP).*
+#### Figure 3.7: Empirical Gap Evidence — Credit Limit Alert on Quotation `S00003`
+![Quotation Credit Hold S00003](image/Week12/odoo_quotation_credit_hold_s00003.png)
+*Figure 3.7: Quotation S00003 for Hoang Gia Paper displaying amber Credit Limit Warning banner due to outstanding debt exceeding 50M VND (Direct empirical evidence for GAP-03).*
 
 ---
 
-## 4. ERP GAP ANALYSIS TABLE (BẢNG PHÂN TÍCH KHOẢNG TRỐNG ERP CHUẨN SLIDE 23)
+## 4. ERP GAP ANALYSIS TABLE (PER SLIDE 23 STANDARD TEMPLATE)
 
-Theo đúng cấu trúc chuẩn được quy định tại **Slide 23 của bài giảng Tuần 12**, nhóm tổng hợp bảng phân tích khoảng trống chi tiết giữa yêu cầu nghiệp vụ doanh nghiệp và phần mềm Odoo:
+Following the official format required in **Slide 23 of the Week 12 lecture**, Group 6 identified, analyzed, and categorized the operational gaps between our TO-BE model and standard Odoo functionality:
 
 | ID | Related Use Case / FR | TO-BE Activity | Actual Odoo Behavior | Gap Description | Gap Category (6 Types) | Evidence | Recommended Solution |
 | :---: | :---: | :--- | :--- | :--- | :---: | :--- | :--- |
-| **GAP-01** | `UC-01` / `FR-01` | Áp dụng đơn giá cố định theo hợp đồng khung B2B (`CTR-2026-001`). | Odoo mặc định chỉ có một giá niêm yết bán lẻ chung cho mọi khách hàng. | Cần cơ chế tự động nhận diện giá riêng cho từng đối tác doanh nghiệp mà không để nhân viên tự sửa giá. | **Configuration Gap** | Đơn `S00001` cấu hình bảng giá `B2B Pricelist Net 30`. | **Configure Odoo:** Kích hoạt tính năng `Pricelists (Advanced price rules)` và phân quyền không cho phép Sales User ghi đè giá. |
-| **GAP-02** | `UC-01` / `FR-02` | Nhân viên kinh doanh phải kiểm tra tồn kho khả dụng thời gian thực trước khi chốt đơn. | Nhân viên có thể tạo báo giá mà không cần mở phân hệ kho, nhưng dễ bỏ qua cảnh báo nếu không chú ý biểu tượng nhỏ. | Báo giá hiển thị cảnh báo tồn kho nhưng không bắt buộc xem chi tiết ngày hàng về dự kiến. | **Process / Usability Gap** | Cảnh báo tồn kho ATP `Forecasted Stock: 0 Available` trên đơn `S00001`. | **Process Reengineering (BPR):** Huấn luyện SOP bán hàng: bắt buộc nhân viên nhấp vào widget dự báo tồn kho trước khi gửi báo giá cho khách. |
-| **GAP-03** | `UC-01` / `FR-05` | Khóa cứng không cho xuất đơn bán hàng nếu khách nợ quá hạn hoặc vượt hạn mức 50 triệu VNĐ. | Odoo Standard chỉ hiển thị dải ruy-băng cảnh báo màu cam (Soft Warning), nút Confirm vẫn có thể nhấp được nếu có quyền. | Thiết kế TO-BE yêu cầu Hard Blocking, trong khi Odoo Standard chỉ cung cấp Soft Warning. | **Process & Role/Permission Gap** | Báo giá `S00003` cho Cty Hoàng Gia bị cảnh báo Credit Limit Warning. | **Process Adjustment & Role Permissions:** Thiết lập phân quyền hai cấp: chỉ có Giám đốc Kinh doanh mới có quyền xác nhận đơn vượt hạn mức nợ. Không cần viết code customize. |
-| **GAP-04** | `UC-03` / `FR-04` | Kế toán chỉ được xuất hóa đơn VAT khi kho đã xuất giao hàng thực tế (Đối chiếu 3 chiều). | Nếu cấu hình sai, Odoo cho phép xuất hóa đơn ngay từ số lượng đặt hàng (`Ordered Quantities`). | Nguy cơ xuất hóa đơn khống trước khi kho có hàng giao, gây sai lệch báo cáo thuế và tranh chấp khách hàng. | **Configuration Gap** | Hóa đơn `INV/2026/00001` sinh từ phiếu xuất `WH/OUT/00002`. | **Configure Odoo:** Thiết lập chính sách xuất hóa đơn mặc định của công ty là `Invoicing Policy = Delivered Quantities` (Chỉ xuất theo số lượng thực giao). |
-| **GAP-05** | `UC-03` / `NFR-03` | Xuất Hóa đơn điện tử có mã của Cơ quan Thuế theo Nghị định 123/2020/NĐ-CP & Thông tư 78/2021/TT-BTC. | Odoo Enterprise quốc tế chỉ hỗ trợ định dạng hóa đơn PDF tiêu chuẩn, chưa có kết nối trực tiếp với Tổng cục Thuế Việt Nam. | Thiếu phân hệ truyền nhận dữ liệu hóa đơn điện tử với nhà cung cấp dịch vụ hóa đơn Việt Nam (VNPT, Viettel, M-Invoice). | **Integration Gap** | Hóa đơn `INV/2026/00001` hiện chỉ lưu nội bộ trên Odoo dưới dạng chứng từ kế toán. | **System Integration:** Sử dụng RESTful API tích hợp Odoo với đơn vị cung cấp giải pháp Hóa đơn điện tử được cấp phép tại Việt Nam (VNPT-Invoice). |
+| **GAP-01** | `UC-01` / `FR-01` | Enforce contract pricing per client framework agreement (`CTR-2026-001`). | Odoo default maintains a single retail sales price for all customers. | Requires automated price rule assignment per customer profile without allowing sales reps to edit prices. | **Configuration Gap** | Order `S00001` using `B2B Pricelist Net 30`. | **Configure Odoo:** Enable native `Pricelists (Advanced price rules)` and restrict sales user field write permissions. |
+| **GAP-02** | `UC-01` / `FR-02` | Sales reps must inspect real-time available stock (ATP) before sending quotes. | Reps can draft quotations without checking inventory; availability forecast requires clicking a widget. | Process requires mandatory ATP inspection, whereas Odoo makes widget viewing optional during drafting. | **Process / Usability Gap** | Stock forecast popup `0 Available` on `S00001`. | **Process Reengineering (BPR):** Update Sales Standard Operating Procedure (SOP) mandating ATP widget check prior to quotation submission. |
+| **GAP-03** | `UC-01` / `FR-05` | Strictly block order confirmation when customer debt exceeds 50M VND or is 30+ days overdue. | Odoo Standard displays a soft amber warning ribbon; the "Confirm" button remains active for sales users. | TO-BE design demands a hard system lock; standard Odoo provides an informational warning only. | **Process & Role/Permission Gap** | Warning ribbon on quotation `S00003`. | **Process Adjustment & Role Permissions:** Establish a two-tier confirmation rule: general sales reps cannot confirm flagged orders; only the Sales Director can approve. |
+| **GAP-04** | `UC-03` / `FR-04` | Invoices must strictly generate from delivered quantities (3-Way Matching). | If incorrectly configured, Odoo defaults to invoicing ordered quantities (`Ordered Quantities`). | Risk of premature invoicing prior to physical goods dispatch, creating tax and customer disputes. | **Configuration Gap** | Invoice `INV/2026/00001` generated from `WH/OUT/00002`. | **Configure Odoo:** Set company-wide default invoicing policy to `Invoicing Policy = Delivered Quantities`. |
+| **GAP-05** | `UC-03` / `NFR-03` | Issue tax-compliant electronic invoices under Decree 123/2020/ND-CP & Circular 78/2021/TT-BTC. | Odoo Enterprise standard generates PDF invoices without a direct digital signature link to General Dept of Taxation. | System lacks native integration with authorized Vietnamese e-invoicing service providers (VNPT, Viettel, M-Invoice). | **Integration Gap** | Invoice `INV/2026/00001` currently exists as an internal accounting record only. | **System Integration:** Implement an API connector module integrating Odoo with an accredited Vietnamese e-invoice provider (e.g., VNPT-Invoice API). |
 
 ---
 
-## 5. SOLUTION RECOMMENDATIONS (ĐỀ XUẤT VÀ LÝ GIẢI GIẢI PHÁP)
+## 5. SOLUTION RECOMMENDATIONS & JUSTIFICATIONS
 
-Theo nguyên tắc cốt lõi của bài giảng Tuần 12 (Slide 12 & 13):
-> **Thứ tự ưu tiên xử lý khoảng trống ERP:**  
-> `(1) Chuẩn hóa phần mềm Odoo sẵn có` ➔ `(2) Cấu hình hệ thống (Configuration)` ➔ `(3) Tái thiết kế quy trình (BPR)` ➔ `(4) Tùy biến viết code (Customization)` hoặc `(5) Tích hợp bên ngoài (Integration)`.
+In accordance with the decision hierarchy taught in Slide 12 and Slide 13:
+> **ERP Gap Resolution Order of Precedence:**  
+> `(1) Standard Functionality` ➔ `(2) System Configuration` ➔ `(3) Process Reengineering (BPR)` ➔ `(4) Justified Customization / Integration`.
 
-Nhóm 6 đưa ra lập luận chi tiết cho từng giải pháp được đề xuất:
+```mermaid
+flowchart TD
+    GAP["Identified ERP Gap"] --> Q1{"Supported by Standard Odoo?"}
+    Q1 -- "Yes" --> S1["1. Use Standard Odoo Functionality"]
+    Q1 -- "No" --> Q2{"Resolvable via Configuration?"}
+    Q2 -- "Yes" --> S2["2. Configure Settings & Price Rules\n(GAP-01: Pricelist, GAP-04: Delivered Qty)"]
+    Q2 -- "No" --> Q3{"Can Business Process Adapt\nWithout Damaging Needs?"}
+    Q3 -- "Yes" --> S3["3. Business Process Reengineering & Roles\n(GAP-02: ATP SOP, GAP-03: Two-Tier Approval)"]
+    Q3 -- "No" --> Q4{"External Regulatory / System Need?"}
+    Q4 -- "Yes" --> S4["4. API System Integration\n(GAP-05: VNPT e-Invoice Connector)"]
+    Q4 -- "No" --> S5["5. Custom Code / Module Development\n(Last Resort Only)"]
 
-### 5.1. Lý giải lựa chọn Cấu hình hệ thống (Configuration) cho GAP-01 & GAP-04
-* **Lý do lựa chọn:** Cả hai yêu cầu về Bảng giá hợp đồng B2B và Chính sách xuất hóa đơn theo hàng thực giao đều đã được Odoo hỗ trợ sẵn trong nhân hệ thống lõi (`Core Features`).
-* **Lợi ích:** Không tốn chi phí phát triển, thời gian triển khai tức thì (dưới 1 giờ cấu hình), không bị xung đột khi Odoo nâng cấp lên các phiên bản sau này.
+    style S2 fill:#dcfce7,stroke:#15803d,stroke-width:2px;
+    style S3 fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px;
+    style S4 fill:#fef3c7,stroke:#b45309,stroke-width:2px;
+    style S5 fill:#fee2e2,stroke:#ef4444,stroke-width:2px;
+```
 
-### 5.2. Lý giải lựa chọn Tái thiết kế quy trình & Phân quyền (BPR & Role Gap) cho GAP-02 & GAP-03
-* **Lý do KHÔNG chọn Customization:** Việc viết code can thiệp để khóa cứng nút `Confirm` khi vượt hạn mức nợ tuy đơn giản về kỹ thuật, nhưng sẽ làm mất đi tính linh hoạt của doanh nghiệp thương mại (trong thực tế, có những khách hàng VIP nợ quá hạn nhưng Ban Giám đốc vẫn muốn châm chước xuất hàng để giữ quan hệ kinh doanh).
-* **Giải pháp BPR hợp lý:** Thay vì cấm tuyệt đối bằng code, doanh nghiệp chuyển giao quyền quyết định lên cấp quản lý cao hơn (Trưởng phòng/Giám đốc). Điều này giúp kiểm soát rủi ro mà không làm đóng băng hoạt động kinh doanh.
+### 5.1. Justification for Configuration Solutions (GAP-01 & GAP-04)
+* **Rationale:** Both contract pricing and delivered-quantity invoicing are mature, native capabilities within Odoo's core engine.
+* **Benefits:** Zero implementation cost, immediate deployment (under 1 hour), and complete stability across future Odoo SaaS upgrades.
 
-### 5.3. Lý giải lựa chọn Tích hợp hệ thống (Integration) cho GAP-05
-* **Lý do bắt buộc phải tích hợp:** Đây là khoảng trống mang tính pháp lý bắt buộc của thị trường Việt Nam (Tuân thủ pháp luật thuế). Odoo là phần mềm quốc tế nên không thể tự động phát hành hóa đơn có mã xác thực của Tổng cục Thuế Việt Nam.
-* **Phương án tối ưu:** Không tự xây dựng hệ thống hóa đơn mới mà kết nối Odoo với cổng API của các nhà cung cấp uy tín (VNPT, Viettel) thông qua Webhook / OpenAPI chuẩn.
+### 5.2. Justification for Process Reengineering & Role Governance (GAP-02 & GAP-03)
+* **Why Customization Was Rejected for Credit Holds:** Hardcoding a disabled button in Python creates operational rigidity. In commercial B2B wholesale, executive management frequently needs the discretion to override credit holds for high-value strategic clients under special guarantees.
+* **Optimal Approach:** Establishing a two-tier organizational authority (Sales Rep drafts ➔ Sales Director approves) achieves 100% financial risk control without altering a single line of ERP code.
+
+### 5.3. Justification for API Integration Solution (GAP-05)
+* **Rationale:** Legal compliance with Vietnamese Tax Law (Decree 123) is non-negotiable. Because Odoo is a global platform, maintaining an official API bridge to a licensed tax transmission service (such as VNPT or Viettel) is the industry standard practice, avoiding the impossible task of re-building a domestic tax authority gateway inside ERP core.
 
 ---
 
-## 6. GROUP REFLECTION (BÀI HỌC KINH NGHIỆM CỦA NHÓM KHI THỰC HIỆN)
+## 6. GROUP REFLECTION & KEY LESSONS LEARNED
 
-Sau khi hoàn thành việc xác thực quy trình TO-BE trên Odoo và thực hiện phân tích khoảng trống ERP trong Tuần 12, Nhóm 6 đúc kết được **03 bài học thực tiễn đắt giá**:
+Executing the Week 12 TO-BE validation and ERP gap analysis provided Group 6 with **three transformative takeaways**:
 
-1. **Ranh giới giữa "Lỗi phần mềm" và "Quy trình chưa tối ưu":**  
-   Khi mới bắt đầu chạy thử nghiệm, nhóm từng nghĩ Odoo thiếu chức năng vì không thấy nút khóa nợ tự động. Nhưng sau khi phân tích kỹ lưỡng, nhóm nhận ra đây là một Best Practice quốc tế về tính linh hoạt trong quản trị bán hàng. Điều này dạy cho BA bài học: *Trước khi kết luận phần mềm dở hay thiếu, hãy tự hỏi xem quy trình của mình đã tối ưu hay chưa.*
-2. **Quy tắc vàng về Chi phí Tùy biến (Customization Pitfall):**  
-   Tùy biến phần mềm (Customization) thoạt nhìn có vẻ thỏa mãn ngay ý muốn tức thời của người dùng, nhưng lại là "con dao hai lưỡi" làm tăng chi phí bảo trì, gây lỗi hệ thống và khiến doanh nghiệp không thể nâng cấp Odoo khi có phiên bản mới. Giải pháp thông minh nhất của một BA luôn là tận dụng tối đa cấu hình và tái thiết kế quy trình.
-3. **Giá trị của Bằng chứng thực nghiệm (Evidence-Based BA):**  
-   Một bài phân tích Fit-Gap sẽ trở nên vô giá trị nếu chỉ dựa trên lý thuyết suy diễn. Nhờ việc tự tay tạo các giao dịch thật (`S00001`, `WH/OUT/00002`, `INV/2026/00001`, `P00001`) và chụp lại các thông báo cảnh báo thực tế của Odoo, nhóm có được những luận cứ thuyết phục, vững chắc 100% khi bảo vệ đồ án trước Hội đồng chấm thi.
+1. **Distinguishing "System Limitations" from "Process Inefficiencies":**  
+   Initially, when standard Odoo did not hard-lock over-limit orders, we presumed the software was deficient. Thorough analysis revealed that Odoo's soft alert reflects a deliberate commercial Best Practice balancing risk with managerial flexibility. A skilled Business Analyst must critique business processes before blaming software.
+2. **The "Customization Trap" in Enterprise Systems:**  
+   Custom code seems appealing initially but introduces high technical debt, upgrade incompatibilities, and elevated maintenance costs. Solving gaps through configuration and process alignment preserves system maintainability and delivers superior ROI.
+3. **The Indispensability of Empirical Evidence:**  
+   A gap analysis grounded in live transaction records (`S00001`, `WH/OUT/00002`, `INV/2026/00001`, `P00001`, `S00003`) carries undeniable credibility. By validating our models against a working prototype, our team developed actionable confidence for our final capstone defense.
 
 ---
-*Báo cáo được hoàn thành và đóng góp công bằng 50/50 bởi các thành viên Nhóm 6:*  
-* **Võ Duy Bình (22301500)** — Chịu trách nhiệm Sections 1, 2, 4 (Phần Sales & Invoicing).  
-* **Phạm Nguyễn Gia Thuận (22204631)** — Chịu trách nhiệm Sections 2, 3, 4 (Phần Inventory & Purchase), tổng hợp UAT và bằng chứng giao dịch.
+*Report compiled, validated, and co-authored by Group 6:*  
+* **Vo Duy Binh (Student ID: 22301500)** — Sections 1, 2, 4 (Sales & Invoicing Domains, Mermaid Architecture).  
+* **Pham Nguyen Gia Thuan (Student ID: 22204631)** — Sections 2, 3, 4 (Inventory & Procurement Domains, Transaction Audit Evidence).
