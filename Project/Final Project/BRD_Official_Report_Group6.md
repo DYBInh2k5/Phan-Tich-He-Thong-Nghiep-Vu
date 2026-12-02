@@ -774,6 +774,13 @@ To satisfy the full enterprise scope requiring at least three core business proc
 
 #### Figure 3.4: TO-BE Cross-Functional Swimlane BPMN Diagram — Automated Inventory Replenishment & Inbound Procurement (BP2)
 
+![Figure 3.4: TO-BE Cross-Functional Swimlane BPMN Diagram — Automated Inventory Replenishment & Inbound Procurement (BP2)](./assets/figure_3_4_bp2_swimlane.png)
+
+*Figure 3.4: TO-BE Cross-Functional Swimlane BPMN Diagram — Automated Inventory Replenishment & 3-Way Inbound Procurement (BP2, verified via `P00001`, `WH/IN/00001`, and `BILL/2026/11/0001`; editable Draw.io source: `assets/figure_3_4_bp2_swimlane.drawio`)*
+
+<details>
+<summary><b>Click to view BPMN 2.0 Mermaid Code (Figure 3.4)</b></summary>
+
 ```mermaid
 flowchart LR
     subgraph WH["WAREHOUSE OPERATIONS"]
@@ -809,9 +816,16 @@ flowchart LR
     E4 --> W_END
 ```
 
-*Figure 3.4: TO-BE Cross-Functional Swimlane BPMN Diagram — Automated Inventory Replenishment & 3-Way Inbound Procurement (BP2, verified via `P00001`, `WH/IN/00001`, and `BILL/2026/11/0001`)*
+</details>
 
 #### Figure 3.5: TO-BE Cross-Functional Swimlane BPMN Diagram — B2B Credit Control & 3-Way AR Reconciliation (BP4)
+
+![Figure 3.5: TO-BE Cross-Functional Swimlane BPMN Diagram — B2B Credit Control & 3-Way AR Reconciliation (BP4)](./assets/figure_3_5_bp4_swimlane.png)
+
+*Figure 3.5: TO-BE Cross-Functional Swimlane BPMN Diagram — B2B Credit Control & 3-Way AR Reconciliation (BP4, verified via `S00003` Credit Alert and `INV/2026/00001` Vietcombank match; editable Draw.io source: `assets/figure_3_5_bp4_swimlane.drawio`)*
+
+<details>
+<summary><b>Click to view BPMN 2.0 Mermaid Code (Figure 3.5)</b></summary>
 
 ```mermaid
 flowchart LR
@@ -847,7 +861,7 @@ flowchart LR
     E3 --> A1 --> A2 --> E4 --> A_END
 ```
 
-*Figure 3.5: TO-BE Cross-Functional Swimlane BPMN Diagram — B2B Credit Control & 3-Way AR Reconciliation (BP4, verified via `S00003` Credit Alert and `INV/2026/00001` Vietcombank match)*
+</details>
 
 ---
 

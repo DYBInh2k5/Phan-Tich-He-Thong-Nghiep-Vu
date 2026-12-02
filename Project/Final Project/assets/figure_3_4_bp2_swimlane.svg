@@ -1,0 +1,132 @@
+<svg viewBox="0 0 980 410" width="980" height="410" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Inter', 'Segoe UI', Arial, sans-serif; background: #ffffff;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+  </defs>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="980" height="28" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+  <text x="14" y="19" font-weight="800" font-size="12" fill="#065f46">TO-BE SWIMLANE (BP2) | AUTOMATED INVENTORY REPLENISHMENT &amp; INBOUND PROCUREMENT</text>
+  <text x="720" y="18" font-size="10.5" fill="#047857" font-weight="600">Figure 3.4 — Automated Reordering Flow</text>
+
+  <!-- Lane 1: WAREHOUSE OPERATIONS -->
+  <rect x="0" y="28" width="135" height="94" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="67" y="70" text-anchor="middle" font-weight="700" font-size="10.5" fill="#334155">WAREHOUSE</text>
+  <text x="67" y="84" text-anchor="middle" font-weight="700" font-size="10" fill="#64748b">OPERATIONS</text>
+  <rect x="135" y="28" width="845" height="94" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+
+  <!-- Lane 2: CENTRAL SYSTEM (ODOO ERP) -->
+  <rect x="0" y="122" width="135" height="98" fill="#eff6ff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="67" y="166" text-anchor="middle" font-weight="700" font-size="10.5" fill="#1d4ed8">CENTRAL SYSTEM</text>
+  <text x="67" y="180" text-anchor="middle" font-weight="700" font-size="9.5" fill="#3b82f6">(ODOO ERP ENGINE)</text>
+  <rect x="135" y="122" width="845" height="98" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+
+  <!-- Lane 3: PURCHASING & ACCOUNTING -->
+  <rect x="0" y="220" width="135" height="94" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="67" y="262" text-anchor="middle" font-weight="700" font-size="10.5" fill="#334155">PURCHASING &amp;</text>
+  <text x="67" y="276" text-anchor="middle" font-weight="700" font-size="10" fill="#64748b">ACCOUNTING</text>
+  <rect x="135" y="220" width="845" height="94" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+
+  <!-- Lane 4: EXTERNAL SUPPLIER -->
+  <rect x="0" y="314" width="135" height="94" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="67" y="356" text-anchor="middle" font-weight="700" font-size="10.5" fill="#334155">EXTERNAL</text>
+  <text x="67" y="370" text-anchor="middle" font-weight="700" font-size="10" fill="#64748b">SUPPLIER</text>
+  <rect x="135" y="314" width="845" height="94" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+
+  <!-- START EVENT -->
+  <circle cx="168" cy="75" r="15" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="168" y="79" text-anchor="middle" font-weight="800" font-size="8.5" fill="#0f172a">START</text>
+  <line x1="183" y1="75" x2="205" y2="75" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Task W1: Outbound Dispatch -->
+  <rect x="208" y="54" width="128" height="42" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="272" y="72" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Outbound Dispatch</text>
+  <text x="272" y="86" text-anchor="middle" font-size="9.5" fill="#475569">WH/OUT/00002</text>
+
+  <!-- Arrow W1 -> E1 -->
+  <line x1="272" y1="96" x2="272" y2="146" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- Gateway E1: Stock < Min (100)? -->
+  <polygon points="272,148 294,171 272,194 250,171" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="272" y="141" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">Stock &lt; Min (100)?</text>
+
+  <!-- No branch -> End 1 (Stock OK) -->
+  <path d="M 250 171 L 200 171" fill="none" stroke="#059669" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <text x="226" y="164" text-anchor="middle" font-size="9" font-weight="700" fill="#059669">NO</text>
+  <circle cx="178" cy="171" r="15" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+  <circle cx="178" cy="171" r="11" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="178" y="198" text-anchor="middle" font-size="8.5" font-weight="800" fill="#065f46">STOCK OK</text>
+
+  <!-- Yes branch -> E2 -->
+  <line x1="294" y1="171" x2="338" y2="171" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <text x="315" y="164" text-anchor="middle" font-size="9" font-weight="700" fill="#2563eb">YES</text>
+
+  <!-- Task E2: Trigger Reordering Rule -->
+  <rect x="340" y="150" width="134" height="42" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="407" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Reordering Rule</text>
+  <text x="407" y="182" text-anchor="middle" font-size="9.5" fill="#1d4ed8">RR/ST-001/01 (FR-04)</text>
+
+  <!-- Arrow E2 -> E3 -->
+  <line x1="474" y1="171" x2="504" y2="171" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- Task E3: Auto-Generate Draft PO -->
+  <rect x="506" y="150" width="134" height="42" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="573" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Auto-Generate PO</text>
+  <text x="573" y="182" text-anchor="middle" font-size="9.5" fill="#1d4ed8">P00001 (230 Reams)</text>
+
+  <!-- Arrow E3 -> P1 -->
+  <line x1="573" y1="192" x2="573" y2="244" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Task P1: Review & Confirm PO -->
+  <rect x="506" y="246" width="134" height="42" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="573" y="264" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Confirm Purchase</text>
+  <text x="573" y="278" text-anchor="middle" font-size="9.5" fill="#475569">Ben Cat Paper Co.</text>
+
+  <!-- Arrow P1 -> S1 -->
+  <line x1="573" y1="288" x2="573" y2="338" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Task S1: Prepare & Deliver 230 Reams -->
+  <rect x="506" y="340" width="144" height="42" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="578" y="358" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Deliver 230 Reams</text>
+  <text x="578" y="372" text-anchor="middle" font-size="9.5" fill="#475569">Supplier Delivery Note</text>
+
+  <!-- Arrow S1 -> W2 (up to Warehouse) -->
+  <path d="M 650 361 L 680 361 L 680 75 L 702 75" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Task W2: Inbound Barcode Scan -->
+  <rect x="704" y="54" width="138" height="42" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="773" y="72" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Scan &amp; Receive Goods</text>
+  <text x="773" y="86" text-anchor="middle" font-size="9.5" fill="#047857">WH/IN/00001 (Bin-04)</text>
+
+  <!-- Arrow W2 -> E4 -->
+  <line x1="773" y1="96" x2="773" y2="148" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- Task E4: 3-Way Inbound Match -->
+  <rect x="704" y="150" width="138" height="42" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="773" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">3-Way Inbound Match</text>
+  <text x="773" y="182" text-anchor="middle" font-size="9.5" fill="#1d4ed8">PO = Receipt = Bill</text>
+
+  <!-- Arrow E4 -> P2 -->
+  <line x1="773" y1="192" x2="773" y2="244" stroke="#059669" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <!-- Task P2: Post Vendor Bill -->
+  <rect x="704" y="246" width="138" height="42" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="773" y="264" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Post Vendor Bill</text>
+  <text x="773" y="278" text-anchor="middle" font-size="9.5" fill="#047857">BILL/2026/11/0001</text>
+
+  <!-- Arrow P2 -> End 2 -->
+  <line x1="842" y1="267" x2="884" y2="267" stroke="#059669" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <!-- End 2: Stock Replenished & Paid -->
+  <circle cx="912" cy="267" r="16" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+  <circle cx="912" cy="267" r="12" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="912" y="297" text-anchor="middle" font-size="8.5" font-weight="800" fill="#065f46">REPLENISHED</text>
+  <text x="912" y="307" text-anchor="middle" font-size="8" font-weight="700" fill="#047857">&amp; MATCHED</text>
+</svg>

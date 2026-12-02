@@ -1,0 +1,73 @@
+<mxfile host="Electron" modified="2026-12-02T07:59:00.000Z" agent="Antigravity Draw.io Generator" version="24.7.17">
+  <diagram id="bp4-swimlane" name="BP4 Credit Control &amp; AR">
+    <mxGraphModel dx="1100" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1060" pageHeight="480" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="pool" value="TO-BE SWIMLANE (BP4) | B2B CREDIT CONTROL &amp; 3-WAY AR RECONCILIATION" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=1;startSize=30;horizontalStack=0;fillColor=#eff6ff;strokeColor=#2563eb;fontStyle=1;fontColor=#1e3a8a;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="980" height="410" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane1" value="SALES&#xa;REPRESENTATIVE" style="swimlane;horizontal=0;startSize=130;fillColor=#ffffff;strokeColor=#94a3b8;fontStyle=1;fontColor=#334155;" vertex="1" parent="pool">
+          <mxGeometry y="30" width="980" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="start" value="START" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e2e8f0;strokeColor=#475569;strokeWidth=2;fontStyle=1;fontSize=9;" vertex="1" parent="lane1">
+          <mxGeometry x="150" y="28" width="36" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1" value="Draft B2B Quotation&#xa;S00003 (Hoang Gia)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#475569;fontStyle=1;fontSize=10;" vertex="1" parent="lane1">
+          <mxGeometry x="210" y="24" width="135" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2" value="Request Clearance&#xa;Order Kept in Draft" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#991b1b;fontStyle=1;fontSize=10;" vertex="1" parent="lane1">
+          <mxGeometry x="415" y="24" width="135" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="end1" value="HOLD" style="ellipse;shape=doubleEllipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#991b1b;fontStyle=1;fontSize=8.5;" vertex="1" parent="lane1">
+          <mxGeometry x="590" y="26" width="40" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane2" value="CENTRAL SYSTEM&#xa;(CREDIT &amp; AR ENGINE)" style="swimlane;horizontal=0;startSize=130;fillColor=#f8fafc;strokeColor=#94a3b8;fontStyle=1;fontColor=#1d4ed8;" vertex="1" parent="pool">
+          <mxGeometry y="125" width="980" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="Debt &gt; 50M&#xa;/ 30d?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#dc2626;fontStyle=1;fontSize=9;" vertex="1" parent="lane2">
+          <mxGeometry x="242" y="18" width="70" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="Credit Alert Ribbon&#xa;Escalate Approval (FR-03)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#991b1b;fontStyle=1;fontSize=10;" vertex="1" parent="lane2">
+          <mxGeometry x="350" y="25" width="142" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="3-Way AR Match&#xa;SO = WH/OUT = INV" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;fontSize=10;" vertex="1" parent="lane2">
+          <mxGeometry x="645" y="25" width="135" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="In Payment&#xa;AR Cleared" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;fontSize=10;" vertex="1" parent="lane2">
+          <mxGeometry x="802" y="25" width="104" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="end2" value="PAID" style="ellipse;shape=doubleEllipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d1fae5;strokeColor=#059669;fontColor=#065f46;fontStyle=1;fontSize=8.5;" vertex="1" parent="lane2">
+          <mxGeometry x="928" y="27" width="40" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane3" value="SALES DIRECTOR /&#xa;CREDIT CONTROLLER" style="swimlane;horizontal=0;startSize=130;fillColor=#ffffff;strokeColor=#94a3b8;fontStyle=1;fontColor=#334155;" vertex="1" parent="pool">
+          <mxGeometry y="220" width="980" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="m1" value="Exception&#xa;Approved?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#b45309;fontStyle=1;fontSize=9;" vertex="1" parent="lane3">
+          <mxGeometry x="386" y="18" width="70" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="m2" value="Two-Tier Approval&#xa;Confirm Order Release" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#059669;fontColor=#065f46;fontStyle=1;fontSize=10;" vertex="1" parent="lane3">
+          <mxGeometry x="495" y="25" width="138" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane4" value="FINANCE &amp;&#xa;ACCOUNTING (AR)" style="swimlane;horizontal=0;startSize=130;fillColor=#ffffff;strokeColor=#94a3b8;fontStyle=1;fontColor=#334155;" vertex="1" parent="pool">
+          <mxGeometry y="315" width="980" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="a1" value="Post &amp; Match VCB&#xa;INV/2026/00001 (Net 30)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#059669;fontColor=#065f46;fontStyle=1;fontSize=10;" vertex="1" parent="lane4">
+          <mxGeometry x="645" y="25" width="145" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="c1" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#475569;" edge="1" parent="pool" source="start" target="s1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="c2" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#2563eb;" edge="1" parent="pool" source="s1" target="e1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="c3" value="YES" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#dc2626;fontColor=#dc2626;fontStyle=1;" edge="1" parent="pool" source="e1" target="e2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="c4" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#475569;" edge="1" parent="pool" source="e2" target="m1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="c5" value="NO" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#dc2626;fontColor=#dc2626;fontStyle=1;" edge="1" parent="pool" source="m1" target="s2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="c6" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#dc2626;" edge="1" parent="pool" source="s2" target="end1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="c7" value="YES" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#059669;fontColor=#059669;fontStyle=1;" edge="1" parent="pool" source="m1" target="m2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="c8" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#059669;" edge="1" parent="pool" source="m2" target="e3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="c9" value="NO (OK)" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#059669;fontColor=#059669;fontStyle=1;" edge="1" parent="pool" source="e1" target="e3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="c10" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#059669;" edge="1" parent="pool" source="e3" target="a1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="c11" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#2563eb;" edge="1" parent="pool" source="a1" target="e4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="c12" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#059669;" edge="1" parent="pool" source="e4" target="end2"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
