@@ -344,7 +344,7 @@ To ground requirements engineering in concrete wholesale realities, OfficePro's 
 | :--- | :---: | :---: | :--- |
 | **1. Enterprise Profile, 10 SKUs & Scope** | **Accountable / Responsible** | Responsible | Case background, 10 Master SKUs, facilities, and boundaries *(Presented by Binh)*. |
 | **2. Stakeholder Elicitation & Info Needs** | **Accountable / Responsible** *(Sales & Purchasing)* | Responsible *(Warehouse & Accounting)* | Power/Interest Grid, Interviews, Info Needs Matrix *(Presented by Thuan)*. |
-| **3. AS-IS / TO-BE BPMN & 5-Whys Analysis** | **Accountable / Responsible** *(Sales & Root Cause)* | Responsible *(Swimlanes & Bottlenecks)* | 5 Core Processes, AS-IS/TO-BE Swimlanes (BP1, BP2, BP4) *(Co-presented 50/50)*. |
+| **3. AS-IS / TO-BE BPMN & 5-Whys Analysis** | **Accountable / Responsible** *(Fig 3.2 AS-IS BP1, Fig 3.4 TO-BE BP2 & 5-Whys)* | **Accountable / Responsible** *(Fig 3.3 TO-BE BP1, Fig 3.5 TO-BE BP4)* | 4 Swimlane BPMN diagrams split 50/50 (2 Swimlanes each) *(Co-presented 50/50)*. |
 | **4. MoSCoW Requirements & RTM Matrix** | Responsible | **Accountable / Responsible** | `BR-01..05`, `FR-01..08`, Business Rules & 2-way RTM *(Presented by Thuan)*. |
 | **5. Enterprise Use Cases (Cockburn)** | **Accountable / Responsible** *(Architecture & Sales)* | Responsible *(Inventory & Invoicing)* | Enterprise Use Case Diagram & 3 full Cockburn specs *(Presented by Binh)*. |
 | **6. Live Odoo ERP Configuration & UAT** | **Accountable / Responsible** *(Sales & PO `P00001`)* | **Accountable / Responsible** *(Inventory, 3-Way Match & UAT)* | 25 apps, 20+ transactions, 8 UAT cases (`TC-01..08`), Fit-Gap *(Co-demoed live)*. |
@@ -1430,8 +1430,8 @@ Both active group members (**Vo Duy Binh - Student ID: 22301500** and **Pham Ngu
 
 | Presenter | Assigned Role & Domain | Assigned Slides (24 Total) | Live Odoo Demo Walkthrough Scope |
 | :--- | :--- | :---: | :--- |
-| **Vo Duy Binh** *(22301500)* | **Speaker 1 — Team Leader / Lead BA & SA**<br/>*(Sales & Purchasing Modules)* | **12 Slides:**<br/>`1, 2, 3, 4, 5, 9, 10, 11, 14, 15, 20, 21` + Co-Lead `24` (ROI) | Demonstrates 10 Master SKUs (`ST-001..010`), Contract Pricelist on **`S00001`**, and Automated Reorder **`P00001`**. |
-| **Pham Nguyen Gia Thuan** *(22204631)* | **Speaker 2 — QA & Solution Configurator**<br/>*(Inventory, Invoicing & UAT)* | **12 Slides:**<br/>`6, 7, 8, 12, 13, 16, 17, 18, 19, 22, 23` + Co-Lead `24` (Q&A) | Demonstrates Delivery **`WH/OUT/00002`**, 3-Way Matched Invoice **`INV/2026/00001`**, and Credit Alert **`S00003`**. |
+| **Vo Duy Binh** *(22301500)* | **Speaker 1 — Team Leader / Lead BA & SA**<br/>*(Sales, Purchasing & Swimlanes Fig 3.2, 3.4)* | **12 Slides:**<br/>`1, 2, 3, 4, 5, 9, 10, 11, 14, 15, 20, 21` + Co-Lead `24` (ROI) | Presents **AS-IS BP1 (Fig 3.2)** & **TO-BE BP2 Procurement (Fig 3.4)** Swimlanes; demos 10 SKUs, **`S00001`**, and **`P00001`**. |
+| **Pham Nguyen Gia Thuan** *(22204631)* | **Speaker 2 — QA & Solution Configurator**<br/>*(Inventory, Invoicing & Swimlanes Fig 3.3, 3.5)* | **12 Slides:**<br/>`6, 7, 8, 12, 13, 16, 17, 18, 19, 22, 23` + Co-Lead `24` (Q&A) | Presents **TO-BE BP1 (Fig 3.3)** & **TO-BE BP4 Credit/AR (Fig 3.5)** Swimlanes; demos **`WH/OUT/00002`**, **`INV/2026/00001`**, and **`S00003`**. |
 
 ---
 
