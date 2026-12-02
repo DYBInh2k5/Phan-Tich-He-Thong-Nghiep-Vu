@@ -111,8 +111,10 @@ The project team would like to express our deepest gratitude to **MSc. Nguyen Th
 * **Figure 1.1:** Organizational Hierarchy & Operational Departmental Structure
 * **Figure 2.1:** Stakeholder Power/Interest Matrix (2x2 Grid)
 * **Figure 3.1:** Five Core Business Processes Integration Relationship Map
-* **Figure 3.2:** AS-IS Cross-Functional Swimlane BPMN Diagram — Current Order Fulfillment
-* **Figure 3.3:** TO-BE Cross-Functional Swimlane BPMN Diagram — Automated Order Fulfillment
+* **Figure 3.2:** AS-IS Cross-Functional Swimlane BPMN Diagram — Current Order Fulfillment (BP1)
+* **Figure 3.3:** TO-BE Cross-Functional Swimlane BPMN Diagram — Automated Order Fulfillment (BP1)
+* **Figure 3.4:** TO-BE Cross-Functional Swimlane BPMN Diagram — Automated Inventory Replenishment & Inbound Procurement (BP2)
+* **Figure 3.5:** TO-BE Cross-Functional Swimlane BPMN Diagram — B2B Credit Control & 3-Way AR Reconciliation (BP4)
 * **Figure 5.1:** Enterprise Use Case Diagram — OfficePro Distribution ERP Architecture
 * **Figure 6.1:** Odoo ERP Main Operations Dashboard — OfficePro Distribution Co., Ltd.
 * **Figure 6.2:** End-to-End TO-BE Transaction Workflow Mapped to Odoo ERP Modules
@@ -355,17 +357,17 @@ To ground requirements engineering in concrete wholesale realities, OfficePro's 
 | **Vo Duy Binh**           | **22301500** | **BP1:** Processing Customer Orders<br/>**BP2:** Verifying Contract Prices<br/>**BP4:** Reviewing Replenishment Needs | Scope definition, contract pricing engine rules, quotation approval workflows, reorder point thresholds, purchase requisition workflows, AS-IS/TO-BE sales modeling, 5-Whys root cause analysis, master BRD authoring. | **50%** | **100% (On Schedule)** |
 | **Pham Nguyen Gia Thuan** | **22204631** | **BP3:** Checking Product Availability<br/>**BP5:** Receiving Goods & Inspection<br/>**BP-INV:** Invoicing Reconciliation | Multi-warehouse stock tracking, real-time ATP inventory logic, bin location routing, automated 3-way invoice matching, Net 30 credit control policy, MoSCoW requirements framing, QA review.                           | **50%** | **100% (On Schedule)** |
 
-**Table 1.2.1:** Phase 1 Milestone RACI Assignment Matrix & Governance (Aligned 1:1 with Slide 12)
+**Table 1.2.1:** Full Capstone RACI Assignment Matrix & Governance (Phases 1 & 2 — Aligned 1:1 with Slide 5)
 
-| Phase 1 Milestone / Deliverable | Vo Duy Binh (Student ID: 22301500)<br/>*Lead BA & Systems Analyst* | Pham Nguyen Gia Thuan (Student ID: 22204631)<br/>*QA & Solution Configurator* | Operational Output & Scope |
+| Capstone Milestone / Deliverable | Vo Duy Binh (Student ID: 22301500)<br/>*Team Leader / Lead BA & SA* | Pham Nguyen Gia Thuan (Student ID: 22204631)<br/>*QA Specialist & Solution Configurator* | Operational Output & Defense Presentation Scope |
 | :--- | :---: | :---: | :--- |
-| **Enterprise Profile & Scope Definition** | **Accountable / Responsible** | Responsible | Case background, 10 SKUs, facilities, and boundaries. |
-| **Stakeholder Elicitation & Info Needs** | **Accountable / Responsible** *(Sales & Purchasing)* | Responsible *(Warehouse & Accounting)* | AI stakeholder interviews; Information Needs Matrix. |
-| **AS-IS Process & Bottleneck Modeling** | **Accountable / Responsible** *(Sales Order & RFQ)* | Responsible *(Stock Check & Invoicing)* | Maps manual Excel/paper workflows and quantifies friction. |
-| **5-Whys Root Cause Analysis** | **Accountable / Responsible** | Responsible | Analyzes root causes for pricing errors, stockouts, and billing. |
-| **TO-BE Process Re-engineering Design** | **Accountable / Responsible** | Responsible | Designs cross-functional TO-BE integrated BPMN flow. |
-| **MoSCoW Requirements Catalog Framing** | Responsible | **Accountable / Responsible** | Frames FR-01 to FR-08 with Must/Should/Could priorities. |
-| **Phase 1 Master BRD Report Compilation** | **Accountable / Responsible** *(Lead Author)* | Responsible *(QA Review & Editing)* | Compiles Sections 1, 2, and 3 matching course guidelines. |
+| **1. Enterprise Profile, 10 SKUs & Scope** | **Accountable / Responsible** | Responsible | Case background, 10 Master SKUs, facilities, and boundaries *(Presented by Binh)*. |
+| **2. Stakeholder Elicitation & Info Needs** | **Accountable / Responsible** *(Sales & Purchasing)* | Responsible *(Warehouse & Accounting)* | Power/Interest Grid, Interviews, Info Needs Matrix *(Presented by Thuan)*. |
+| **3. AS-IS / TO-BE BPMN & 5-Whys Analysis** | **Accountable / Responsible** *(Sales & Root Cause)* | Responsible *(Swimlanes & Bottlenecks)* | 5 Core Processes, AS-IS/TO-BE Swimlanes (BP1, BP2, BP4) *(Co-presented 50/50)*. |
+| **4. MoSCoW Requirements & RTM Matrix** | Responsible | **Accountable / Responsible** | `BR-01..05`, `FR-01..08`, Business Rules & 2-way RTM *(Presented by Thuan)*. |
+| **5. Enterprise Use Cases (Cockburn)** | **Accountable / Responsible** *(Architecture & Sales)* | Responsible *(Inventory & Invoicing)* | Enterprise Use Case Diagram & 3 full Cockburn specs *(Presented by Binh)*. |
+| **6. Live Odoo ERP Configuration & UAT** | **Accountable / Responsible** *(Sales & PO `P00001`)* | **Accountable / Responsible** *(Inventory, 3-Way Match & UAT)* | 25 apps, 20+ transactions, 8 UAT cases (`TC-01..08`), Fit-Gap *(Co-demoed live)*. |
+| **7. Final Master BRD & Defense (50/50)** | **Accountable / Responsible** *(12 Slides + ROI)* | **Accountable / Responsible** *(12 Slides + Q&A Lead)* | Complete Master BRD, 24-Slide Bilingual Deck, 50/50 Defense *(Equal 50% Split)*. |
 
 ---
 
@@ -763,6 +765,89 @@ flowchart LR
 |    **Receive Goods & Sign e-POD**    | **CUSTOMER**                    | Receiving Officer        | Inspects delivered goods, signs digital e-POD on driver's tablet, receives immediate PDF.                 |           —           | Physical delivery + Driver tablet                 | Timestamped, geo-tagged e-POD signature       | Eliminates lost carbon delivery slips; captures instant legal acceptance upon delivery.                                       |
 |    **Automated 3-Way Match FR-05**    | **CENTRAL SYSTEM (ERP ENGINE)** | Reconciliation Engine    | Programmatic 3-way match comparing Sales Order lines, digital e-POD, and draft invoice charges.           |    **FR-05**    | Confirmed SO + Digital e-POD + Contract Pricelist | 3-Way Match Verification (0% error tolerance) | **Eliminates P-03:** Replaces 15–20 hours/week of manual paper matching with zero-touch automated validation.          |
 | **Auto VAT E-Invoice (Direct Sync)** | **ACCOUNTING & FINANCE**        | Invoicing Engine         | Direct synchronous interface posts AR journal entry and transmits validated VAT invoice to tax authority. | **FR-05, FR-08** | Validated 3-way match result                      | Electronic VAT Invoice + Net 30 Ledger Update | Eliminates 5–7 day billing lag (**FULFILLED & RECONCILED**).                                                           |
+
+---
+
+### 3.4.2. Additional Core Business Process Swimlanes (BP2 & BP4)
+
+To satisfy the full enterprise scope requiring at least three core business processes modeled with formal cross-functional BPMN techniques, Figures 3.4 and 3.5 model **BP2 (Automated Inventory Replenishment & Inbound Procurement)** and **BP4 (B2B Credit Control & 3-Way AR Reconciliation)** across their respective departmental swimlanes.
+
+#### Figure 3.4: TO-BE Cross-Functional Swimlane BPMN Diagram — Automated Inventory Replenishment & Inbound Procurement (BP2)
+
+```mermaid
+flowchart LR
+    subgraph WH["WAREHOUSE OPERATIONS"]
+        W_START((START)) --> W1["Dispatch Outbound Stock\n(WH/OUT/00002)"]
+        W1 --> W2["Scan Inbound Delivery\n& Barcode Check (WH/IN/00001)"]
+        W2 --> W3["Put Away to Designated Bin\n(Aisle-02/Bin-04)"]
+        W3 --> W_END(((STOCK\nREPLENISHED)))
+    end
+
+    subgraph ERP["CENTRAL SYSTEM (ODOO ERP)"]
+        E1{"On-Hand + Forecast\n< Min (100 Reams)?"}
+        E2["Trigger Reordering Rule\n(RR/ST-001/01)"]
+        E3["Auto-Generate Draft PO\n(P00001: 230 Reams)"]
+        E4["3-Way Inbound Match\n(PO = Receipt = Vendor Bill)"]
+    end
+
+    subgraph PURCH["PURCHASING & ACCOUNTING"]
+        P1["Review & Confirm PO\n(P00001 to Ben Cat Paper)"]
+        P2["Receive Vendor Invoice\n& Post Bill (BILL/2026/11/0001)"]
+    end
+
+    subgraph SUPP["EXTERNAL SUPPLIER"]
+        S1["Receive Confirmed PO\n& Prepare 230 Reams"]
+        S2["Deliver Goods + Delivery Note\nto Tan Binh Hub"]
+    end
+
+    W1 --> E1
+    E1 -- "No" --> W_END
+    E1 -- "Yes" --> E2 --> E3 --> P1
+    P1 --> S1 --> S2 --> W2
+    W2 -.->|Qty Received| E4
+    P2 --> E4
+    E4 --> W_END
+```
+
+*Figure 3.4: TO-BE Cross-Functional Swimlane BPMN Diagram — Automated Inventory Replenishment & 3-Way Inbound Procurement (BP2, verified via `P00001`, `WH/IN/00001`, and `BILL/2026/11/0001`)*
+
+#### Figure 3.5: TO-BE Cross-Functional Swimlane BPMN Diagram — B2B Credit Control & 3-Way AR Reconciliation (BP4)
+
+```mermaid
+flowchart LR
+    subgraph SALES["SALES REPRESENTATIVE"]
+        S_START((START)) --> S1["Draft B2B Quotation\n(e.g., S00003 for Hoang Gia)"]
+        S1 --> S2["Receive Hold Notification\n& Request Debt Clearance"]
+        S2 --> S_END1(((ORDER ON\nHOLD)))
+    end
+
+    subgraph ERP["CENTRAL SYSTEM (ODOO CREDIT & AR ENGINE)"]
+        E1{"Total Debt > 50M VND\nOR Overdue > 30d?"}
+        E2["Trigger Credit Alert Ribbon\n& Escalate Approval"]
+        E3["Automated 3-Way Match\n(SO = e-POD/DO = INV)"]
+        E4["Reconcile Bank Feed\n(Status: In Payment)"]
+    end
+
+    subgraph MGR["SALES DIRECTOR / CREDIT CONTROLLER"]
+        M1{"Executive Exception\nApproved?"}
+        M2["Confirm Order Release\n(Two-Tier Role Gate)"]
+    end
+
+    subgraph ACCT["FINANCE & ACCOUNTING (AR)"]
+        A1["Post Electronic VAT Invoice\n(INV/2026/00001 - Net 30)"]
+        A2["Import Vietcombank Statement\n& Match Customer Payment"]
+        A2 --> A_END(((AR\nRECONCILED)))
+    end
+
+    S1 --> E1
+    E1 -- "Yes (Over Limit)" --> E2 --> M1
+    M1 -- "No" --> S2
+    M1 -- "Yes" --> M2 --> E3
+    E1 -- "No (Credit OK)" --> E3
+    E3 --> A1 --> A2 --> E4 --> A_END
+```
+
+*Figure 3.5: TO-BE Cross-Functional Swimlane BPMN Diagram — B2B Credit Control & 3-Way AR Reconciliation (BP4, verified via `S00003` Credit Alert and `INV/2026/00001` Vietcombank match)*
 
 ---
 
