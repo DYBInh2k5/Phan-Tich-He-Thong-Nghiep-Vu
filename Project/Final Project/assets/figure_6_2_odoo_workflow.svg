@@ -1,0 +1,67 @@
+<svg viewBox="0 0 960 320" width="960" height="320" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Inter', 'Segoe UI', Arial, sans-serif; background: #ffffff;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="28" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="14" y="19" font-weight="800" font-size="12" fill="#0f172a">END-TO-END TO-BE TRANSACTION WORKFLOW ON LIVE ODOO ERP</text>
+  <text x="680" y="18" font-size="10.5" fill="#475569" font-weight="600">Figure 6.2 — Live Prototype Architecture</text>
+
+  <!-- Step 1: Sales -->
+  <rect x="25" y="65" width="195" height="125" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <rect x="25" y="65" width="195" height="28" rx="8" fill="#2563eb"/>
+  <text x="122" y="84" text-anchor="middle" font-weight="700" font-size="11" fill="#ffffff">1. SALES MODULE</text>
+  <text x="122" y="112" text-anchor="middle" font-weight="700" font-size="10.5" fill="#1e3a8a">Order: S00001 (3,575,000 ₫)</text>
+  <text x="122" y="130" text-anchor="middle" font-size="9.5" fill="#334155">• Contract Pricelist: 65,000 ₫</text>
+  <text x="122" y="146" text-anchor="middle" font-size="9.5" fill="#334155">• Real-Time ATP Stock Check</text>
+  <text x="122" y="162" text-anchor="middle" font-size="9.5" fill="#dc2626">• Credit Alert Gate (S00003)</text>
+  <text x="122" y="180" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1d4ed8">Owner: Vo Duy Binh</text>
+
+  <line x1="220" y1="127" x2="262" y2="127" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 2: Inventory -->
+  <rect x="265" y="65" width="205" height="125" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <rect x="265" y="65" width="205" height="28" rx="8" fill="#059669"/>
+  <text x="367" y="84" text-anchor="middle" font-weight="700" font-size="11" fill="#ffffff">2. INVENTORY &amp; BARCODE</text>
+  <text x="367" y="112" text-anchor="middle" font-weight="700" font-size="10.5" fill="#065f46">Delivery: WH/OUT/00002</text>
+  <text x="367" y="130" text-anchor="middle" font-size="9.5" fill="#334155">• Auto-Reserve 50 Reams ST-001</text>
+  <text x="367" y="146" text-anchor="middle" font-size="9.5" fill="#334155">• Pick from Aisle-02/Bin-04</text>
+  <text x="367" y="162" text-anchor="middle" font-size="9.5" fill="#047857">• Status: Done (Stock Deducted)</text>
+  <text x="367" y="180" text-anchor="middle" font-size="8.5" font-weight="700" fill="#059669">Owner: Pham Nguyen Gia Thuan</text>
+
+  <line x1="470" y1="127" x2="512" y2="127" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- Step 3: Invoicing & Accounting -->
+  <rect x="515" y="65" width="205" height="125" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <rect x="515" y="65" width="205" height="28" rx="8" fill="#d97706"/>
+  <text x="617" y="84" text-anchor="middle" font-weight="700" font-size="11" fill="#ffffff">3. INVOICING &amp; ACCOUNTING</text>
+  <text x="617" y="112" text-anchor="middle" font-weight="700" font-size="10.5" fill="#92400e">Invoice: INV/2026/00001</text>
+  <text x="617" y="130" text-anchor="middle" font-size="9.5" fill="#334155">• 3-Way Match (Delivered Qty)</text>
+  <text x="617" y="146" text-anchor="middle" font-size="9.5" fill="#334155">• Net 30 Payment Terms</text>
+  <text x="617" y="162" text-anchor="middle" font-size="9.5" fill="#047857">• Status: In Payment (VCB)</text>
+  <text x="617" y="180" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b45309">Owner: Pham Nguyen Gia Thuan</text>
+
+  <line x1="720" y1="127" x2="758" y2="127" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- Step 4: Outcomes -->
+  <rect x="760" y="65" width="175" height="125" rx="8" fill="#0f2a4a" stroke="#0f2a4a" stroke-width="1.8"/>
+  <text x="847" y="92" text-anchor="middle" font-weight="800" font-size="11.5" fill="#ffffff">VERIFIED BUSINESS ROI</text>
+  <text x="847" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#4ade80">✓ 0% Pricing Error</text>
+  <text x="847" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#4ade80">✓ -95% Stockouts</text>
+  <text x="847" y="158" text-anchor="middle" font-size="10" font-weight="700" fill="#4ade80">✓ -90% AR Time</text>
+  <text x="847" y="178" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fbbf24">~50M VND/Mo Saved</text>
+
+  <!-- Bottom Replenishment Loop -->
+  <path d="M 367 190 L 367 224" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <rect x="190" y="226" width="580" height="72" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="480" y="248" text-anchor="middle" font-weight="700" font-size="11" fill="#5b21b6">4. AUTOMATED REPLENISHMENT LOOP (PURCHASE MODULE)</text>
+  <text x="480" y="268" text-anchor="middle" font-size="10" fill="#334155">Stock &lt; Min (100) ➔ Trigger Reordering Rule RR/ST-001/01 ➔ Auto PO P00001 (230 Reams, 13.156M ₫)</text>
+  <text x="480" y="285" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6d28d9">Inbound Receipt WH/IN/00001 (Done) ➔ Vendor Bill BILL/2026/11/0001 (3-Way Matched &amp; In Payment)</text>
+</svg>

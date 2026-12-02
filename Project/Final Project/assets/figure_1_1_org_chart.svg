@@ -1,0 +1,63 @@
+<svg viewBox="0 0 860 320" width="860" height="320" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Inter', 'Segoe UI', Arial, sans-serif; background: #ffffff;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="28" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="14" y="19" font-weight="800" font-size="12" fill="#0f172a">ORGANIZATIONAL HIERARCHY &amp; DEPARTMENTAL STRUCTURE</text>
+  <text x="640" y="18" font-size="10.5" fill="#475569" font-weight="600">Figure 1.1 — OfficePro Distribution Co., Ltd.</text>
+
+  <!-- CEO / Board -->
+  <rect x="305" y="48" width="250" height="54" rx="8" fill="#0f2a4a" stroke="#0f2a4a" stroke-width="1.5"/>
+  <text x="430" y="71" text-anchor="middle" font-weight="700" font-size="12" fill="#ffffff">Board of Directors / Business Owner</text>
+  <text x="430" y="88" text-anchor="middle" font-size="10" fill="#cbd5e1">Strategic Governance &amp; Capital Approval</text>
+
+  <!-- Connector lines -->
+  <line x1="430" y1="102" x2="430" y2="128" stroke="#64748b" stroke-width="1.8"/>
+  <line x1="115" y1="128" x2="745" y2="128" stroke="#64748b" stroke-width="1.8"/>
+  <line x1="115" y1="128" x2="115" y2="152" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="325" y1="128" x2="325" y2="152" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="535" y1="128" x2="535" y2="152" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="745" y1="128" x2="745" y2="152" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Sales Dept -->
+  <rect x="20" y="154" width="190" height="134" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="20" y="154" width="190" height="32" rx="8" fill="#2563eb"/>
+  <text x="115" y="175" text-anchor="middle" font-weight="700" font-size="11.5" fill="#ffffff">Sales Department</text>
+  <text x="115" y="205" text-anchor="middle" font-weight="700" font-size="10.5" fill="#1e3a8a">Sales Manager &amp; B2B Reps</text>
+  <text x="115" y="225" text-anchor="middle" font-size="9.5" fill="#334155">• Corporate Framework Contracts</text>
+  <text x="115" y="241" text-anchor="middle" font-size="9.5" fill="#334155">• B2B Quotations &amp; Sales Orders</text>
+  <text x="115" y="257" text-anchor="middle" font-size="9.5" fill="#334155">• Client Retention &amp; Tier Pricing</text>
+  <text x="115" y="276" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8">Odoo: Sales &amp; CRM</text>
+
+  <!-- Purchasing Dept -->
+  <rect x="230" y="154" width="190" height="134" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <rect x="230" y="154" width="190" height="32" rx="8" fill="#7c3aed"/>
+  <text x="325" y="175" text-anchor="middle" font-weight="700" font-size="11.5" fill="#ffffff">Purchasing Department</text>
+  <text x="325" y="205" text-anchor="middle" font-weight="700" font-size="10.5" fill="#4c1d95">Procurement Manager</text>
+  <text x="325" y="225" text-anchor="middle" font-size="9.5" fill="#334155">• Safety Stock Monitoring</text>
+  <text x="325" y="241" text-anchor="middle" font-size="9.5" fill="#334155">• Multi-Vendor RFQ &amp; POs</text>
+  <text x="325" y="257" text-anchor="middle" font-size="9.5" fill="#334155">• Supplier Lead-Time Control</text>
+  <text x="325" y="276" text-anchor="middle" font-size="9" font-weight="700" fill="#6d28d9">Odoo: Purchase</text>
+
+  <!-- Warehouse Dept -->
+  <rect x="440" y="154" width="190" height="134" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <rect x="440" y="154" width="190" height="32" rx="8" fill="#059669"/>
+  <text x="535" y="175" text-anchor="middle" font-weight="700" font-size="11.5" fill="#ffffff">Warehouse &amp; Logistics</text>
+  <text x="535" y="205" text-anchor="middle" font-weight="700" font-size="10.5" fill="#065f46">Warehouse Keepers &amp; Drivers</text>
+  <text x="535" y="225" text-anchor="middle" font-size="9.5" fill="#334155">• Tan Binh (2,500m²) &amp; Bien Hoa</text>
+  <text x="535" y="241" text-anchor="middle" font-size="9.5" fill="#334155">• Bin Picking &amp; Barcode Scan</text>
+  <text x="535" y="257" text-anchor="middle" font-size="9.5" fill="#334155">• Outbound Dispatch &amp; e-POD</text>
+  <text x="535" y="276" text-anchor="middle" font-size="9" font-weight="700" fill="#047857">Odoo: Inventory &amp; Barcode</text>
+
+  <!-- Accounting Dept -->
+  <rect x="650" y="154" width="190" height="134" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="650" y="154" width="190" height="32" rx="8" fill="#d97706"/>
+  <text x="745" y="175" text-anchor="middle" font-weight="700" font-size="11.5" fill="#ffffff">Finance &amp; Accounting</text>
+  <text x="745" y="205" text-anchor="middle" font-weight="700" font-size="10.5" fill="#92400e">Chief Accountant &amp; AR Staff</text>
+  <text x="745" y="225" text-anchor="middle" font-size="9.5" fill="#334155">• 3-Way Invoice Reconciliation</text>
+  <text x="745" y="241" text-anchor="middle" font-size="9.5" fill="#334155">• Net 30 Credit Hold Control</text>
+  <text x="745" y="257" text-anchor="middle" font-size="9.5" fill="#334155">• Circular 78 VAT e-Invoicing</text>
+  <text x="745" y="276" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">Odoo: Accounting &amp; Invoicing</text>
+</svg>

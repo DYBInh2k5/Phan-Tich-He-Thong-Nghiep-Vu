@@ -1,0 +1,73 @@
+<svg viewBox="0 0 860 360" width="860" height="360" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Inter', 'Segoe UI', Arial, sans-serif; background: #ffffff;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="28" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="14" y="19" font-weight="800" font-size="12" fill="#0f172a">STAKEHOLDER POWER / INTEREST MATRIX (2x2 GOVERNANCE GRID)</text>
+  <text x="640" y="18" font-size="10.5" fill="#475569" font-weight="600">Figure 2.1 — Stakeholder Analysis</text>
+
+  <!-- Y Axis Label -->
+  <text x="24" y="185" text-anchor="middle" font-weight="800" font-size="11" fill="#0f2a4a" transform="rotate(-90 24 185)">POWER / INFLUENCE</text>
+  <line x1="48" y1="310" x2="48" y2="48" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="48" y="42" text-anchor="middle" font-weight="700" font-size="9.5" fill="#334155">HIGH</text>
+
+  <!-- X Axis Label -->
+  <line x1="48" y1="310" x2="825" y2="310" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="435" y="346" text-anchor="middle" font-weight="800" font-size="11" fill="#0f2a4a">INTEREST IN ERP TRANSFORMATION</text>
+  <text x="72" y="326" font-weight="700" font-size="9.5" fill="#64748b">LOW INTEREST</text>
+  <text x="780" y="326" font-weight="700" font-size="9.5" fill="#64748b">HIGH INTEREST</text>
+
+  <!-- Quadrant 1: KEEP SATISFIED (Top Left) -->
+  <rect x="65" y="50" width="370" height="122" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="65" y="50" width="370" height="28" rx="8" fill="#fef3c7"/>
+  <text x="250" y="69" text-anchor="middle" font-weight="800" font-size="11" fill="#92400e">KEEP SATISFIED (High Power, Low-Med Interest)</text>
+  <rect x="85" y="90" width="155" height="66" rx="6" fill="#ffffff" stroke="#fbbf24" stroke-width="1"/>
+  <text x="162" y="110" text-anchor="middle" font-weight="700" font-size="10.5" fill="#0f172a">Chief Accountant</text>
+  <text x="162" y="126" text-anchor="middle" font-size="9" fill="#475569">3-Way Match &amp; Credit Hold</text>
+  <text x="162" y="141" text-anchor="middle" font-size="9" fill="#b45309">Net 30 Compliance</text>
+  <rect x="260" y="90" width="155" height="66" rx="6" fill="#ffffff" stroke="#fbbf24" stroke-width="1"/>
+  <text x="337" y="110" text-anchor="middle" font-weight="700" font-size="10.5" fill="#0f172a">Purchasing Manager</text>
+  <text x="337" y="126" text-anchor="middle" font-size="9" fill="#475569">Auto Reorder Thresholds</text>
+  <text x="337" y="141" text-anchor="middle" font-size="9" fill="#b45309">Vendor Lead-Time SLA</text>
+
+  <!-- Quadrant 2: MANAGE CLOSELY (Top Right) -->
+  <rect x="445" y="50" width="370" height="122" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="445" y="50" width="370" height="28" rx="8" fill="#dbeafe"/>
+  <text x="630" y="69" text-anchor="middle" font-weight="800" font-size="11" fill="#1e3a8a">MANAGE CLOSELY (High Power, High Interest)</text>
+  <rect x="465" y="90" width="155" height="66" rx="6" fill="#ffffff" stroke="#60a5fa" stroke-width="1"/>
+  <text x="542" y="110" text-anchor="middle" font-weight="700" font-size="10.5" fill="#0f172a">Business Owner</text>
+  <text x="542" y="126" text-anchor="middle" font-size="9" fill="#475569">Project Sponsor &amp; ROI</text>
+  <text x="542" y="141" text-anchor="middle" font-size="9" fill="#1d4ed8">50M VND/Mo Savings</text>
+  <rect x="640" y="90" width="155" height="66" rx="6" fill="#ffffff" stroke="#60a5fa" stroke-width="1"/>
+  <text x="717" y="110" text-anchor="middle" font-weight="700" font-size="10.5" fill="#0f172a">Sales Manager</text>
+  <text x="717" y="126" text-anchor="middle" font-size="9" fill="#475569">B2B Contract Pricelists</text>
+  <text x="717" y="141" text-anchor="middle" font-size="9" fill="#1d4ed8">Eliminate 5–8% Errors</text>
+
+  <!-- Quadrant 3: MONITOR (Bottom Left) -->
+  <rect x="65" y="180" width="370" height="122" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="65" y="180" width="370" height="28" rx="8" fill="#e2e8f0"/>
+  <text x="250" y="199" text-anchor="middle" font-weight="800" font-size="11" fill="#334155">MONITOR (Low Power, Low Interest)</text>
+  <rect x="85" y="220" width="155" height="66" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="162" y="240" text-anchor="middle" font-weight="700" font-size="10.5" fill="#0f172a">Retail Sub-Dealers</text>
+  <text x="162" y="256" text-anchor="middle" font-size="9" fill="#475569">Tier-3 Wholesale Buyers</text>
+  <text x="162" y="271" text-anchor="middle" font-size="9" fill="#64748b">Accurate VAT Invoices</text>
+  <rect x="260" y="220" width="155" height="66" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="337" y="240" text-anchor="middle" font-weight="700" font-size="10.5" fill="#0f172a">External Suppliers</text>
+  <text x="337" y="256" text-anchor="middle" font-size="9" fill="#475569">Double A, Ben Cat, Thien Long</text>
+  <text x="337" y="271" text-anchor="middle" font-size="9" fill="#64748b">Clear PO Specifications</text>
+
+  <!-- Quadrant 4: KEEP INFORMED (Bottom Right) -->
+  <rect x="445" y="180" width="370" height="122" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <rect x="445" y="180" width="370" height="28" rx="8" fill="#d1fae5"/>
+  <text x="630" y="199" text-anchor="middle" font-weight="800" font-size="11" fill="#065f46">KEEP INFORMED (Low Power, High Interest)</text>
+  <rect x="465" y="220" width="155" height="66" rx="6" fill="#ffffff" stroke="#34d399" stroke-width="1"/>
+  <text x="542" y="240" text-anchor="middle" font-weight="700" font-size="10.5" fill="#0f172a">B2B Sales Reps</text>
+  <text x="542" y="256" text-anchor="middle" font-size="9" fill="#475569">Daily ERP End-Users</text>
+  <text x="542" y="271" text-anchor="middle" font-size="9" fill="#047857">Real-Time ATP Visibility</text>
+  <rect x="640" y="220" width="155" height="66" rx="6" fill="#ffffff" stroke="#34d399" stroke-width="1"/>
+  <text x="717" y="240" text-anchor="middle" font-weight="700" font-size="10.5" fill="#0f172a">Warehouse Keepers</text>
+  <text x="717" y="256" text-anchor="middle" font-size="9" fill="#475569">Tan Binh &amp; Bien Hoa Hubs</text>
+  <text x="717" y="271" text-anchor="middle" font-size="9" fill="#047857">Barcode Bin Picking</text>
+</svg>

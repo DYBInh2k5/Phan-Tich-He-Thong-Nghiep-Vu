@@ -1,0 +1,126 @@
+<svg viewBox="0 0 980 520" width="980" height="520" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Inter', 'Segoe UI', Arial, sans-serif; background: #ffffff;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="980" height="28" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="14" y="19" font-weight="800" font-size="12" fill="#0f172a">ENTERPRISE USE CASE DIAGRAM — OFFICEPRO DISTRIBUTION ERP</text>
+  <text x="720" y="18" font-size="10.5" fill="#475569" font-weight="600">Figure 5.1 — UML 2.0 System Boundary</text>
+
+  <!-- System Boundary Box -->
+  <rect x="190" y="42" width="600" height="462" rx="10" fill="#f8fafc" stroke="#0f2a4a" stroke-width="2"/>
+  <text x="490" y="64" text-anchor="middle" font-weight="800" font-size="12.5" fill="#0f2a4a">OfficePro Distribution Enterprise System (Odoo ERP Cloud)</text>
+
+  <!-- Sub-domain 1: Sales Management -->
+  <rect x="210" y="78" width="275" height="202" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="347" y="96" text-anchor="middle" font-weight="700" font-size="11" fill="#1e40af">Sales Management Domain</text>
+  <ellipse cx="347" cy="126" rx="115" ry="20" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="347" y="124" text-anchor="middle" font-weight="700" font-size="9.5" fill="#1e3a8a">UC-SALES-01: Apply Contract</text>
+  <text x="347" y="135" text-anchor="middle" font-size="8.5" fill="#475569">Pricing &amp; Generate Quote</text>
+
+  <ellipse cx="347" cy="176" rx="115" ry="20" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="347" y="174" text-anchor="middle" font-weight="700" font-size="9.5" fill="#1e3a8a">UC-SALES-02: Query Real-Time</text>
+  <text x="347" y="185" text-anchor="middle" font-size="8.5" fill="#475569">Multi-Hub ATP Stock</text>
+
+  <ellipse cx="347" cy="226" rx="115" ry="20" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="347" y="224" text-anchor="middle" font-weight="700" font-size="9.5" fill="#1e3a8a">UC-SALES-04: Confirm Sales</text>
+  <text x="347" y="235" text-anchor="middle" font-size="8.5" fill="#475569">Order &amp; Reserve Stock</text>
+
+  <ellipse cx="347" cy="264" rx="105" ry="13" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="347" y="267" text-anchor="middle" font-weight="700" font-size="8.5" fill="#92400e">UC-SALES-03: Discount Override</text>
+
+  <!-- Sub-domain 2: Inventory Operations -->
+  <rect x="498" y="78" width="275" height="202" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="635" y="96" text-anchor="middle" font-weight="700" font-size="11" fill="#065f46">Inventory Operations Domain</text>
+  <ellipse cx="635" cy="128" rx="115" ry="20" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="635" y="126" text-anchor="middle" font-weight="700" font-size="9.5" fill="#065f46">UC-INV-01: Inbound Receiving</text>
+  <text x="635" y="137" text-anchor="middle" font-size="8.5" fill="#475569">&amp; Barcode Logging (WH/IN)</text>
+
+  <ellipse cx="635" cy="182" rx="115" ry="20" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="635" y="180" text-anchor="middle" font-weight="700" font-size="9.5" fill="#065f46">UC-INV-02: Bin-Guided Picking</text>
+  <text x="635" y="191" text-anchor="middle" font-size="8.5" fill="#475569">&amp; Dispatch (WH/OUT)</text>
+
+  <ellipse cx="635" cy="236" rx="115" ry="20" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="635" y="234" text-anchor="middle" font-weight="700" font-size="9.5" fill="#065f46">UC-INV-03: e-POD Sign-off</text>
+  <text x="635" y="245" text-anchor="middle" font-size="8.5" fill="#475569">&amp; Safety Stock Monitoring</text>
+
+  <!-- Sub-domain 3: Procurement -->
+  <rect x="210" y="292" width="275" height="198" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="347" y="310" text-anchor="middle" font-weight="700" font-size="11" fill="#5b21b6">Procurement Domain</text>
+  <ellipse cx="347" cy="352" rx="115" ry="22" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="347" y="350" text-anchor="middle" font-weight="700" font-size="9.5" fill="#4c1d95">UC-PURCH-01: Auto Reorder</text>
+  <text x="347" y="361" text-anchor="middle" font-size="8.5" fill="#475569">Draft PR/PO Trigger (P00001)</text>
+
+  <ellipse cx="347" cy="422" rx="115" ry="22" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="347" y="420" text-anchor="middle" font-weight="700" font-size="9.5" fill="#4c1d95">UC-PURCH-02: Multi-Vendor</text>
+  <text x="347" y="431" text-anchor="middle" font-size="8.5" fill="#475569">RFQ Comparison &amp; PO Issue</text>
+
+  <!-- Sub-domain 4: Accounting & Credit -->
+  <rect x="498" y="292" width="275" height="198" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="635" y="310" text-anchor="middle" font-weight="700" font-size="11" fill="#92400e">Invoicing &amp; Credit Domain</text>
+  <ellipse cx="635" cy="346" rx="115" ry="20" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <text x="635" y="344" text-anchor="middle" font-weight="700" font-size="9.5" fill="#92400e">UC-ACC-01: Automated 3-Way</text>
+  <text x="635" y="355" text-anchor="middle" font-size="8.5" fill="#475569">Match &amp; VAT e-Invoice</text>
+
+  <ellipse cx="635" cy="402" rx="115" ry="20" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="635" y="400" text-anchor="middle" font-weight="700" font-size="9.5" fill="#991b1b">UC-ACC-02: Credit Limit Hold</text>
+  <text x="635" y="411" text-anchor="middle" font-size="8.5" fill="#b91c1c">&amp; Overdue Gate (S00003)</text>
+
+  <ellipse cx="635" cy="458" rx="115" ry="20" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <text x="635" y="456" text-anchor="middle" font-weight="700" font-size="9.5" fill="#92400e">UC-ACC-03: Bank Payment Match</text>
+  <text x="635" y="467" text-anchor="middle" font-size="8.5" fill="#475569">&amp; AR Aging Dashboard</text>
+
+  <!-- LEFT ACTORS -->
+  <!-- Actor 1: Corporate Buyer -->
+  <circle cx="70" cy="95" r="11" fill="#e2e8f0" stroke="#0f2a4a" stroke-width="1.8"/>
+  <line x1="70" y1="106" x2="70" y2="132" stroke="#0f2a4a" stroke-width="1.8"/>
+  <line x1="52" y1="115" x2="88" y2="115" stroke="#0f2a4a" stroke-width="1.8"/>
+  <line x1="70" y1="132" x2="55" y2="152" stroke="#0f2a4a" stroke-width="1.8"/>
+  <line x1="70" y1="132" x2="85" y2="152" stroke="#0f2a4a" stroke-width="1.8"/>
+  <text x="70" y="166" text-anchor="middle" font-weight="700" font-size="9.5" fill="#0f172a">B2B Customer</text>
+  <line x1="92" y1="120" x2="232" y2="125" stroke="#64748b" stroke-width="1.3"/>
+
+  <!-- Actor 2: Sales Rep -->
+  <circle cx="70" cy="210" r="11" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <line x1="70" y1="221" x2="70" y2="247" stroke="#1d4ed8" stroke-width="1.8"/>
+  <line x1="52" y1="230" x2="88" y2="230" stroke="#1d4ed8" stroke-width="1.8"/>
+  <line x1="70" y1="247" x2="55" y2="267" stroke="#1d4ed8" stroke-width="1.8"/>
+  <line x1="70" y1="247" x2="85" y2="267" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="70" y="281" text-anchor="middle" font-weight="700" font-size="9.5" fill="#1e3a8a">B2B Sales Rep</text>
+  <line x1="92" y1="225" x2="232" y2="176" stroke="#2563eb" stroke-width="1.3"/>
+  <line x1="92" y1="235" x2="232" y2="226" stroke="#2563eb" stroke-width="1.3"/>
+
+  <!-- Actor 3: Procurement Officer -->
+  <circle cx="70" cy="370" r="11" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.8"/>
+  <line x1="70" y1="381" x2="70" y2="407" stroke="#6d28d9" stroke-width="1.8"/>
+  <line x1="52" y1="390" x2="88" y2="390" stroke="#6d28d9" stroke-width="1.8"/>
+  <line x1="70" y1="407" x2="55" y2="427" stroke="#6d28d9" stroke-width="1.8"/>
+  <line x1="70" y1="407" x2="85" y2="427" stroke="#6d28d9" stroke-width="1.8"/>
+  <text x="70" y="442" text-anchor="middle" font-weight="700" font-size="9.5" fill="#4c1d95">Procurement Officer</text>
+  <line x1="92" y1="385" x2="232" y2="355" stroke="#7c3aed" stroke-width="1.3"/>
+  <line x1="92" y1="400" x2="232" y2="422" stroke="#7c3aed" stroke-width="1.3"/>
+
+  <!-- RIGHT ACTORS -->
+  <!-- Actor 4: Warehouse Keeper -->
+  <circle cx="905" cy="145" r="11" fill="#d1fae5" stroke="#047857" stroke-width="1.8"/>
+  <line x1="905" y1="156" x2="905" y2="182" stroke="#047857" stroke-width="1.8"/>
+  <line x1="887" y1="165" x2="923" y2="165" stroke="#047857" stroke-width="1.8"/>
+  <line x1="905" y1="182" x2="890" y2="202" stroke="#047857" stroke-width="1.8"/>
+  <line x1="905" y1="182" x2="920" y2="202" stroke="#047857" stroke-width="1.8"/>
+  <text x="905" y="216" text-anchor="middle" font-weight="700" font-size="9.5" fill="#065f46">Warehouse Keeper</text>
+  <line x1="882" y1="155" x2="750" y2="130" stroke="#059669" stroke-width="1.3"/>
+  <line x1="882" y1="170" x2="750" y2="182" stroke="#059669" stroke-width="1.3"/>
+  <line x1="882" y1="185" x2="750" y2="236" stroke="#059669" stroke-width="1.3"/>
+
+  <!-- Actor 5: Chief Accountant -->
+  <circle cx="905" cy="365" r="11" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+  <line x1="905" y1="376" x2="905" y2="402" stroke="#b45309" stroke-width="1.8"/>
+  <line x1="887" y1="385" x2="923" y2="385" stroke="#b45309" stroke-width="1.8"/>
+  <line x1="905" y1="402" x2="890" y2="422" stroke="#b45309" stroke-width="1.8"/>
+  <line x1="905" y1="402" x2="920" y2="422" stroke="#b45309" stroke-width="1.8"/>
+  <text x="905" y="437" text-anchor="middle" font-weight="700" font-size="9.5" fill="#92400e">Chief Accountant</text>
+  <line x1="882" y1="372" x2="750" y2="346" stroke="#d97706" stroke-width="1.3"/>
+  <line x1="882" y1="392" x2="750" y2="402" stroke="#dc2626" stroke-width="1.3"/>
+  <line x1="882" y1="412" x2="750" y2="458" stroke="#d97706" stroke-width="1.3"/>
+</svg>

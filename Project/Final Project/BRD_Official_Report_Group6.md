@@ -275,26 +275,7 @@ To ground requirements engineering in concrete wholesale realities, OfficePro's 
 
 ### 1.1.3. Organizational Structure and Key Roles
 
-```
-                     ┌────────────────────────┐
-                     │   Board of Directors   │
-                     │    / Business Owner    │
-                     └───────────┬────────────┘
-                                 │
-         ┌───────────────────────┼───────────────────────┐
-         │                       │                       │
-┌────────┴────────┐     ┌────────┴────────┐     ┌────────┴────────┐
-│   Sales Dept    │     │Purchasing Dept  │     │ Warehouse Dept  │
-│ (Sales Manager  │     │ (Procurement    │     │(Warehouse Keeper│
-│  & B2B Reps)    │     │    Officer)     │     │ & Dispatchers)  │
-└─────────────────┘     └─────────────────┘     └─────────────────┘
-                                 │
-                        ┌────────┴────────┐
-                        │ Accounting Dept │
-                        │(Chief Accountant│
-                        │ & AR Officers)  │
-                        └─────────────────┘
-```
+![Figure 1.1: Organizational Hierarchy & Operational Departmental Structure](./assets/figure_1_1_org_chart.png)
 
 *Figure 1.1: Organizational Hierarchy & Operational Departmental Structure*
 
@@ -375,19 +356,7 @@ To ground requirements engineering in concrete wholesale realities, OfficePro's 
 
 ## 2.1. Stakeholder Identification & Power/Interest Grid
 
-```
-                  HIGH POWER
-                      |
-     KEEP SATISFIED   |    MANAGE CLOSELY
-   - Chief Accountant |  - Sales Manager
-   - Purchasing Mgr   |  - Business Owner
-----------------------+----------------------
-      MONITOR         |    KEEP INFORMED
-   - Sub-Dealers      |  - Sales Executives
-   - External Vendors |  - Warehouse Keepers
-                      |
-                  LOW POWER ---------------> HIGH INTEREST
-```
+![Figure 2.1: Stakeholder Power/Interest Matrix (2x2 Grid)](./assets/figure_2_1_stakeholder_grid.png)
 
 *Figure 2.1: Stakeholder Power/Interest Matrix (2x2 Grid)*
 
@@ -488,15 +457,7 @@ The primary business objective is to **ensure that every corporate wholesale ord
 
 The core order processing workflow (BP1) operates within an integrated network of four satellite supporting processes, as modeled in Figure 3.1 and detailed in Table 3.3.
 
-```mermaid
-graph LR
-    BP2[BP2: Reviewing & Applying Contract Pricing] -->|Approved Contract Rates| BP1[BP1: Processing Corporate B2B Orders]
-    BP4[BP4: Receiving Goods & Inbound Inspection] -->|Accepted On-Hand Stock| BP3[BP3: Checking Product Availability / ATP]
-    BP3 -->|Real-Time ATP Stock & Reservations| BP1
-    BP3 -->|Depletion Trigger ATP < Safety Stock| BP5[BP5: Reviewing Replenishment Needs & Purchasing]
-    BP5 -->|Authorized Vendor PO Arrival| BP4
-    BP1 -->|Confirmed SO & Delivery Sign-off| FIN[Invoicing: Automated 3-Way Reconciliation]
-```
+![Figure 3.1: Five Core Business Processes Integration Relationship Map](./assets/figure_3_1_relationship_map.png)
 
 *Figure 3.1: Five Core Business Processes Integration Relationship Map*
 
@@ -960,7 +921,7 @@ The implementation of the proposed business requirements operates under specific
 The Requirements Traceability Matrix demonstrates end-to-end bidirectional traceability from verified field elicitation evidence through business problems, information needs, business requirements, and functional specifications to TO-BE process changes:
 
 $$
-ext{Evidence (EVD)} longrightarrow 	ext{AS-IS Observation} longrightarrow 	ext{Business Problem (P)} longrightarrow 	ext{Information Need (INF)} longrightarrow 	ext{Business Requirement (BR)} longrightarrow 	ext{Functional Requirement (FR)} longrightarrow 	ext{TO-BE Change}
+\text{Evidence (EVD)} \longrightarrow \text{AS-IS Observation} \longrightarrow \text{Business Problem (P)} \longrightarrow \text{Information Need (INF)} \longrightarrow \text{Business Requirement (BR)} \longrightarrow \text{Functional Requirement (FR)} \longrightarrow \text{TO-BE Change}
 $$
 
 ### 4.4.2. End-to-End Requirements Traceability Matrix
@@ -989,69 +950,7 @@ Table 4.4 documents the complete traceability chain for OfficePro Distribution C
 
 The Enterprise Use Case Diagram delineates the boundary of the proposed enterprise solution for OfficePro Distribution Co., Ltd., mapping system actors to operational goals across the four core integrated functional domains: **Sales**, **Inventory**, **Procurement**, and **Invoicing/Accounting**.
 
-```mermaid
-flowchart TB
-    subgraph ACTORS["Enterprise Actors"]
-        CUST["B2B Customer (Corporate Buyer)"]
-        S_REP["B2B Sales Representative"]
-        S_MGR["Sales Manager"]
-        W_KPR["Warehouse Keeper"]
-        P_OFF["Procurement Officer"]
-        C_ACC["Chief Accountant / Billing Officer"]
-    end
-
-    subgraph SYSTEM_BOUNDARY["OfficePro Distribution Enterprise System (Odoo ERP)"]
-        subgraph MOD_SALES["Sales Management Domain"]
-            UC_S01(["UC-SALES-01: Apply Contract Pricing & Generate Quote"])
-            UC_S02(["UC-SALES-02: Query Real-Time Multi-Hub ATP Stock"])
-            UC_S03(["UC-SALES-03: Request Discretionary Discount Approval"])
-            UC_S04(["UC-SALES-04: Confirm B2B Sales Order & Reserve ATP"])
-        end
-
-        subgraph MOD_INV["Inventory Operations Domain"]
-            UC_I01(["UC-INV-01: Inbound Receiving & Barcode Logging"])
-            UC_I02(["UC-INV-02: Bin-Guided Picking & Packing Verification"])
-            UC_I03(["UC-INV-03: Electronic Proof of Delivery (e-POD) Sign-off"])
-            UC_I04(["UC-INV-04: Safety Stock Monitoring & ATP Balance"])
-        end
-
-        subgraph MOD_PURCH["Procurement Domain"]
-            UC_P01(["UC-PURCH-01: Automated Reorder Trigger & Draft PR"])
-            UC_P02(["UC-PURCH-02: Multi-Vendor RFQ Comparison & PO Award"])
-        end
-
-        subgraph MOD_ACC["Invoicing & Accounting Domain"]
-            UC_A01(["UC-ACC-01: Automated Digital 3-Way Invoice Matching"])
-            UC_A02(["UC-ACC-02: Enforce Hard Credit Lock (Debt > 30 Days)"])
-            UC_A03(["UC-ACC-03: Issue & Register Electronic VAT Invoice"])
-            UC_A04(["UC-ACC-04: Monitor AR Aging & Net 30 Receivables"])
-        end
-    end
-
-    %% Actor Relationships
-    CUST --> UC_S01
-    CUST --> UC_I03
-    S_REP --> UC_S01
-    S_REP --> UC_S02
-    S_REP --> UC_S03
-    S_REP --> UC_S04
-    S_MGR --> UC_S03
-    W_KPR --> UC_I01
-    W_KPR --> UC_I02
-    P_OFF --> UC_P01
-    P_OFF --> UC_P02
-    C_ACC --> UC_A01
-    C_ACC --> UC_A02
-    C_ACC --> UC_A03
-    C_ACC --> UC_A04
-
-    %% Include and Extend dependencies
-    UC_S04 -.->|"<<include>>"| UC_S02
-    UC_S04 -.->|"<<include>>"| UC_A02
-    UC_S03 -.->|"<<extend>>"| UC_S01
-    UC_I04 -.->|"<<include>>"| UC_P01
-    UC_A03 -.->|"<<include>>"| UC_A01
-```
+![Figure 5.1: Enterprise Use Case Diagram — OfficePro Distribution ERP Architecture](./assets/figure_5_1_use_case_diagram.png)
 
 *Figure 5.1: Enterprise Use Case Diagram — OfficePro Distribution ERP Architecture*
 
@@ -1272,41 +1171,7 @@ To validate the feasibility and operational integrity of the proposed TO-BE busi
 
 The re-engineered TO-BE operational architecture transitions OfficePro from disconnected departmental silos into a seamless, automated end-to-end digital transaction pipeline:
 
-```mermaid
-flowchart LR
-    subgraph SALES_APP["Odoo Sales Module"]
-        S1["Select Customer Account<br/>(Saigon Tech Corp)"] --> S2["Auto-Apply Contract Pricelist<br/>ST-001 @ 65,000 VND (FR-01)"]
-        S2 --> S3{"Real-Time ATP Check<br/>Tan Binh & Bien Hoa (FR-02)"}
-        S3 -->|ATP Sufficient| S4{"Credit Check<br/>Overdue > 30 Days? (FR-03)"}
-        S4 -->|Credit Healthy| S5["Confirm Sales Order<br/>(Order S00001 Confirmed)"]
-        S4 -->|Overdue > 30 Days| S_LOCK["Hard Credit Hold Enforced<br/>Confirmation Blocked (BR-R03)"]
-    end
-
-    subgraph INV_APP["Odoo Inventory Module"]
-        S5 --> I1["Generate Delivery Order<br/>(WH/OUT/00001 Waiting)"]
-        I1 --> I2["Reserve ATP Balance<br/>(Atomically Locked)"]
-        I2 --> I3["Bin-Guided Picking & Scan<br/>Validate Dispatch"]
-        I3 --> I4["Customer Signs e-POD<br/>Delivery Complete"]
-    end
-
-    subgraph PURCH_APP["Odoo Purchase Module"]
-        S3 -->|ATP < 100 Reams| P1["Trigger Reordering Rule<br/>(Min/Max Threshold FR-04)"]
-        P1 --> P2["Auto-Generate Draft PO<br/>Double A Mill @ 52k/ream"]
-    end
-
-    subgraph ACC_APP["Odoo Invoicing Module"]
-        I4 --> A1["Automated 3-Way Match<br/>SO vs DO vs Invoice (FR-05)"]
-        A1 --> A2["Post Electronic VAT Invoice<br/>(INV/2026/00001 Posted)"]
-        A2 --> A3["Update Accounts Receivable<br/>Net 30 Due Date Scheduled"]
-    end
-
-    classDef blueNode fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px;
-    classDef greenNode fill:#D1FAE5,stroke:#059669,stroke-width:1.5px;
-    classDef redNode fill:#FEE2E2,stroke:#DC2626,stroke-width:1.8px;
-    class S1,S2,S5,I1,I2,I3,I4,P1,P2,A1,A2,A3 greenNode;
-    class S3,S4 blueNode;
-    class S_LOCK redNode;
-```
+![Figure 6.2: End-to-End TO-BE Transaction Workflow Mapped to Odoo ERP Modules](./assets/figure_6_2_odoo_workflow.png)
 
 *Figure 6.2: End-to-End TO-BE Transaction Workflow Mapped to Odoo ERP Modules*
 
@@ -1484,16 +1349,7 @@ The comprehensive business systems analysis and live ERP validation conducted by
 
 To ensure seamless enterprise adoption without disrupting daily wholesale distribution, Group 6 outlines a structured **4-Phase Implementation Roadmap** governed by Kotter's 8-Step Change Model:
 
-```mermaid
-flowchart TD
-    M1["Phase 1: Pilot Core Rollout (Weeks 1–4)<br/>• Deploy Sales & Invoicing modules at Tan Binh Central Hub.<br/>• Import 10 primary SKUs and active B2B framework contracts.<br/>• Train Sales Representatives on digital quotation entry."]
-    M1 --> M2["Phase 2: Multi-Facility Logistics Expansion (Weeks 5–8)<br/>• Integrate Bien Hoa Depot into unified ATP network.<br/>• Deploy mobile barcode scanning terminals for bin-guided picking.<br/>• Roll out driver electronic Proof of Delivery (e-POD) tablets."]
-    M2 --> M3["Phase 3: Procurement & Vendor Automation (Weeks 9–12)<br/>• Activate automated Min/Max reordering rules.<br/>• Establish vendor pricebook integration with primary paper mills.<br/>• Enforce automated 3-way matching for accounts payable."]
-    M3 --> M4["Phase 4: Optimization & Governance (Weeks 13–16)<br/>• Connect localized Circular 78 Electronic VAT Invoice API gateway.<br/>• Deploy executive Accounts Receivable aging dashboards.<br/>• Post-implementation audit and user feedback refinement."]
-
-    classDef phaseBox fill:#EFF6FF,stroke:#2563EB,stroke-width:1.8px;
-    class M1,M2,M3,M4 phaseBox;
-```
+![Figure 7.1: Enterprise ERP Implementation & Phased Rollout Roadmap](./assets/figure_7_1_roadmap.png)
 
 *Figure 7.1: Enterprise ERP Implementation & Phased Rollout Roadmap*
 
