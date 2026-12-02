@@ -13,6 +13,7 @@ const htmlContent = `<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BRD Official Report - Group 6 - OfficePro Distribution - HSU BSA Final Capstone</title>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -278,15 +279,30 @@ const htmlContent = `<!DOCTYPE html>
 
   <script>
     const rawMarkdown = ${JSON.stringify(mdRaw)};
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', async function() {
+      const container = document.getElementById('content');
       if (window.marked) {
         marked.setOptions({
           gfm: true,
           breaks: true
         });
-        document.getElementById('content').innerHTML = marked.parse(rawMarkdown);
+        container.innerHTML = marked.parse(rawMarkdown);
+        if (window.mermaid) {
+          mermaid.initialize({ startOnLoad: false, theme: 'default', securityLevel: 'loose' });
+          const blocks = container.querySelectorAll('pre code.language-mermaid');
+          for (const codeEl of blocks) {
+            const pre = codeEl.parentElement;
+            const div = document.createElement('div');
+            div.className = 'mermaid';
+            div.style.textAlign = 'center';
+            div.style.margin = '1.5rem 0';
+            div.textContent = codeEl.textContent;
+            pre.replaceWith(div);
+          }
+          await mermaid.run({ querySelector: '.mermaid' });
+        }
       } else {
-        document.getElementById('content').innerHTML = '<div style="white-space:pre-wrap; font-family:monospace;">' + rawMarkdown + '</div>';
+        container.innerHTML = '<div style="white-space:pre-wrap; font-family:monospace;">' + rawMarkdown + '</div>';
       }
     });
   </script>
