@@ -12,56 +12,56 @@
 
     <style>
         /* ==========================================================================
-           Material Design 3 (Material You) Design System Tokens — Phase 1 Pure BA
+           HSU Executive Consulting Design System — Clean Corporate & Academic Theme
            ========================================================================== */
         :root {
-            /* M3 Light Tonal Palette (Default) */
-            --md-sys-color-primary: #6750A4;
+            /* HSU Executive Light Palette (Default) */
+            --md-sys-color-primary: #0F2A4A;
             --md-sys-color-on-primary: #FFFFFF;
-            --md-sys-color-primary-container: #EADDFF;
-            --md-sys-color-on-primary-container: #21005D;
+            --md-sys-color-primary-container: #DBEAFE;
+            --md-sys-color-on-primary-container: #0F2A4A;
             
-            --md-sys-color-secondary: #625B71;
+            --md-sys-color-secondary: #334155;
             --md-sys-color-on-secondary: #FFFFFF;
-            --md-sys-color-secondary-container: #E8DEF8;
-            --md-sys-color-on-secondary-container: #1D192B;
+            --md-sys-color-secondary-container: #F1F5F9;
+            --md-sys-color-on-secondary-container: #0F172A;
 
-            --md-sys-color-tertiary: #7D5260;
+            --md-sys-color-tertiary: #991B1B;
             --md-sys-color-on-tertiary: #FFFFFF;
-            --md-sys-color-tertiary-container: #FFD8E4;
-            --md-sys-color-on-tertiary-container: #31111D;
+            --md-sys-color-tertiary-container: #FEE2E2;
+            --md-sys-color-on-tertiary-container: #7F1D1D;
 
-            --md-sys-color-surface: #FEF7FF;
-            --md-sys-color-on-surface: #1D1B20;
-            --md-sys-color-surface-container: #F3EDF7;
-            --md-sys-color-surface-container-high: #ECE6F0;
-            --md-sys-color-surface-container-highest: #E6E0E9;
+            --md-sys-color-surface: #F8FAFC;
+            --md-sys-color-on-surface: #0F172A;
+            --md-sys-color-surface-container: #FFFFFF;
+            --md-sys-color-surface-container-high: #F1F5F9;
+            --md-sys-color-surface-container-highest: #CBD5E1;
             
-            --md-sys-color-outline: #79747E;
-            --md-sys-color-outline-variant: #CAC4D0;
+            --md-sys-color-outline: #64748B;
+            --md-sys-color-outline-variant: #CBD5E1;
 
-            --accent-emerald: #059669;
-            --accent-emerald-bg: #D1FAE5;
-            --accent-amber: #D97706;
-            --accent-amber-bg: #FEF3C7;
-            --accent-rose: #E11D48;
-            --accent-rose-bg: #FFE4E6;
-            --accent-cyan: #0891B2;
-            --accent-cyan-bg: #CFFAFE;
+            --accent-emerald: #047857;
+            --accent-emerald-bg: #ECFDF5;
+            --accent-amber: #B45309;
+            --accent-amber-bg: #FFFBEB;
+            --accent-rose: #B91C1C;
+            --accent-rose-bg: #FEF2F2;
+            --accent-cyan: #1D4ED8;
+            --accent-cyan-bg: #EFF6FF;
 
             --radius-xs: 4px;
-            --radius-sm: 8px;
-            --radius-md: 14px;
-            --radius-lg: 20px;
-            --radius-xl: 28px;
-            --radius-pill: 9999px;
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 10px;
+            --radius-xl: 12px;
+            --radius-pill: 6px;
 
-            --card-shadow: 0 4px 18px rgba(103, 80, 164, 0.08);
-            --card-shadow-hover: 0 10px 30px rgba(103, 80, 164, 0.16);
-            --card-border: rgba(121, 116, 126, 0.22);
-            --text-title: #1D1B20;
-            --text-main: #322F35;
-            --text-muted: #605D64;
+            --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+            --card-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.10);
+            --card-border: #94A3B8;
+            --text-title: #0F2A4A;
+            --text-main: #1E293B;
+            --text-muted: #475569;
 
             --md-easing: cubic-bezier(0.2, 0.0, 0, 1.0);
         }
@@ -127,53 +127,14 @@
         }
 
         .bg-blur-shape {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(100px);
-            opacity: 0.35;
-            pointer-events: none;
-            z-index: 0;
-            animation: floatShape 18s ease-in-out infinite alternate;
-        }
-
-        .bg-shape-1 {
-            width: 550px;
-            height: 550px;
-            background: var(--md-sys-color-primary-container);
-            top: -160px;
-            left: -100px;
-        }
-
-        .bg-shape-2 {
-            width: 450px;
-            height: 450px;
-            background: var(--md-sys-color-tertiary-container);
-            bottom: -100px;
-            right: -80px;
-            animation-delay: -5s;
-        }
-
-        .bg-shape-3 {
-            width: 380px;
-            height: 380px;
-            background: var(--md-sys-color-secondary-container);
-            top: 40%;
-            left: 60%;
-            animation-delay: -10s;
-        }
-
-        @keyframes floatShape {
-            0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(40px, 30px) scale(1.08); }
-            100% { transform: translate(-20px, 50px) scale(0.95); }
+            display: none;
         }
 
         #progress-bar {
-            height: 5px;
-            background: linear-gradient(90deg, var(--md-sys-color-primary), var(--accent-cyan), var(--md-sys-color-tertiary));
+            height: 4px;
+            background: var(--md-sys-color-primary);
             width: 0%;
-            transition: width 0.3s var(--md-easing);
-            box-shadow: 0 0 12px var(--md-sys-color-primary);
+            transition: width 0.25s var(--md-easing);
             z-index: 100;
         }
 
@@ -181,11 +142,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0.85rem 2.2rem;
-            background: rgba(247, 242, 250, 0.88);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--md-sys-color-surface-container-highest);
+            padding: 0.75rem 2.2rem;
+            background: #FFFFFF;
+            border-bottom: 2px solid var(--md-sys-color-primary);
             z-index: 90;
             transition: background-color 0.3s var(--md-easing);
         }
@@ -432,14 +391,14 @@
         }
 
         th {
-            background: var(--md-sys-color-primary-container);
-            color: var(--md-sys-color-on-primary-container);
+            background: var(--md-sys-color-primary);
+            color: #FFFFFF;
             font-weight: 700;
             text-align: left;
-            padding: 0.95rem 1.2rem;
+            padding: 0.85rem 1.15rem;
             border-bottom: 1px solid var(--md-sys-color-surface-container-highest);
             font-family: 'Outfit', sans-serif;
-            font-size: 1.2rem;
+            font-size: 1.15rem;
         }
 
         td {
