@@ -112,9 +112,8 @@ The project team would like to express our deepest gratitude to **MSc. Nguyen Th
 * **Figure 2.1:** Stakeholder Power/Interest Matrix (2x2 Grid)
 * **Figure 3.1:** Five Core Business Processes Integration Relationship Map
 * **Figure 3.2:** AS-IS Cross-Functional Swimlane BPMN Diagram — Current Order Fulfillment (BP1)
-* **Figure 3.3:** TO-BE Cross-Functional Swimlane BPMN Diagram — Automated Order Fulfillment (BP1)
-* **Figure 3.4:** TO-BE Cross-Functional Swimlane BPMN Diagram — Automated Inventory Replenishment & Inbound Procurement (BP2)
-* **Figure 3.5:** TO-BE Cross-Functional Swimlane BPMN Diagram — B2B Credit Control & 3-Way AR Reconciliation (BP4)
+* **Figure 3.3:** TO-BE Cross-Functional Swimlane BPMN Diagram — Automated Order Fulfillment & 3-Way AR (BP1 — Swimlane 1)
+* **Figure 3.4:** TO-BE Cross-Functional Swimlane BPMN Diagram — Automated Inventory Replenishment & Inbound Procurement (BP2 — Swimlane 2)
 * **Figure 5.1:** Enterprise Use Case Diagram — OfficePro Distribution ERP Architecture
 * **Figure 6.1:** Odoo ERP Main Operations Dashboard — OfficePro Distribution Co., Ltd.
 * **Figure 6.2:** End-to-End TO-BE Transaction Workflow Mapped to Odoo ERP Modules
@@ -128,6 +127,7 @@ The project team would like to express our deepest gratitude to **MSc. Nguyen Th
 * **Figure 6.10:** Generated Warehouse Delivery Order WH/OUT/00002 (Picked at Aisle-02/Bin-04)
 * **Figure 6.11:** Commercial VAT Electronic Invoice INV/2026/00001 in In Payment State (Vietcombank Matched)
 * **Figure 6.12:** Automated Procurement Purchase Order P00001 (Replenishment from NCC Giấy Bến Cát)
+* **Figure 6.13:** Empirical Gap Evidence — Quotation S00003 Credit Limit Warning Ribbon (Hoang Gia Paper)
 * **Figure 7.1:** Enterprise ERP Implementation & Phased Rollout Roadmap
 
 ---
@@ -729,9 +729,9 @@ flowchart LR
 
 ---
 
-### 3.4.2. Additional Core Business Process Swimlanes (BP2 & BP4)
+### 3.4.2. Second Core TO-BE Business Process Swimlane (BP2: Automated Replenishment & Procurement)
 
-To satisfy the full enterprise scope requiring at least three core business processes modeled with formal cross-functional BPMN techniques, Figures 3.4 and 3.5 model **BP2 (Automated Inventory Replenishment & Inbound Procurement)** and **BP4 (B2B Credit Control & 3-Way AR Reconciliation)** across their respective departmental swimlanes.
+Following the Phase 2 alignment guidelines (**2 TO-BE Swimlanes → 2 Core Validated Use Cases**), alongside the primary Phase 1 TO-BE Swimlane (**Figure 3.3: `BP1 — Automated Order Fulfillment & 3-Way AR`**), **Figure 3.4** models the second core TO-BE process (**`BP2: Automated Inventory Replenishment & Inbound Procurement`**) across its respective departmental swimlanes.
 
 #### Figure 3.4: TO-BE Cross-Functional Swimlane BPMN Diagram — Automated Inventory Replenishment & Inbound Procurement (BP2)
 
@@ -779,50 +779,7 @@ flowchart LR
 
 </details>
 
-#### Figure 3.5: TO-BE Cross-Functional Swimlane BPMN Diagram — B2B Credit Control & 3-Way AR Reconciliation (BP4)
-
-![Figure 3.5: TO-BE Cross-Functional Swimlane BPMN Diagram — B2B Credit Control & 3-Way AR Reconciliation (BP4)](./assets/figure_3_5_bp4_swimlane.png)
-
-*Figure 3.5: TO-BE Cross-Functional Swimlane BPMN Diagram — B2B Credit Control & 3-Way AR Reconciliation (BP4, verified via `S00003` Credit Alert and `INV/2026/00001` Vietcombank match; editable Draw.io source: `assets/figure_3_5_bp4_swimlane.drawio`)*
-
-<details>
-<summary><b>Click to view BPMN 2.0 Mermaid Code (Figure 3.5)</b></summary>
-
-```mermaid
-flowchart LR
-    subgraph SALES["SALES REPRESENTATIVE"]
-        S_START((START)) --> S1["Draft B2B Quotation\n(e.g., S00003 for Hoang Gia)"]
-        S1 --> S2["Receive Hold Notification\n& Request Debt Clearance"]
-        S2 --> S_END1(((ORDER ON\nHOLD)))
-    end
-
-    subgraph ERP["CENTRAL SYSTEM (ODOO CREDIT & AR ENGINE)"]
-        E1{"Total Debt > 50M VND\nOR Overdue > 30d?"}
-        E2["Trigger Credit Alert Ribbon\n& Escalate Approval"]
-        E3["Automated 3-Way Match\n(SO = e-POD/DO = INV)"]
-        E4["Reconcile Bank Feed\n(Status: In Payment)"]
-    end
-
-    subgraph MGR["SALES DIRECTOR / CREDIT CONTROLLER"]
-        M1{"Executive Exception\nApproved?"}
-        M2["Confirm Order Release\n(Two-Tier Role Gate)"]
-    end
-
-    subgraph ACCT["FINANCE & ACCOUNTING (AR)"]
-        A1["Post Electronic VAT Invoice\n(INV/2026/00001 - Net 30)"]
-        A2["Import Vietcombank Statement\n& Match Customer Payment"]
-        A2 --> A_END(((AR\nRECONCILED)))
-    end
-
-    S1 --> E1
-    E1 -- "Yes (Over Limit)" --> E2 --> M1
-    M1 -- "No" --> S2
-    M1 -- "Yes" --> M2 --> E3
-    E1 -- "No (Credit OK)" --> E3
-    E3 --> A1 --> A2 --> E4 --> A_END
-```
-
-</details>
+---
 
 ---
 
@@ -1005,6 +962,7 @@ To adhere to the highest academic rigor (Alistair Cockburn & IEEE 830 standards)
 | **Main Success Scenario (Happy Path)** | **Step 1 (Actor):** Sales Rep navigates to *Sales -> Orders -> Quotations* and clicks *New*.<br/>**Step 2 (Actor):** Rep selects customer account (e.g., 'Corporate Account A - Saigon Tech Corp').<br/>**Step 3 (System):** System automatically identifies customer profile, defaults payment terms to '30 Days (Net 30)', and locks active pricelist to 'B2B Corporate Contract Pricelist (Net 30)'.<br/>**Step 4 (Actor):** Rep adds order line item `ST-001` (A4 Double A 70gsm) with quantity 100 reams.<br/>**Step 5 (System):** Programmatic pricing engine retrieves fixed contract rate of **65,000 VND/ream** (discounted from standard 75,000 VND), applies 10% VAT, computes line subtotal of 6,500,000 VND, and displays margin analysis.<br/>**Step 6 (System):** System locks unit price field to prevent manual editing per rule BR-R01.<br/>**Step 7 (Actor):** Rep clicks *Send by Email* to transmit standardized quote PDF to client.<br/>**Step 8 (System):** System generates formal PDF with encrypted quotation reference, logs audit record in chatter, and transitions status to *Quotation Sent*. |
 | **Extensions / Alternative Flows** | **4a. Item not in customer contract pricelist:**<br/>&nbsp;&nbsp;4a1. System applies standard retail list price (e.g., 75,000 VND for Double A).<br/>&nbsp;&nbsp;4a2. System alerts rep: 'Standard list price applied — SKU not under active framework contract'.<br/>**5a. Sales Rep applies commercial discount <= 5.0%:**<br/>&nbsp;&nbsp;5a1. System verifies discount rate <= 5.0% threshold.<br/>&nbsp;&nbsp;5a2. System updates net unit price and recalculates taxes automatically per BR-R02.<br/>**5b. Sales Rep requests discount > 5.0%:**<br/>&nbsp;&nbsp;5b1. System blocks immediate email dispatch and flags quotation as *Pending Managerial Approval*.<br/>&nbsp;&nbsp;5b2. System routes automated electronic approval notification to Sales Manager.<br/>&nbsp;&nbsp;5b3. Sales Manager reviews gross margin impact on executive dashboard and clicks *Approve* or *Reject*.<br/>&nbsp;&nbsp;5b4. If approved, quotation unlocks for customer transmission; if rejected, unit price reverts to baseline contract rate. |
 | **Exception Flows** | **2a. Inactive or Suspended Customer Account:**<br/>&nbsp;&nbsp;2a1. System halts quotation entry and displays error: 'Account suspended — Contact Credit Control'.<br/>**5c. Contract Agreement Expired:**<br/>&nbsp;&nbsp;5c1. System detects framework contract expiration date < Current Date.<br/>&nbsp;&nbsp;5c2. System blocks contract rate application and prompts rep to initiate contract renewal workflow. |
+| **Concrete Odoo Test Scenarios** *(Derived from TO-BE Swimlane 1: BP1)* | • **Scenario 1A (Happy Path — Contract Price & 3-Way Match):** Select Customer `Tập đoàn ABC` (`Bảng giá Hợp đồng 2026`), add `50` reams `ST-001` -> Odoo locks `65,000 VND/ream` (total `3,575,000 VND`), confirms **`S00001`**, dispatches **`WH/OUT/00002`** (Done), and posts **`INV/2026/00001`** (`In Payment` via Vietcombank).<br/>• **Scenario 1B (Exception/Gap Test — Credit Hold):** Select `Cty TNHH Giấy & Bao Bì Hoàng Gia` (debt > 50M VND), draft Quotation **`S00003`** (`8,250,000 VND`) -> Verify Odoo triggers **Credit Limit Warning** ribbon and test Two-Tier Role Authorization. |
 
 ---
 
@@ -1074,6 +1032,7 @@ To adhere to the highest academic rigor (Alistair Cockburn & IEEE 830 standards)
 | **Main Success Scenario (Happy Path)** | **Step 1 (System):** Sales confirmation consumes 50 reams of `ST-001`; unreserved inventory balance drops to 70 reams.<br/>**Step 2 (System):** Automated Reorder Daemon executes stock threshold check: verifies Current Balance (70) < Minimum Safety Threshold (100).<br/>**Step 3 (System):** System triggers automated replenishment logic: calculates replenishment deficit to restore stock to Max (300): $OrderQty = 300 - 70 = 230$ reams.<br/>**Step 4 (System):** System queries product vendor profile: identifies primary vendor 'Double A Paper Mill Ltd.' with pre-agreed contract purchase rate of **52,000 VND/ream** and lead time of 3 days.<br/>**Step 5 (System):** System automatically creates draft Purchase Order `P00004` in *Purchase -> Requests for Quotation* with line item 230 reams @ 52,000 VND = 11,960,000 VND.<br/>**Step 6 (System):** System routes notification alert to Procurement Officer dashboard.<br/>**Step 7 (Actor):** Procurement Officer reviews auto-generated PR, verifies budget allocation, and clicks *Confirm Order* to issue PO to manufacturer. |
 | **Extensions / Alternative Flows** | **4a. Multi-Vendor RFQ Comparison Enabled (FR-07):**<br/>&nbsp;&nbsp;4a1. System creates draft RFQs across 3 registered paper distributors (Double A, IK Plus, PaperOne).<br/>&nbsp;&nbsp;4a2. System renders side-by-side price, lead time, and payment terms comparison matrix.<br/>&nbsp;&nbsp;4a3. Procurement Officer selects optimal vendor based on delivery urgency and cash flow requirements. |
 | **Exception Flows** | **4b. Vendor Contract Expired / Missing Supplier Record:**<br/>&nbsp;&nbsp;4b1. System generates unassigned PR and issues high-priority warning: 'No active vendor pricebook for SKU ST-001 — Manual buyer assignment required'. |
+| **Concrete Odoo Test Scenario** *(Derived from TO-BE Swimlane 2: BP2)* | • **Scenario 2A (Automated Reordering & Inbound 3-Way Match):** Configure Reordering Rule **`RR/ST-001/01`** (Min: `100`, Max: `300` reams at `WH/Stock`). When `ST-001` stock drops to `70` reams after outbound dispatch, run scheduler -> Odoo auto-generates Purchase Order **`P00001`** for `230` reams (`13,156,000 VND`) to *Nhà cung cấp Giấy Bến Cát*, receives **`WH/IN/00001`** (`Done`), and reconciles **`BILL/2026/11/0001`** (`In Payment`). |
 
 ---
 
@@ -1316,6 +1275,10 @@ The following high-resolution screenshots captured directly from Group 6's live 
 
 *Figure 6.12: Automated Procurement Purchase Order P00001 — Automatically Triggered by Reordering Rule RR/ST-001/01 Purchasing 230 Reams from NCC Giấy Bến Cát (Test TC-05)*
 
+![Figure 6.13: Quotation S00003 Credit Limit Warning Ribbon](./assets/odoo/odoo_quotation_credit_hold_s00003.png)
+
+*Figure 6.13: Empirical Gap Evidence — Quotation S00003 for Cty TNHH Giấy & Bao Bì Hoàng Gia Flagged with Credit Limit Warning Ribbon (Test TC-04 / GAP-03)*
+
 ---
 
 ## 6.5. Requirements Coverage, Gaps & Workarounds (Fit-Gap Analysis)
@@ -1336,6 +1299,16 @@ In strict accordance with the academic rubric, a Business Systems Analyst must e
 | **FR-08** | Executive AR Aging Bucket Dashboard | Odoo Accounting provides native Partner Aging Reports categorized into Current, 1–30, 31–60, and >60 day buckets. | **PERFECT FIT**<br/>*(Out-of-the-Box)* | Standard Invoicing Aging Dashboard utilized by Chief Accountant; provides real-time cash collection forecasting without manual spreadsheets. |
 | **NFR-03** | Vietnamese Decree 123 / Circular 78 VAT e-Invoicing | Standard Odoo generates internal accounting PDF invoices (`INV/2026/00001`) without direct digital signature transmission to Vietnam General Dept of Taxation. | **UNSUPPORTED GAP**<br/>*(Integration Gap)* | **Recommendation:** Integrate Odoo's `Vietnamese Electronic Invoicing` tab with an accredited local e-invoice provider (VNPT-Invoice / Viettel S-Invoice) via RESTful API connector in Phase 3. |
 
+**Table 6.5:** Formal ERP Gap Analysis & Visual Screenshot Proof Register (Derived from Live Odoo Validation)
+
+| Gap ID | Related Swimlane / UC & Test Scenario | Gap Category (6 Types) | Expected TO-BE vs. Actual Odoo Behavior | Live Odoo Screenshot Proof | Applied Solution / Workaround |
+| :---: | :--- | :---: | :--- | :--- | :--- |
+| **GAP-01** | **BP1 / `UC-SALES-01`**<br/>*(Scenario 1A: `S00001`)* | **Configuration Gap** | **TO-BE:** Auto-apply corporate contract rates.<br/>**Odoo:** Defaults to single retail price unless Pricelists are configured. | **Figure 6.5 & Figure 6.7**<br/>(`S00001`: 65,000 VND applied) | **Configure Odoo:** Enabled *Advanced Pricelists* & linked `Bảng giá Hợp đồng 2026` to customer master. |
+| **GAP-02** | **BP1 / `UC-SALES-02`**<br/>*(Scenario 1A: `S00001`)* | **Process / Usability Gap** | **TO-BE:** Mandatory ATP check before confirming.<br/>**Odoo:** Reps can confirm orders without clicking the small forecast widget. | **Figure 6.8**<br/>(ATP Forecast Pop-up) | **Process Reengineering (BPR):** Standardized Sales SOP requiring mandatory ATP widget check prior to quoting. |
+| **GAP-03** | **BP1 / `UC-ACC-02`**<br/>*(Scenario 1B: `S00003`)* | **Process & Role/Permission Gap** | **TO-BE:** Hard lock orders when debt > 50M / 30d.<br/>**Odoo:** Standard displays a **Soft Warning Ribbon**; Confirm remains clickable. | **Figure 6.13**<br/>(`S00003` Credit Limit Warning) | **Two-Tier Role Authorization:** Sales Reps restricted to Draft Quotations; only Sales Director/Chief Accountant can confirm flagged orders (No custom code). |
+| **GAP-04** | **BP1 / `UC-ACC-01`**<br/>*(Scenario 1A: `INV/2026/00001`)* | **Configuration Gap** | **TO-BE:** Invoice strictly on delivered quantities.<br/>**Odoo:** Defaults to *Ordered Quantities* if unconfigured. | **Figure 6.10 & Figure 6.11**<br/>(`WH/OUT/00002` → `INV/2026/00001`) | **Configure Odoo:** Set global invoicing policy to `Delivered Quantities` across all 10 SKUs. |
+| **GAP-05** | **BP1 / `UC-ACC-03`**<br/>*(Scenario 1A: `INV/2026/00001`)* | **Integration Gap** | **TO-BE:** Signed Circular 78 Tax Authority e-Invoice.<br/>**Odoo:** Generates internal accounting PDF only without tax portal sync. | **Figure 6.11**<br/>(`INV/2026/00001` Posted) | **System Integration:** Propose Phase 3 RESTful API connector to VNPT-Invoice / Viettel S-Invoice. |
+
 ---
 
 # SECTION 7. CONCLUSION & LESSONS LEARNED
@@ -1349,8 +1322,8 @@ The comprehensive business systems analysis and live ERP validation conducted by
 | Operational Dimension | Current AS-IS Operational Baseline (Fragile State) | Proposed TO-BE Operational State (Re-Engineered) | Empirical Proof / Validation Outcome on Odoo | Quantified Business ROI & Strategic Benefit |
 | :--- | :--- | :--- | :--- | :--- |
 | **Contract Pricing Accuracy** | **5%–8% invoice error rate;** reps copy-paste rates from personal local Excel sheets; ~50M VND in monthly credit notes. | **100% price quotation accuracy;** system programmatically enforces verified contract pricing upon client selection. | **Test TC-01 Passed:** Live quotation `S00001` automatically locks `ST-001` to 65,000 VND; manual edits disabled. | Saves **~50 million VND monthly** in dispute write-offs; eliminates client billing friction; accelerates payment cycles by 15 days. |
-| **Inventory Promising & Stockouts** | **3–4 stockout emergencies weekly;** dock receiving lags by 24–48 hours; phone tag inquiries; 12% SLA failure. | **Real-time network ATP calculation;** immediate visibility across Tan Binh and Bien Hoa hubs; atomic stock reservation. | **Test TC-02 & TC-03 Passed:** System displays live forecast warning and atomically allocates reserved inventory to `WH/OUT/00001`. | Reduces post-confirmation order cancellations by **95%**; protects corporate reputation; prevents emergency purchasing at retail markups. |
-| **Replenishment Paradigm** | **Reactive purchasing;** reorders initiated via handwritten notes only after physical shelves run completely empty. | **Automated proactive replenishment;** inventory scheduler generates draft PRs when fast-moving stock falls below safety threshold. | **Test TC-05 Passed:** Draft PO `P00004` auto-created for 230 reams @ 52k upon stock falling below 100 reams. | Guarantees 100% supply continuity for high-velocity items; cuts supplier procurement lead times from **5 days to 24 hours**. |
+| **Inventory Promising & Stockouts** | **3–4 stockout emergencies weekly;** dock receiving lags by 24–48 hours; phone tag inquiries; 12% SLA failure. | **Real-time network ATP calculation;** immediate visibility across Tan Binh and Bien Hoa hubs; atomic stock reservation. | **Test TC-02 & TC-03 Passed:** System displays live forecast warning and atomically allocates reserved inventory to `WH/OUT/00002`. | Reduces post-confirmation order cancellations by **95%**; protects corporate reputation; prevents emergency purchasing at retail markups. |
+| **Replenishment Paradigm** | **Reactive purchasing;** reorders initiated via handwritten notes only after physical shelves run completely empty. | **Automated proactive replenishment;** inventory scheduler generates draft PRs when fast-moving stock falls below safety threshold. | **Test TC-05 Passed:** Auto-generated PO `P00001` for 230 reams (13,156,000 VND) via `RR/ST-001/01` upon stock falling below 100 reams. | Guarantees 100% supply continuity for high-velocity items; cuts supplier procurement lead times from **5 days to 24 hours**. |
 | **Commercial Credit Governance** | **Informal credit bypass;** verbal exceptions routinely granted to debtors overdue > 30 days to hit sales quotas. | **Automated Hard Credit Lock;** system gatekeeper blocks order confirmation for accounts with debt overdue past 30 days. | **Test TC-04 Passed:** Programmatic credit hold modal halts transaction progression until formal accounting clearance. | **100% compliance** with corporate Net 30 credit policy; halts bad debt accumulation; mitigates working capital insolvency risk. |
 | **Invoice Reconciliation Overhead** | **15–20 hours/week** manual accounting labor spent cross-checking paper SOs, carbon slips, and invoice drafts line by line. | **Automated digital 3-way matching;** zero-touch invoice generation comparing digital SO, e-POD confirmation, and billing lines. | **Test TC-06 & TC-07 Passed:** Invoice `INV/2026/00001` auto-generated and posted in seconds with zero manual intervention. | **90% reduction** in accounting reconciliation labor (saving 15–18 hours weekly); releases VAT invoices within minutes instead of 5–7 days. |
 
@@ -1437,12 +1410,12 @@ Both active group members (**Vo Duy Binh - Student ID: 22301500** and **Pham Ngu
 | **Vo Duy Binh** | **22301500** | **Team Leader / Lead BA & Systems Analyst:**<br/>• Scope & Governance, 5-Whys Root Cause Analysis.<br/>• AS-IS & TO-BE Sales/Procurement BPMN Modeling.<br/>• Use Cases UC-SALES-01 to 04 & UC-PURCH-01, 02.<br/>• Odoo Sales & Purchase Setup, TC-01, 03, 05, 07.<br/>• Master BRD Authoring & Defense Lead. | **50%** | **100% (Outstanding - All Milestones Delivered)** | *Vo Duy Binh* |
 | **Pham Nguyen Gia Thuan** | **22204631** | **QA Specialist & Solution Configurator:**<br/>• Master Data 10 SKUs & Multi-Facility Logistics.<br/>• AS-IS & TO-BE Warehouse/Invoicing BPMN Modeling.<br/>• Use Cases UC-INV-01 to 04 & UC-ACC-01 to 04.<br/>• Odoo Inventory & Invoicing Setup, TC-02, 04, 06, 08.<br/>• Traceability RTM, Fit-Gap Analysis & QA Review. | **50%** | **100% (Outstanding - All Milestones Delivered)** | *Pham Nguyen Gia Thuan* |
 
-**Table B.2:** Final Capstone Defense Presentation Assignment (50/50 Balance — 24 Slides & Live Odoo Demo)
+**Table B.2:** Final Capstone Defense Presentation Assignment (50/50 Balance — 10 Focused Slides & Live Odoo Demo)
 
-| Presenter | Assigned Role & Domain | Assigned Slides (24 Total) | Live Odoo Demo Walkthrough Scope |
+| Presenter | Assigned Role & Domain | Assigned Slides (10 Total) | Live Odoo Demo Walkthrough Scope |
 | :--- | :--- | :---: | :--- |
-| **Vo Duy Binh** *(22301500)* | **Speaker 1 — Team Leader / Lead BA & SA**<br/>*(Sales, Purchasing & Swimlanes Fig 3.2, 3.4)* | **12 Slides:**<br/>`1, 2, 3, 4, 5, 9, 10, 11, 14, 15, 20, 21` + Co-Lead `24` (ROI) | Presents **AS-IS BP1 (Fig 3.2)** & **TO-BE BP2 Procurement (Fig 3.4)** Swimlanes; demos 10 SKUs, **`S00001`**, and **`P00001`**. |
-| **Pham Nguyen Gia Thuan** *(22204631)* | **Speaker 2 — QA & Solution Configurator**<br/>*(Inventory, Invoicing & Swimlanes Fig 3.3, 3.5)* | **12 Slides:**<br/>`6, 7, 8, 12, 13, 16, 17, 18, 19, 22, 23` + Co-Lead `24` (Q&A) | Presents **TO-BE BP1 (Fig 3.3)** & **TO-BE BP4 Credit/AR (Fig 3.5)** Swimlanes; demos **`WH/OUT/00002`**, **`INV/2026/00001`**, and **`S00003`**. |
+| **Vo Duy Binh** *(22301500)* | **Speaker 1 — Team Leader / Lead BA & SA**<br/>*(Sales, Purchasing & Swimlane 1/2)* | **5 Slides:**<br/>`1, 2, 3, 5, 6` + Co-Lead `10` (ROI) | Presents **BP1 Order Fulfillment (`Fig 3.3`)**, **UC-01** (`Scenario 1A`), and live demos 10 SKUs, **`S00001`**, and **`P00001`**. |
+| **Pham Nguyen Gia Thuan** *(22204631)* | **Speaker 2 — QA & Solution Configurator**<br/>*(Inventory, AR, Gaps & UAT)* | **5 Slides:**<br/>`4, 7, 8, 9` + Co-Lead `10` (Q&A) | Presents **BP2 Procurement (`Fig 3.4`)**, **UC-02** (`Scenario 2A`), **`WH/OUT/00002`**, **`INV/2026/00001`**, **`S00003`**, and **Gap Table**. |
 
 ---
 
