@@ -271,9 +271,10 @@
             flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            justify-content: center;
+            gap: 1.35rem;
             overflow-y: auto;
-            padding-right: 0.5rem;
+            padding: 0.4rem 0.5rem;
         }
 
         .slide-content::-webkit-scrollbar {
@@ -288,7 +289,7 @@
             background: var(--md-sys-color-surface-container);
             border: 1px solid var(--md-sys-color-surface-container-highest);
             border-radius: var(--radius-lg);
-            padding: 1.25rem 1.45rem;
+            padding: 1.5rem 1.75rem;
             box-shadow: var(--card-shadow);
             transition: transform 0.3s var(--md-easing), box-shadow 0.3s var(--md-easing), border-color 0.3s var(--md-easing);
             position: relative;
@@ -302,7 +303,7 @@
 
         .card-title {
             font-family: 'Outfit', sans-serif;
-            font-size: 1.5rem;
+            font-size: 1.6rem;
             font-weight: 700;
             color: var(--text-title);
             margin-bottom: 0.65rem;
@@ -312,9 +313,9 @@
         }
 
         .card-text {
-            font-size: 1.16rem;
+            font-size: 1.22rem;
             color: var(--text-muted);
-            line-height: 1.65;
+            line-height: 1.7;
         }
 
         .grid-2 {
@@ -347,8 +348,9 @@
         .img-card img {
             width: 100%;
             height: auto;
-            max-height: 250px;
-            object-fit: cover;
+            max-height: 44vh;
+            object-fit: contain;
+            background: #ffffff;
             display: block;
         }
         .img-caption {
@@ -402,11 +404,11 @@
         }
 
         td {
-            padding: 0.88rem 1.2rem;
+            padding: 1rem 1.25rem;
             border-bottom: 1px solid var(--md-sys-color-surface-container-highest);
             color: var(--text-main);
             line-height: 1.55;
-            font-size: 1.12rem;
+            font-size: 1.15rem;
         }
 
         tr:last-child td {
@@ -1097,7 +1099,7 @@
             </div>
             <div class="slide-content">
                 <div class="img-card" style="padding: 0.6rem; background: #ffffff;">
-                    <img src="./assets/figure_3_3_to_be_swimlane.png" alt="TO-BE Swimlane 1 BP1" style="max-height: 390px; object-fit: contain;">
+                    <img src="./assets/figure_3_3_to_be_swimlane.png" alt="TO-BE Swimlane 1 BP1" style="max-height: 55vh; width: 100%; object-fit: contain;">
                 </div>
                 <div class="glass-card" style="padding: 0.85rem 1.2rem;">
                     <p class="card-text" style="font-size: 1.05rem;">
@@ -1149,19 +1151,19 @@
             <div class="slide-content">
                 <div class="grid-2" style="gap: 0.9rem;">
                     <div class="img-card">
-                        <img src="./assets/odoo/odoo_05_quotation_contract_price_applied.png" alt="Sales Order S00001" style="max-height: 175px;">
+                        <img src="./assets/odoo/odoo_05_quotation_contract_price_applied.png" alt="Sales Order S00001" style="max-height: 24vh; object-fit: contain; background: #ffffff;">
                         <div class="img-caption" style="padding: 0.55rem 0.9rem; font-size: 0.95rem;"><strong>1A. Order S00001:</strong> Auto 65,000 ₫/ream (3,575,000 ₫, Net 30).</div>
                     </div>
                     <div class="img-card">
-                        <img src="./assets/odoo/odoo_08_warehouse_delivery_order_waiting.png" alt="Delivery WH/OUT/00002" style="max-height: 175px;">
+                        <img src="./assets/odoo/odoo_08_warehouse_delivery_order_waiting.png" alt="Delivery WH/OUT/00002" style="max-height: 24vh; object-fit: contain; background: #ffffff;">
                         <div class="img-caption" style="padding: 0.55rem 0.9rem; font-size: 0.95rem;"><strong>1A. Delivery WH/OUT/00002:</strong> 50/50 reams picked at Bin-04 (<strong>Done</strong>).</div>
                     </div>
                     <div class="img-card">
-                        <img src="./assets/odoo/odoo_09_customer_vat_invoice_posted_3way_match.png" alt="Invoice INV/2026/00001" style="max-height: 175px;">
+                        <img src="./assets/odoo/odoo_09_customer_vat_invoice_posted_3way_match.png" alt="Invoice INV/2026/00001" style="max-height: 24vh; object-fit: contain; background: #ffffff;">
                         <div class="img-caption" style="padding: 0.55rem 0.9rem; font-size: 0.95rem;"><strong>1A. Invoice INV/2026/00001:</strong> 3-Way Matched, VCB <strong>In Payment</strong>.</div>
                     </div>
                     <div class="img-card">
-                        <img src="./assets/odoo/odoo_quotation_credit_hold_s00003.png" alt="Quotation S00003 Credit Warning" style="max-height: 175px;">
+                        <img src="./assets/odoo/odoo_quotation_credit_hold_s00003.png" alt="Quotation S00003 Credit Warning" style="max-height: 24vh; object-fit: contain; background: #ffffff;">
                         <div class="img-caption" style="padding: 0.55rem 0.9rem; font-size: 0.95rem;"><strong>1B. Quotation S00003:</strong> <strong>Credit Limit Warning</strong> ribbon (GAP-03).</div>
                     </div>
                 </div>
@@ -1177,7 +1179,7 @@
             </div>
             <div class="slide-content">
                 <div class="img-card" style="padding: 0.6rem; background: #ffffff;">
-                    <img src="./assets/figure_3_4_bp2_swimlane.png" alt="TO-BE Swimlane 2 BP2" style="max-height: 390px; object-fit: contain;">
+                    <img src="./assets/figure_3_4_bp2_swimlane.png" alt="TO-BE Swimlane 2 BP2" style="max-height: 55vh; width: 100%; object-fit: contain;">
                 </div>
                 <div class="glass-card" style="padding: 0.85rem 1.2rem;">
                     <p class="card-text" style="font-size: 1.05rem;">
@@ -1230,11 +1232,11 @@
             <div class="slide-content">
                 <div class="grid-2">
                     <div class="img-card">
-                        <img src="./assets/odoo/odoo_purchase_order_p00001.png" alt="Purchase Order P00001" style="max-height: 310px; object-fit: contain; background: #fff;">
+                        <img src="./assets/odoo/odoo_purchase_order_p00001.png" alt="Purchase Order P00001" style="max-height: 46vh; object-fit: contain; background: #ffffff;">
                         <div class="img-caption"><strong>Scenario 2A (P00001):</strong> Auto-generated by <code>RR/ST-001/01</code> ordering 230 reams (13,156,000 ₫) from <em>NCC Giấy Bến Cát</em>.</div>
                     </div>
                     <div class="img-card">
-                        <img src="./assets/odoo/odoo_02_products_catalog_inventory.png" alt="10 SKU Inventory Catalog" style="max-height: 310px; object-fit: contain; background: #fff;">
+                        <img src="./assets/odoo/odoo_02_products_catalog_inventory.png" alt="10 SKU Inventory Catalog" style="max-height: 46vh; object-fit: contain; background: #ffffff;">
                         <div class="img-caption"><strong>Real-Time Inventory Ledger:</strong> Verified On-Hand &amp; Forecasted balances across 10 SKUs (<code>ST-001</code>: 278 reams post-receipt).</div>
                     </div>
                 </div>
