@@ -1022,7 +1022,7 @@
                 <span class="slide-tag" style="font-size: 1.05rem;">Faculty of Technology — Hoa Sen University</span>
                 <h1 class="slide-title" style="font-size: 3.3rem; margin: 0.7rem 0; color: var(--md-sys-color-primary);">BUSINESS SYSTEMS ANALYSIS (BSA)</h1>
                 <p style="font-size: 1.4rem; color: var(--text-main); font-weight: 600; margin-bottom: 1.6rem;">
-                    Final Capstone Project Defense: 2 TO-BE Swimlanes, Use Cases, Live Odoo Validation &amp; ERP Gap Analysis
+                    Phase 2 Final Defense: 2 TO-BE Swimlanes, 2 Core Use Cases, Live Odoo Validation &amp; Fit-Gap Analysis
                 </p>
                 <div class="glass-card" style="display: inline-block; text-align: left; padding: 1.8rem 2.8rem; border-radius: var(--radius-xl); width: 100%;">
                     <div class="grid-2" style="gap: 1.8rem;">
@@ -1034,12 +1034,11 @@
                                 Domain: <strong>Scenario B — B2B Wholesale &amp; Distribution (Office Supplies)</strong>
                             </p>
                             <p style="color: var(--text-muted); font-size: 0.96rem; line-height: 1.6; margin-bottom: 0.8rem;">
-                                Live Cloud Prototype: <strong>edu-officeprodistribution.odoo.com</strong> (25 Apps, 10 Master SKUs, 20+ Verified Transactions).
+                                Live Cloud Prototype: <strong>edu-officeprodistribution.odoo.com</strong> (25 Apps, 10 Master SKUs, 20+ Verified Records).
                             </p>
                             <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                                <span class="kpi-chip kpi-blue">2 TO-BE Swimlanes</span>
-                                <span class="kpi-chip kpi-green">2 Core Use Cases + Test Scenarios</span>
-                                <span class="kpi-chip kpi-amber">50/50 Defense</span>
+                                <span class="kpi-chip kpi-blue">1 Member = 1 End-to-End Flow</span>
+                                <span class="kpi-chip kpi-green">Phase 2 Checklist 100%</span>
                             </div>
                         </div>
                         <div style="border-left: 1px solid var(--md-sys-color-surface-container-highest); padding-left: 1.5rem;">
@@ -1047,57 +1046,53 @@
                             <p style="font-size: 1.1rem; font-weight: 700; color: var(--md-sys-color-primary); margin-bottom: 0.9rem;">MSc. Nguyen Thi Thanh Thanh</p>
                             <hr style="border-color: var(--md-sys-color-surface-container-highest); margin: 0.7rem 0;">
                             <p style="font-size: 1.05rem; color: var(--md-sys-color-primary); font-weight: 700;">
-                                Speaker 1: Vo Duy Binh (22301500) — Lead BA (50%)
+                                Speaker 1: Vo Duy Binh (22301500) — 50%
                             </p>
-                            <p style="font-size: 0.92rem; color: var(--text-muted); margin-top: 0.15rem;">Scope: Slides 1, 2, 3, 5, 6 | Live Demo: S00001 &amp; P00001</p>
+                            <p style="font-size: 0.92rem; color: var(--text-muted); margin-top: 0.15rem;">Slides 1–5: Flow 1 (BP1 Swimlane → UC-01 → Odoo S00001/S00003)</p>
                             <p style="font-size: 1.05rem; color: var(--accent-emerald); font-weight: 700; margin-top: 0.6rem;">
-                                Speaker 2: Pham Nguyen Gia Thuan (22204631) — QA (50%)
+                                Speaker 2: Pham Nguyen Gia Thuan (22204631) — 50%
                             </p>
-                            <p style="font-size: 0.92rem; color: var(--text-muted); margin-top: 0.15rem;">Scope: Slides 4, 7, 8, 9 | Live Demo: WH/OUT/00002, INV &amp; S00003</p>
+                            <p style="font-size: 0.92rem; color: var(--text-muted); margin-top: 0.15rem;">Slides 6–10: Flow 2 (BP2 Swimlane → UC-02 → P00001, Gaps &amp; UAT)</p>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- SLIDE 2: ENTERPRISE CONTEXT & PAIN POINTS -->
+        <!-- SLIDE 2: ENTERPRISE CONTEXT & BR -> FR -> UC TRACEABILITY -->
         <div class="slide">
             <div class="slide-header">
-                <span class="slide-tag">1. Enterprise Context &amp; Scope</span>
-                <h2 class="slide-title">OfficePro Distribution: Business Model &amp; 3 Core Pain Points</h2>
+                <span class="kpi-chip kpi-blue" style="font-size: 0.85rem; padding: 0.25rem 0.7rem; float: right;">Speaker 1: Vo Duy Binh</span>
+                <span class="slide-tag">1. Enterprise Context &amp; Alignment</span>
+                <h2 class="slide-title">3 Core Pain Points &amp; BR → FR → Use Case Derivation</h2>
             </div>
             <div class="slide-content">
                 <div class="grid-3">
                     <div class="glass-card" style="border-top: 4px solid var(--accent-rose);">
-                        <h3 class="card-title" style="color: var(--accent-rose);">P-01: Contract Pricing Errors</h3>
-                        <p class="card-text">Sales reps copy rates from personal Excel sheets. Causes a <strong>5–8% invoice error rate</strong> and <strong>~50M VND/month</strong> in dispute adjustments.</p>
+                        <h3 class="card-title" style="color: var(--accent-rose);">P-01: Pricing Errors (5–8%)</h3>
+                        <p class="card-text">Personal Excel pricebooks cost <strong>~50M VND/mo</strong>.<br>➔ <strong>FR-01</strong> (Contract Pricelist) → <code>UC-01</code></p>
                     </div>
                     <div class="glass-card" style="border-top: 4px solid var(--accent-amber);">
-                        <h3 class="card-title" style="color: var(--accent-amber);">P-02: Post-SO Stockouts</h3>
-                        <p class="card-text">24–48h dock receiving lag + reactive paper restocking causes <strong>3–4 stockout cancellations/week</strong> after order confirmation.</p>
+                        <h3 class="card-title" style="color: var(--accent-amber);">P-02: Stockouts (3–4/wk)</h3>
+                        <p class="card-text">24–48h receiving lag + reactive paper restocking.<br>➔ <strong>FR-02, FR-04</strong> (ATP &amp; Auto PO) → <code>UC-01, UC-02</code></p>
                     </div>
                     <div class="glass-card" style="border-top: 4px solid var(--md-sys-color-primary);">
-                        <h3 class="card-title">P-03: Credit Bypass &amp; AR Lag</h3>
-                        <p class="card-text">Verbal credit limit overrides + <strong>15–20h/week</strong> manual 3-way matching of paper SOs, delivery slips, and VAT invoices.</p>
+                        <h3 class="card-title">P-03: Credit &amp; AR (15–20h/wk)</h3>
+                        <p class="card-text">Verbal credit bypasses + manual 3-way matching.<br>➔ <strong>FR-03, FR-05</strong> (Credit Gate &amp; 3-Way Match) → <code>UC-01</code></p>
                     </div>
                 </div>
-                <div class="grid-2">
-                    <div class="glass-card">
-                        <h3 class="card-title">Master Data &amp; Multi-Hub Footprint</h3>
-                        <p class="card-text">• <strong>250+ B2B Clients</strong> (Corporate Tier-1 Net 30, Schools Tier-2, Sub-Dealers Tier-3)<br>• <strong>10 Core SKUs (ST-001 to ST-010):</strong> Flagship <code>ST-001</code> Double A (List 75k ₫ vs Contract 65k ₫)<br>• <strong>2 Facilities:</strong> Tan Binh Central Hub (2,500 m²) &amp; Bien Hoa Satellite Depot (800 m²)</p>
-                    </div>
-                    <div class="glass-card">
-                        <h3 class="card-title">Strict Phase 2 Scope</h3>
-                        <p class="card-text">• <strong>In-Scope:</strong> Sales Contract Pricing, Real-Time ATP, Automated Reordering, 3-Way Match, Credit Control<br>• <strong>Out-of-Scope:</strong> HR Payroll, Complex BOM Manufacturing, Retail POS, Customs Freight</p>
-                    </div>
+                <div class="glass-card">
+                    <h3 class="card-title">Odoo Solution Scope &amp; Role-Based Segregation (Checklist 6.1 &amp; 6.3)</h3>
+                    <p class="card-text">• <strong>Selected Apps (4 Core):</strong> <strong>Sales</strong> (Pricelists &amp; Credit), <strong>Inventory</strong> (Multi-Hub ATP &amp; Barcode), <strong>Purchase</strong> (Reordering Rules), <strong>Invoicing</strong> (3-Way Match &amp; Net 30)<br>• <strong>User Access Rights:</strong> <em>Vo Duy Binh</em> (Sales/Purchase Admin) | <em>Pham Nguyen Gia Thuan</em> (Inventory/Invoicing Admin) | <em>Standard Sales Rep</em> (Draft Only — Blocked from editing prices or overriding credit)</p>
                 </div>
             </div>
         </div>
 
-        <!-- SLIDE 3: TO-BE SWIMLANE 1 (BP1) -->
+        <!-- SLIDE 3: FLOW 1 - TO-BE SWIMLANE 1 (BP1) -->
         <div class="slide">
             <div class="slide-header">
-                <span class="slide-tag">2. Business Process — TO-BE Swimlane 1</span>
+                <span class="kpi-chip kpi-blue" style="font-size: 0.85rem; padding: 0.25rem 0.7rem; float: right;">Speaker 1: Vo Duy Binh</span>
+                <span class="slide-tag">2. Flow 1 (Vo Duy Binh) — TO-BE Swimlane 1</span>
                 <h2 class="slide-title">BP1: Automated Order Fulfillment, Credit Check &amp; 3-Way AR</h2>
             </div>
             <div class="slide-content">
@@ -1112,10 +1107,72 @@
             </div>
         </div>
 
-        <!-- SLIDE 4: TO-BE SWIMLANE 2 (BP2) -->
+        <!-- SLIDE 4: FLOW 1 - UC-01 SPECIFICATION & TEST SCENARIOS -->
         <div class="slide">
             <div class="slide-header">
-                <span class="slide-tag">2. Business Process — TO-BE Swimlane 2</span>
+                <span class="kpi-chip kpi-blue" style="font-size: 0.85rem; padding: 0.25rem 0.7rem; float: right;">Speaker 1: Vo Duy Binh</span>
+                <span class="slide-tag">2. Flow 1 (Vo Duy Binh) — Use Case 1 &amp; Test Scenarios</span>
+                <h2 class="slide-title">UC-01: Process B2B Sales Order, Credit Check &amp; 3-Way Invoicing</h2>
+            </div>
+            <div class="slide-content">
+                <div class="grid-2" style="align-items: start;">
+                    <div class="glass-card">
+                        <h3 class="card-title">Cockburn Use Case Structure (Checklist 5.3)</h3>
+                        <p class="card-text" style="font-size: 1rem;">
+                            • <strong>Actors:</strong> B2B Sales Rep (Primary), Warehouse Keeper, AR Accountant<br>
+                            • <strong>Trigger:</strong> Corporate buyer submits RFQ for contracted SKUs<br>
+                            • <strong>Preconditions:</strong> Customer linked to <code>Bảng giá Hợp đồng 2026</code> &amp; Net 30<br>
+                            • <strong>Main Flow:</strong> Select Customer ➔ Auto-apply 65k ₫ ➔ Check ATP ➔ Credit Check ➔ Confirm SO ➔ Pick &amp; Dispatch ➔ 3-Way Match Invoice<br>
+                            • <strong>Exceptions:</strong> Overdue debt &gt; 50M VND triggers Credit Alert Hold
+                        </p>
+                    </div>
+                    <div class="glass-card" style="border-top: 4px solid var(--md-sys-color-primary);">
+                        <h3 class="card-title">Concrete Odoo Test Scenarios (Inside UC-01)</h3>
+                        <div style="background: var(--accent-cyan-bg); padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.98rem; line-height: 1.55;">
+                            <strong>Test Scenario 1A (Happy Path — S00001):</strong><br>
+                            Select <em>Tập đoàn ABC</em> + 50 reams <code>ST-001</code> → Auto-apply <code>65,000 ₫</code> (Total 3,575,000 ₫) → Confirm <code>S00001</code> → Validate <code>WH/OUT/00002</code> (Done) → Post &amp; match <code>INV/2026/00001</code> (In Payment VCB).<br><br>
+                            <strong>Test Scenario 1B (Exception/Gap — S00003):</strong><br>
+                            Select <em>Hoàng Gia Paper</em> (debt &gt; 50M VND), draft <code>S00003</code> (8.25M ₫) → Verify Credit Limit Warning &amp; Two-Tier Role Gate.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: FLOW 1 - LIVE ODOO EXECUTION (UC-01) -->
+        <div class="slide">
+            <div class="slide-header">
+                <span class="kpi-chip kpi-blue" style="font-size: 0.85rem; padding: 0.25rem 0.7rem; float: right;">Speaker 1: Vo Duy Binh</span>
+                <span class="slide-tag">2. Flow 1 (Vo Duy Binh) — Live Odoo Proof</span>
+                <h2 class="slide-title">UC-01 Live Execution: S00001, WH/OUT/00002, INV/2026/00001 &amp; S00003</h2>
+            </div>
+            <div class="slide-content">
+                <div class="grid-2" style="gap: 0.9rem;">
+                    <div class="img-card">
+                        <img src="./assets/odoo/odoo_05_quotation_contract_price_applied.png" alt="Sales Order S00001" style="max-height: 175px;">
+                        <div class="img-caption" style="padding: 0.55rem 0.9rem; font-size: 0.95rem;"><strong>1A. Order S00001:</strong> Auto 65,000 ₫/ream (3,575,000 ₫, Net 30).</div>
+                    </div>
+                    <div class="img-card">
+                        <img src="./assets/odoo/odoo_08_warehouse_delivery_order_waiting.png" alt="Delivery WH/OUT/00002" style="max-height: 175px;">
+                        <div class="img-caption" style="padding: 0.55rem 0.9rem; font-size: 0.95rem;"><strong>1A. Delivery WH/OUT/00002:</strong> 50/50 reams picked at Bin-04 (<strong>Done</strong>).</div>
+                    </div>
+                    <div class="img-card">
+                        <img src="./assets/odoo/odoo_09_customer_vat_invoice_posted_3way_match.png" alt="Invoice INV/2026/00001" style="max-height: 175px;">
+                        <div class="img-caption" style="padding: 0.55rem 0.9rem; font-size: 0.95rem;"><strong>1A. Invoice INV/2026/00001:</strong> 3-Way Matched, VCB <strong>In Payment</strong>.</div>
+                    </div>
+                    <div class="img-card">
+                        <img src="./assets/odoo/odoo_quotation_credit_hold_s00003.png" alt="Quotation S00003 Credit Warning" style="max-height: 175px;">
+                        <div class="img-caption" style="padding: 0.55rem 0.9rem; font-size: 0.95rem;"><strong>1B. Quotation S00003:</strong> <strong>Credit Limit Warning</strong> ribbon (GAP-03).</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: FLOW 2 - TO-BE SWIMLANE 2 (BP2) -->
+        <div class="slide">
+            <div class="slide-header">
+                <span class="kpi-chip kpi-green" style="font-size: 0.85rem; padding: 0.25rem 0.7rem; float: right;">Speaker 2: Pham Nguyen Gia Thuan</span>
+                <span class="slide-tag">3. Flow 2 (Pham Nguyen Gia Thuan) — TO-BE Swimlane 2</span>
                 <h2 class="slide-title">BP2: Automated Inventory Replenishment &amp; Inbound Procurement</h2>
             </div>
             <div class="slide-content">
@@ -1130,92 +1187,66 @@
             </div>
         </div>
 
-        <!-- SLIDE 5: 2 USE CASES + CONCRETE TEST SCENARIOS -->
+        <!-- SLIDE 7: FLOW 2 - UC-02 SPECIFICATION & TEST SCENARIO -->
         <div class="slide">
             <div class="slide-header">
-                <span class="slide-tag">3. Use Cases &amp; Odoo Test Scenarios</span>
-                <h2 class="slide-title">Deriving 2 Core Use Cases &amp; Concrete Odoo Test Scenarios</h2>
+                <span class="kpi-chip kpi-green" style="font-size: 0.85rem; padding: 0.25rem 0.7rem; float: right;">Speaker 2: Pham Nguyen Gia Thuan</span>
+                <span class="slide-tag">3. Flow 2 (Pham Nguyen Gia Thuan) — Use Case 2 &amp; Test Scenario</span>
+                <h2 class="slide-title">UC-02: Automated Reorder Trigger &amp; 3-Way Inbound Procurement</h2>
             </div>
             <div class="slide-content">
                 <div class="grid-2" style="align-items: start;">
-                    <div class="glass-card" style="border-top: 4px solid var(--md-sys-color-primary);">
-                        <h3 class="card-title">UC-01 (From Swimlane BP1): B2B Order, Credit &amp; 3-Way Match</h3>
-                        <p class="card-text" style="font-size: 1.02rem; margin-bottom: 0.6rem;">
-                            <strong>Actors:</strong> B2B Sales Rep, Warehouse Keeper, AR Accountant<br>
-                            <strong>FRs Covered:</strong> <code>FR-01, FR-02, FR-03, FR-05</code>
+                    <div class="glass-card">
+                        <h3 class="card-title">Cockburn Use Case Structure (Checklist 5.3)</h3>
+                        <p class="card-text" style="font-size: 1rem;">
+                            • <strong>Actors:</strong> Inventory Scheduler (Primary), Procurement Officer, Warehouse Keeper<br>
+                            • <strong>Trigger:</strong> Unreserved <code>ST-001</code> stock falls below Min (100 reams)<br>
+                            • <strong>Preconditions:</strong> Reordering Rule <code>RR/ST-001/01</code> (Min 100 / Max 300) &amp; vendor pricebook active<br>
+                            • <strong>Main Flow:</strong> Detect stock &lt; 100 ➔ Calc Qty (300 - 70 = 230) ➔ Auto-create draft PO ➔ Confirm PO ➔ Scan Inbound <code>WH/IN</code> ➔ 3-Way Match Vendor Bill<br>
+                            • <strong>Exceptions:</strong> Missing supplier pricebook alerts Procurement Officer
                         </p>
-                        <div style="background: var(--accent-cyan-bg); padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.98rem; line-height: 1.55;">
-                            <strong>Test Scenario 1A (Happy Path — S00001):</strong><br>
-                            Select <em>Tập đoàn ABC</em> + 50 reams <code>ST-001</code> → Auto-apply <code>65,000 ₫</code> contract price → Confirm <code>S00001</code> → Validate <code>WH/OUT/00002</code> (Done) → Post &amp; reconcile <code>INV/2026/00001</code> (In Payment via VCB).<br><br>
-                            <strong>Test Scenario 1B (Exception/Gap — S00003):</strong><br>
-                            Select <em>Hoàng Gia Paper</em> (debt &gt; 50M VND), draft <code>S00003</code> (8.25M ₫) → Observe Odoo Credit Limit Warning &amp; test Two-Tier Approval.
-                        </div>
                     </div>
                     <div class="glass-card" style="border-top: 4px solid var(--accent-emerald);">
-                        <h3 class="card-title" style="color: var(--accent-emerald);">UC-02 (From Swimlane BP2): Automated Replenishment</h3>
-                        <p class="card-text" style="font-size: 1.02rem; margin-bottom: 0.6rem;">
-                            <strong>Actors:</strong> Inventory Scheduler, Purchasing Officer, Warehouse Keeper<br>
-                            <strong>FRs Covered:</strong> <code>FR-04, FR-07</code>
-                        </p>
-                        <div style="background: var(--accent-emerald-bg); padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.98rem; line-height: 1.55;">
-                            <strong>Test Scenario 2A (Auto Reorder — P00001):</strong><br>
-                            Configure Reordering Rule <code>RR/ST-001/01</code> (Min: 100 / Max: 300 reams at <code>WH/Stock</code>).<br>
-                            When <code>ST-001</code> drops to 70 reams → Run scheduler → Odoo auto-creates <strong><code>P00001</code></strong> for 230 reams (<code>13,156,000 ₫</code>) to <em>NCC Giấy Bến Cát</em> → Receive <code>WH/IN/00001</code> (Done) → Match <code>BILL/2026/11/0001</code>.
+                        <h3 class="card-title" style="color: var(--accent-emerald);">Concrete Odoo Test Scenario (Inside UC-02)</h3>
+                        <div style="background: var(--accent-emerald-bg); padding: 0.85rem 1rem; border-radius: 6px; font-size: 0.98rem; line-height: 1.6;">
+                            <strong>Test Scenario 2A (Automated Reorder — P00001):</strong><br>
+                            1. Configure <code>RR/ST-001/01</code> (Min: 100 / Max: 300) at <code>WH/Stock</code>.<br>
+                            2. Dispatch outbound stock dropping <code>ST-001</code> to 70 reams.<br>
+                            3. Run scheduler ➔ Odoo auto-creates <strong><code>P00001</code></strong> for <strong>230 reams</strong> (<code>13,156,000 ₫</code>) from <em>NCC Giấy Bến Cát</em>.<br>
+                            4. Validate Receipt <strong><code>WH/IN/00001</code></strong> (Done) &amp; match <strong><code>BILL/2026/11/0001</code></strong> (In Payment).
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- SLIDE 6: LIVE ODOO EXECUTION UC-01 (HAPPY PATH) -->
+        <!-- SLIDE 8: FLOW 2 - LIVE ODOO EXECUTION (UC-02 & MASTER DATA) -->
         <div class="slide">
             <div class="slide-header">
-                <span class="slide-tag">4. Live Odoo Validation — UC-01 (Scenario 1A)</span>
-                <h2 class="slide-title">Order-to-Cash Execution: S00001 → WH/OUT/00002 → INV/2026/00001</h2>
-            </div>
-            <div class="slide-content">
-                <div class="grid-3">
-                    <div class="img-card">
-                        <img src="./assets/odoo/odoo_05_quotation_contract_price_applied.png" alt="Sales Order S00001">
-                        <div class="img-caption"><strong>1. Sales Order S00001:</strong> Auto-applies 65,000 ₫/ream for 50 reams <code>ST-001</code> (Total: 3,575,000 ₫, Net 30).</div>
-                    </div>
-                    <div class="img-card">
-                        <img src="./assets/odoo/odoo_08_warehouse_delivery_order_waiting.png" alt="Delivery WH/OUT/00002">
-                        <div class="img-caption"><strong>2. Delivery WH/OUT/00002:</strong> Auto-generated from <code>S00001</code>, picked at <code>Aisle-02/Bin-04</code>, Status: <strong>Done</strong>.</div>
-                    </div>
-                    <div class="img-card">
-                        <img src="./assets/odoo/odoo_09_customer_vat_invoice_posted_3way_match.png" alt="Invoice INV/2026/00001">
-                        <div class="img-caption"><strong>3. Invoice INV/2026/00001:</strong> 3-Way Matched on delivered qty, reconciled via Vietcombank (<strong>In Payment</strong>).</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- SLIDE 7: LIVE ODOO EXECUTION UC-01 EXCEPTION & UC-02 -->
-        <div class="slide">
-            <div class="slide-header">
-                <span class="slide-tag">4. Live Odoo Validation — Scenarios 1B &amp; 2A</span>
-                <h2 class="slide-title">Credit Hold Alert (S00003) &amp; Auto Replenishment PO (P00001)</h2>
+                <span class="kpi-chip kpi-green" style="font-size: 0.85rem; padding: 0.25rem 0.7rem; float: right;">Speaker 2: Pham Nguyen Gia Thuan</span>
+                <span class="slide-tag">3. Flow 2 (Pham Nguyen Gia Thuan) — Live Odoo Proof</span>
+                <h2 class="slide-title">UC-02 Live Execution: Auto PO P00001 &amp; 10-SKU Inventory Ledger</h2>
             </div>
             <div class="slide-content">
                 <div class="grid-2">
                     <div class="img-card">
-                        <img src="./assets/odoo/odoo_quotation_credit_hold_s00003.png" alt="Quotation S00003 Credit Warning" style="max-height: 310px; object-fit: contain; background: #fff;">
-                        <div class="img-caption"><strong>Scenario 1B (S00003):</strong> Hoang Gia Paper exceeds 50M VND credit ceiling → Odoo triggers <strong>Credit Limit Warning</strong> ribbon (Proof for GAP-03).</div>
+                        <img src="./assets/odoo/odoo_purchase_order_p00001.png" alt="Purchase Order P00001" style="max-height: 310px; object-fit: contain; background: #fff;">
+                        <div class="img-caption"><strong>Scenario 2A (P00001):</strong> Auto-generated by <code>RR/ST-001/01</code> ordering 230 reams (13,156,000 ₫) from <em>NCC Giấy Bến Cát</em>.</div>
                     </div>
                     <div class="img-card">
-                        <img src="./assets/odoo/odoo_purchase_order_p00001.png" alt="Purchase Order P00001" style="max-height: 310px; object-fit: contain; background: #fff;">
-                        <div class="img-caption"><strong>Scenario 2A (P00001):</strong> Triggered by Reordering Rule <code>RR/ST-001/01</code> → Auto PO for 230 reams (13,156,000 ₫) from <em>NCC Giấy Bến Cát</em>.</div>
+                        <img src="./assets/odoo/odoo_02_products_catalog_inventory.png" alt="10 SKU Inventory Catalog" style="max-height: 310px; object-fit: contain; background: #fff;">
+                        <div class="img-caption"><strong>Real-Time Inventory Ledger:</strong> Verified On-Hand &amp; Forecasted balances across 10 SKUs (<code>ST-001</code>: 278 reams post-receipt).</div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- SLIDE 8: ERP GAP ANALYSIS TABLE WITH EVIDENCE -->
+        <!-- SLIDE 9: ERP GAP ANALYSIS TABLE WITH EVIDENCE -->
         <div class="slide">
             <div class="slide-header">
-                <span class="slide-tag">5. ERP Gap Analysis &amp; Solutions</span>
-                <h2 class="slide-title">Identified Odoo Gaps, Categories, Evidence &amp; Solutions</h2>
+                <span class="kpi-chip kpi-green" style="font-size: 0.85rem; padding: 0.25rem 0.7rem; float: right;">Speaker 2: Pham Nguyen Gia Thuan</span>
+                <span class="slide-tag">4. ERP Gap Analysis &amp; Solutions (Checklist 6.5)</span>
+                <h2 class="slide-title">Identified Odoo Gaps, Categories, Visual Evidence &amp; Solutions</h2>
             </div>
             <div class="slide-content">
                 <table>
@@ -1225,21 +1256,21 @@
                             <th>Gap Category</th>
                             <th>TO-BE vs. Actual Odoo Behavior</th>
                             <th>Visual Evidence</th>
-                            <th>Recommended Solution</th>
+                            <th>Solution / Workaround</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
                             <td><strong>GAP-01</strong><br><small>UC-01 / FR-01</small></td>
                             <td><span class="tag-could">Configuration</span></td>
-                            <td>Odoo defaults to retail price unless Pricelists are configured.</td>
+                            <td>Defaults to retail price unless Pricelists are configured.</td>
                             <td><strong>Fig 6.5 &amp; 6.7</strong> (<code>S00001</code>)</td>
                             <td>Enable <em>Advanced Pricelists</em> &amp; lock sales rep price edit.</td>
                         </tr>
                         <tr>
                             <td><strong>GAP-02</strong><br><small>UC-01 / FR-02</small></td>
                             <td><span class="tag-should">Process / UX</span></td>
-                            <td>Reps can confirm orders without clicking small ATP forecast icon.</td>
+                            <td>Reps can confirm orders without clicking ATP forecast icon.</td>
                             <td><strong>Fig 6.8</strong> (ATP Pop-up)</td>
                             <td><strong>BPR:</strong> Sales SOP mandating ATP check before quoting.</td>
                         </tr>
@@ -1248,14 +1279,14 @@
                             <td><span class="tag-must">Process &amp; Role</span></td>
                             <td>Odoo shows <strong>Soft Warning</strong> on <code>S00003</code>; Confirm stays clickable.</td>
                             <td><strong>Fig 6.13</strong> (<code>S00003</code>)</td>
-                            <td><strong>Two-Tier Role Auth:</strong> Sales Rep drafts; Director approves (No code!).</td>
+                            <td><strong>Two-Tier Role Auth:</strong> Rep drafts only; Director confirms (No code!).</td>
                         </tr>
                         <tr>
                             <td><strong>GAP-04</strong><br><small>UC-01 / FR-05</small></td>
                             <td><span class="tag-could">Configuration</span></td>
                             <td>Risk of invoicing ordered qty before delivery if unconfigured.</td>
                             <td><strong>Fig 6.10 &amp; 6.11</strong></td>
-                            <td>Set company policy to <code>Delivered Quantities</code>.</td>
+                            <td>Set global invoicing policy to <code>Delivered Quantities</code>.</td>
                         </tr>
                         <tr>
                             <td><strong>GAP-05</strong><br><small>UC-01 / NFR-03</small></td>
@@ -1269,11 +1300,12 @@
             </div>
         </div>
 
-        <!-- SLIDE 9: UAT RESULTS & TRACEABILITY -->
+        <!-- SLIDE 10: UAT RESULTS (8/8 PASS) -->
         <div class="slide">
             <div class="slide-header">
-                <span class="slide-tag">6. Empirical UAT &amp; Traceability</span>
-                <h2 class="slide-title">8/8 UAT Test Cases Passed (100%) on Live Odoo Prototype</h2>
+                <span class="kpi-chip kpi-green" style="font-size: 0.85rem; padding: 0.25rem 0.7rem; float: right;">Speaker 2: Pham Nguyen Gia Thuan</span>
+                <span class="slide-tag">5. Empirical UAT Validation (Checklist 6.4)</span>
+                <h2 class="slide-title">8/8 UAT Test Cases Passed (100%) — Expected vs. Actual</h2>
             </div>
             <div class="slide-content">
                 <table>
@@ -1281,7 +1313,7 @@
                         <tr>
                             <th>Test ID</th>
                             <th>Use Case / FR</th>
-                            <th>Executed Scenario &amp; Live Odoo Record</th>
+                            <th>Executed Scenario &amp; Live Odoo Record (Expected = Actual)</th>
                             <th>Status</th>
                         </tr>
                     </thead>
@@ -1321,10 +1353,11 @@
             </div>
         </div>
 
-        <!-- SLIDE 10: ROI & LIVE DEMO -->
+        <!-- SLIDE 11: ROI & LIVE DEMO -->
         <div class="slide">
             <div class="slide-header">
-                <span class="slide-tag">7. Business ROI &amp; Live System Demo</span>
+                <span class="kpi-chip kpi-amber" style="font-size: 0.85rem; padding: 0.25rem 0.7rem; float: right;">Co-Speakers: Binh &amp; Thuan</span>
+                <span class="slide-tag">6. Business ROI &amp; Live System Demo</span>
                 <h2 class="slide-title">Quantified Value &amp; Live Odoo Demonstration</h2>
             </div>
             <div class="slide-content">
@@ -1348,13 +1381,13 @@
                 </div>
                 <div class="glass-card" style="background: var(--md-sys-color-primary); color: #FFFFFF; text-align: center; padding: 1.8rem;">
                     <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.6rem; margin-bottom: 0.6rem; color: #FFFFFF;">
-                        Ready for Live Odoo Demonstration &amp; Examination Board Q&amp;A
+                        Live Odoo Demonstration &amp; Examination Board Q&amp;A
                     </h3>
                     <p style="font-size: 1.1rem; color: #E2E8F0; margin-bottom: 0.8rem;">
                         Live Instance: <strong>https://edu-officeprodistribution.odoo.com/odoo</strong>
                     </p>
                     <p style="font-size: 1rem; color: #93C5FD;">
-                        Vo Duy Binh (Sales S00001 &amp; Purchase P00001) &nbsp;|&nbsp; Pham Nguyen Gia Thuan (Delivery WH/OUT/00002, Invoice INV/2026/00001 &amp; Credit Alert S00003)
+                        Vo Duy Binh (Flow 1 Demo: S00001 &amp; Credit S00003) &nbsp;|&nbsp; Pham Nguyen Gia Thuan (Flow 2 Demo: P00001, WH/OUT/00002 &amp; INV/2026/00001)
                     </p>
                 </div>
             </div>
@@ -1409,18 +1442,19 @@
             slidesEN.push(slide.innerHTML);
         });
 
-        // Preloaded Vietnamese translation for all 10 focused slides
+        // Preloaded Vietnamese translation for all 11 balanced slides
         const slidesVI = [
-          "\n            <div style=\"text-align: center; margin: auto; max-width: 1080px;\">\n                <span class=\"slide-tag\" style=\"font-size: 1.05rem;\">Khoa Công Nghệ Thông Tin — Đại Học Hoa Sen</span>\n                <h1 class=\"slide-title\" style=\"font-size: 3.3rem; margin: 0.7rem 0; color: var(--md-sys-color-primary);\">PHÂN TÍCH HỆ THỐNG NGHIỆP VỤ (BSA)</h1>\n                <p style=\"font-size: 1.4rem; color: var(--text-main); font-weight: 600; margin-bottom: 1.6rem;\">\n                    Bảo vệ Đồ án Cuối kỳ: 2 Sơ đồ Swimlane TO-BE, Use Cases, Kiểm thử Odoo Thực tế &amp; Phân tích Gap\n                </p>\n                <div class=\"glass-card\" style=\"display: inline-block; text-align: left; padding: 1.8rem 2.8rem; border-radius: var(--radius-xl); width: 100%;\">\n                    <div class=\"grid-2\" style=\"gap: 1.8rem;\">\n                        <div>\n                            <p style=\"font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-title);\">\n                                Doanh nghiệp: Công ty TNHH Phân phối OfficePro\n                            </p>\n                            <p style=\"color: var(--text-muted); font-size: 1rem; margin-bottom: 0.5rem;\">\n                                Đề tài: <strong>Kịch bản B — Bán buôn &amp; Phân phối B2B Văn phòng phẩm</strong>\n                            </p>\n                            <p style=\"color: var(--text-muted); font-size: 0.96rem; line-height: 1.6; margin-bottom: 0.8rem;\">\n                                Hệ thống Odoo Cloud: <strong>edu-officeprodistribution.odoo.com</strong> (25 Apps, 10 Master SKUs, 20+ Giao dịch thật).\n                            </p>\n                            <div style=\"display: flex; gap: 0.5rem; flex-wrap: wrap;\">\n                                <span class=\"kpi-chip kpi-blue\">2 Swimlane TO-BE</span>\n                                <span class=\"kpi-chip kpi-green\">2 Use Case + Tình huống Test</span>\n                                <span class=\"kpi-chip kpi-amber\">Chia đều 50/50</span>\n                            </div>\n                        </div>\n                        <div style=\"border-left: 1px solid var(--md-sys-color-surface-container-highest); padding-left: 1.5rem;\">\n                            <p style=\"font-size: 0.92rem; color: var(--text-muted); margin-bottom: 0.3rem;\">Giảng viên Hướng dẫn:</p>\n                            <p style=\"font-size: 1.1rem; font-weight: 700; color: var(--md-sys-color-primary); margin-bottom: 0.9rem;\">ThS. Nguyễn Thị Thanh Thanh</p>\n                            <hr style=\"border-color: var(--md-sys-color-surface-container-highest); margin: 0.7rem 0;\">\n                            <p style=\"font-size: 1.05rem; color: var(--md-sys-color-primary); font-weight: 700;\">\n                                Thành viên 1: Võ Duy Bình (22301500) — Nhóm trưởng (50%)\n                            </p>\n                            <p style=\"font-size: 0.92rem; color: var(--text-muted); margin-top: 0.15rem;\">Trình bày: Slide 1, 2, 3, 5, 6 | Demo: S00001 &amp; P00001</p>\n                            <p style=\"font-size: 1.05rem; color: var(--accent-emerald); font-weight: 700; margin-top: 0.6rem;\">\n                                Thành viên 2: Phạm Nguyễn Gia Thuận (22204631) — QA (50%)\n                            </p>\n                            <p style=\"font-size: 0.92rem; color: var(--text-muted); margin-top: 0.15rem;\">Trình bày: Slide 4, 7, 8, 9 | Demo: WH/OUT/00002, INV &amp; S00003</p>\n                        </div>\n                    </div>\n                </div>\n            </div>",
-          "\n            <div class=\"slide-header\">\n                <span class=\"slide-tag\">1. Bối cảnh Doanh nghiệp &amp; Phạm vi</span>\n                <h2 class=\"slide-title\">OfficePro Distribution: Mô hình B2B &amp; 3 Nỗi đau Vận hành</h2>\n            </div>\n            <div class=\"slide-content\">\n                <div class=\"grid-3\">\n                    <div class=\"glass-card\" style=\"border-top: 4px solid var(--accent-rose);\">\n                        <h3 class=\"card-title\" style=\"color: var(--accent-rose);\">P-01: Sai lệch Giá Hợp đồng</h3>\n                        <p class=\"card-text\">Nhân viên copy giá từ file Excel cá nhân. Gây <strong>5–8% lỗi hóa đơn</strong> và thất thoát <strong>~50 triệu VNĐ/tháng</strong>.</p>\n                    </div>\n                    <div class=\"glass-card\" style=\"border-top: 4px solid var(--accent-amber);\">\n                        <h3 class=\"card-title\" style=\"color: var(--accent-amber);\">P-02: Đứt hàng sau Chốt đơn</h3>\n                        <p class=\"card-text\">Nhập kho trễ 24–48 giờ + đặt hàng bị động bằng giấy gây <strong>3–4 vụ hủy đơn/tuần</strong> sau khi đã chốt.</p>\n                    </div>\n                    <div class=\"glass-card\" style=\"border-top: 4px solid var(--md-sys-color-primary);\">\n                        <h3 class=\"card-title\">P-03: Vượt Nợ &amp; Đối soát Tay</h3>\n                        <p class=\"card-text\">Xin duyệt nợ bằng miệng + Kế toán tốn <strong>15–20 giờ/tuần</strong> đối chiếu giấy tờ thủ công.</p>\n                    </div>\n                </div>\n                <div class=\"grid-2\">\n                    <div class=\"glass-card\">\n                        <h3 class=\"card-title\">Dữ liệu Chủ &amp; Mạng lưới Kho bãi</h3>\n                        <p class=\"card-text\">• <strong>250+ Khách hàng B2B</strong> (Doanh nghiệp Net 30, Trường học, Đại lý)<br>• <strong>10 Mã SKU chủ lực (ST-001 – ST-010):</strong> Giấy <code>ST-001</code> Double A (Niêm yết 75k ₫ vs Hợp đồng 65k ₫)<br>• <strong>2 Kho hàng:</strong> Hub Tân Bình (2.500 m²) &amp; Kho vệ tinh Biên Hòa (800 m²)</p>\n                    </div>\n                    <div class=\"glass-card\">\n                        <h3 class=\"card-title\">Phạm vi Triển khai Phase 2</h3>\n                        <p class=\"card-text\">• <strong>Trong phạm vi:</strong> Bảng giá hợp đồng, Tồn kho ATP, Tự động bù kho, Đối soát 3 bên, Kiểm soát nợ<br>• <strong>Ngoài phạm vi:</strong> Tính lương HR, Sản xuất BOM đa cấp, Bán lẻ POS, Hải quan</p>\n                    </div>\n                </div>\n            </div>",
-          "\n            <div class=\"slide-header\">\n                <span class=\"slide-tag\">2. Quy trình Nghiệp vụ — TO-BE Swimlane 1</span>\n                <h2 class=\"slide-title\">BP1: Tự động Xử lý Đơn hàng B2B, Kiểm tra Nợ &amp; Hóa đơn 3 bên</h2>\n            </div>\n            <div class=\"slide-content\">\n                <div class=\"img-card\" style=\"padding: 0.6rem; background: #ffffff;\">\n                    <img src=\"./assets/figure_3_3_to_be_swimlane.png\" alt=\"TO-BE Swimlane 1 BP1\" style=\"max-height: 390px; object-fit: contain;\">\n                </div>\n                <div class=\"glass-card\" style=\"padding: 0.85rem 1.2rem;\">\n                    <p class=\"card-text\" style=\"font-size: 1.05rem;\">\n                        <strong>5 Làn (Khách hàng → Hệ thống ERP → Sales → Kho → Kế toán):</strong> Hệ thống ERP tự động hóa <strong>Giá hợp đồng (FR-01)</strong>, <strong>Kiểm tra ATP liên kho (FR-02)</strong>, <strong>Cảnh báo nợ (FR-03)</strong>, <strong>Soạn hàng theo kệ (FR-07)</strong> và <strong>Đối soát 3 bên (FR-05)</strong>.\n                    </p>\n                </div>\n            </div>",
-          "\n            <div class=\"slide-header\">\n                <span class=\"slide-tag\">2. Quy trình Nghiệp vụ — TO-BE Swimlane 2</span>\n                <h2 class=\"slide-title\">BP2: Tự động Bù Tồn kho &amp; Thu mua Nhập kho 3 bên</h2>\n            </div>\n            <div class=\"slide-content\">\n                <div class=\"img-card\" style=\"padding: 0.6rem; background: #ffffff;\">\n                    <img src=\"./assets/figure_3_4_bp2_swimlane.png\" alt=\"TO-BE Swimlane 2 BP2\" style=\"max-height: 390px; object-fit: contain;\">\n                </div>\n                <div class=\"glass-card\" style=\"padding: 0.85rem 1.2rem;\">\n                    <p class=\"card-text\" style=\"font-size: 1.05rem;\">\n                        <strong>4 Làn (Kho → Hệ thống ERP → Thu mua &amp; Kế toán → Nhà cung cấp):</strong> Khi tồn kho <code>ST-001</code> dưới ngưỡng Min (100 ream), Quy tắc <code>RR/ST-001/01</code> tự sinh <strong>Đơn mua <code>P00001</code></strong> (230 ream) → Nhập kho <strong><code>WH/IN/00001</code></strong> → Hóa đơn NCC <strong><code>BILL/2026/11/0001</code></strong>.\n                    </p>\n                </div>\n            </div>",
-          "\n            <div class=\"slide-header\">\n                <span class=\"slide-tag\">3. Use Case &amp; Tình huống Test Odoo</span>\n                <h2 class=\"slide-title\">Từ 2 Swimlane → 2 Use Case Cốt lõi &amp; Tình huống Kiểm thử Cụ thể</h2>\n            </div>\n            <div class=\"slide-content\">\n                <div class=\"grid-2\" style=\"align-items: start;\">\n                    <div class=\"glass-card\" style=\"border-top: 4px solid var(--md-sys-color-primary);\">\n                        <h3 class=\"card-title\">UC-01 (Từ Swimlane BP1): Đơn bán B2B, Công nợ &amp; Hóa đơn</h3>\n                        <p class=\"card-text\" style=\"font-size: 1.02rem; margin-bottom: 0.6rem;\">\n                            <strong>Tác nhân:</strong> NV Kinh doanh, Thủ kho, Kế toán AR<br>\n                            <strong>Yêu cầu:</strong> <code>FR-01, FR-02, FR-03, FR-05</code>\n                        </p>\n                        <div style=\"background: var(--accent-cyan-bg); padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.98rem; line-height: 1.55;\">\n                            <strong>Tình huống 1A (Happy Path — S00001):</strong><br>\n                            Chọn <em>Tập đoàn ABC</em> + 50 ream <code>ST-001</code> → Tự áp giá <code>65.000 ₫</code> → Xác nhận <code>S00001</code> → Xuất kho <code>WH/OUT/00002</code> (Done) → Xuất &amp; khớp <code>INV/2026/00001</code> (In Payment qua VCB).<br><br>\n                            <strong>Tình huống 1B (Ngoại lệ / Gap — S00003):</strong><br>\n                            Chọn <em>Cty Hoàng Gia</em> (nợ &gt; 50 triệu), tạo báo giá <code>S00003</code> (8,25 triệu) → Kiểm tra cảnh báo nợ &amp; phân quyền duyệt 2 cấp.\n                        </div>\n                    </div>\n                    <div class=\"glass-card\" style=\"border-top: 4px solid var(--accent-emerald);\">\n                        <h3 class=\"card-title\" style=\"color: var(--accent-emerald);\">UC-02 (Từ Swimlane BP2): Tự động Bù kho &amp; Mua hàng</h3>\n                        <p class=\"card-text\" style=\"font-size: 1.02rem; margin-bottom: 0.6rem;\">\n                            <strong>Tác nhân:</strong> Hệ thống Scheduler, NV Thu mua, Thủ kho<br>\n                            <strong>Yêu cầu:</strong> <code>FR-04, FR-07</code>\n                        </p>\n                        <div style=\"background: var(--accent-emerald-bg); padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.98rem; line-height: 1.55;\">\n                            <strong>Tình huống 2A (Tự động bù kho — P00001):</strong><br>\n                            Cấu hình Reordering Rule <code>RR/ST-001/01</code> (Min: 100 / Max: 300 ream tại <code>WH/Stock</code>).<br>\n                            Khi tồn kho <code>ST-001</code> giảm còn 70 ream → Chạy scheduler → Odoo tự sinh đơn mua <strong><code>P00001</code></strong> đặt 230 ream (<code>13.156.000 ₫</code>) từ <em>NCC Giấy Bến Cát</em> → Nhập kho <code>WH/IN/00001</code> → Khớp <code>BILL/2026/11/0001</code>.\n                        </div>\n                    </div>\n                </div>\n            </div>",
-          "\n            <div class=\"slide-header\">\n                <span class=\"slide-tag\">4. Chạy thực tế Odoo — UC-01 (Tình huống 1A)</span>\n                <h2 class=\"slide-title\">Luồng Bán hàng khép kín: S00001 → WH/OUT/00002 → INV/2026/00001</h2>\n            </div>\n            <div class=\"slide-content\">\n                <div class=\"grid-3\">\n                    <div class=\"img-card\">\n                        <img src=\"./assets/odoo/odoo_05_quotation_contract_price_applied.png\" alt=\"Sales Order S00001\">\n                        <div class=\"img-caption\"><strong>1. Đơn bán S00001:</strong> Tự động áp giá hợp đồng 65.000 ₫/ream cho 50 ream <code>ST-001</code> (Tổng: 3.575.000 ₫, Net 30).</div>\n                    </div>\n                    <div class=\"img-card\">\n                        <img src=\"./assets/odoo/odoo_08_warehouse_delivery_order_waiting.png\" alt=\"Delivery WH/OUT/00002\">\n                        <div class=\"img-caption\"><strong>2. Phiếu xuất WH/OUT/00002:</strong> Tự sinh từ <code>S00001</code>, lấy hàng tại <code>Aisle-02/Bin-04</code>, Trạng thái: <strong>Done</strong>.</div>\n                    </div>\n                    <div class=\"img-card\">\n                        <img src=\"./assets/odoo/odoo_09_customer_vat_invoice_posted_3way_match.png\" alt=\"Invoice INV/2026/00001\">\n                        <div class=\"img-caption\"><strong>3. Hóa đơn INV/2026/00001:</strong> Đối soát 3 bên theo lượng thực giao, khớp sao kê Vietcombank (<strong>In Payment</strong>).</div>\n                    </div>\n                </div>\n            </div>",
-          "\n            <div class=\"slide-header\">\n                <span class=\"slide-tag\">4. Chạy thực tế Odoo — Tình huống 1B &amp; 2A</span>\n                <h2 class=\"slide-title\">Cảnh báo Nợ (S00003) &amp; Đơn mua Tự động Bù kho (P00001)</h2>\n            </div>\n            <div class=\"slide-content\">\n                <div class=\"grid-2\">\n                    <div class=\"img-card\">\n                        <img src=\"./assets/odoo/odoo_quotation_credit_hold_s00003.png\" alt=\"Quotation S00003 Credit Warning\" style=\"max-height: 310px; object-fit: contain; background: #fff;\">\n                        <div class=\"img-caption\"><strong>Tình huống 1B (S00003):</strong> Cty Hoàng Gia nợ vượt 50 triệu → Odoo hiện ruy-băng cảnh báo <strong>Credit Limit Warning</strong> (Minh chứng GAP-03).</div>\n                    </div>\n                    <div class=\"img-card\">\n                        <img src=\"./assets/odoo/odoo_purchase_order_p00001.png\" alt=\"Purchase Order P00001\" style=\"max-height: 310px; object-fit: contain; background: #fff;\">\n                        <div class=\"img-caption\"><strong>Tình huống 2A (P00001):</strong> Kích hoạt từ <code>RR/ST-001/01</code> → Tự sinh PO mua 230 ream (13.156.000 ₫) gửi <em>NCC Giấy Bến Cát</em>.</div>\n                    </div>\n                </div>\n            </div>",
-          "\n            <div class=\"slide-header\">\n                <span class=\"slide-tag\">5. Phân tích Khoảng trống ERP (Gap Analysis)</span>\n                <h2 class=\"slide-title\">Các Gap phát hiện trên Odoo, Phân loại, Minh chứng &amp; Giải pháp</h2>\n            </div>\n            <div class=\"slide-content\">\n                <table>\n                    <thead>\n                        <tr>\n                            <th>Mã Gap &amp; UC</th>\n                            <th>Loại Gap</th>\n                            <th>Khác biệt giữa TO-BE và Odoo thực tế</th>\n                            <th>Minh chứng ảnh</th>\n                            <th>Cách giải quyết đề xuất</th>\n                        </tr>\n                    </thead>\n                    <tbody>\n                        <tr>\n                            <td><strong>GAP-01</strong><br><small>UC-01 / FR-01</small></td>\n                            <td><span class=\"tag-could\">Configuration</span></td>\n                            <td>Mặc định chỉ có 1 giá bán lẻ nếu chưa bật Pricelist.</td>\n                            <td><strong>Hình 6.5 &amp; 6.7</strong> (<code>S00001</code>)</td>\n                            <td>Cấu hình <em>Advanced Pricelists</em> &amp; khóa quyền sửa giá.</td>\n                        </tr>\n                        <tr>\n                            <td><strong>GAP-02</strong><br><small>UC-01 / FR-02</small></td>\n                            <td><span class=\"tag-should\">Process / UX</span></td>\n                            <td>NVKD có thể chốt đơn mà quên bấm biểu tượng xem ATP.</td>\n                            <td><strong>Hình 6.8</strong> (Cảnh báo ATP)</td>\n                            <td><strong>BPR:</strong> Chuẩn hóa SOP bắt buộc kiểm tra ATP trước khi báo giá.</td>\n                        </tr>\n                        <tr>\n                            <td><strong>GAP-03</strong><br><small>UC-01 / FR-03</small></td>\n                            <td><span class=\"tag-must\">Process &amp; Role</span></td>\n                            <td>Odoo chỉ cảnh báo mềm trên <code>S00003</code>, nút Confirm vẫn bấm được.</td>\n                            <td><strong>Hình 6.13</strong> (<code>S00003</code>)</td>\n                            <td><strong>Phân quyền 2 cấp:</strong> NV chỉ tạo Draft; Giám đốc duyệt đơn nợ (Không code!).</td>\n                        </tr>\n                        <tr>\n                            <td><strong>GAP-04</strong><br><small>UC-01 / FR-05</small></td>\n                            <td><span class=\"tag-could\">Configuration</span></td>\n                            <td>Dễ xuất hóa đơn khống theo lượng đặt nếu cấu hình sai.</td>\n                            <td><strong>Hình 6.10 &amp; 6.11</strong></td>\n                            <td>Thiết lập chính sách xuất hóa đơn theo <code>Delivered Quantities</code>.</td>\n                        </tr>\n                        <tr>\n                            <td><strong>GAP-05</strong><br><small>UC-01 / NFR-03</small></td>\n                            <td><span class=\"tag-must\">Integration</span></td>\n                            <td>Chưa tự ký số &amp; gửi XML lên Tổng cục Thuế (Thông tư 78).</td>\n                            <td><strong>Hình 6.11</strong> (<code>INV/00001</code>)</td>\n                            <td>Tích hợp RESTful API với VNPT / Viettel S-Invoice ở Giai đoạn 3.</td>\n                        </tr>\n                    </tbody>\n                </table>\n            </div>",
-          "\n            <div class=\"slide-header\">\n                <span class=\"slide-tag\">6. Kết quả Kiểm thử UAT &amp; Truy vết</span>\n                <h2 class=\"slide-title\">Đạt 8/8 Kịch bản UAT (Pass 100%) trên Odoo Thực tế</h2>\n            </div>\n            <div class=\"slide-content\">\n                <table>\n                    <thead>\n                        <tr>\n                            <th>Mã Test</th>\n                            <th>Use Case / FR</th>\n                            <th>Tình huống Thực thi &amp; Mã Chứng từ trên Odoo</th>\n                            <th>Kết quả</th>\n                        </tr>\n                    </thead>\n                    <tbody>\n                        <tr>\n                            <td><strong>TC-01</strong></td>\n                            <td>UC-01 / FR-01</td>\n                            <td>Tự động áp giá hợp đồng 65.000 ₫ cho <em>Tập đoàn ABC</em> trên đơn <code>S00001</code></td>\n                            <td><span class=\"tag-could\">PASS 100%</span></td>\n                        </tr>\n                        <tr>\n                            <td><strong>TC-02 &amp; TC-03</strong></td>\n                            <td>UC-01 / FR-02</td>\n                            <td>Kiểm tra dự báo ATP; xuất kho <code>WH/OUT/00002</code> đủ 50/50 ream (<code>Done</code>)</td>\n                            <td><span class=\"tag-could\">PASS 100%</span></td>\n                        </tr>\n                        <tr>\n                            <td><strong>TC-04</strong></td>\n                            <td>UC-01 / FR-03</td>\n                            <td><code>S00003</code> (Hoàng Gia) bật cảnh báo Credit Limit Warning; giữ trạng thái Draft</td>\n                            <td><span class=\"tag-could\">PASS 100%</span></td>\n                        </tr>\n                        <tr>\n                            <td><strong>TC-05</strong></td>\n                            <td>UC-02 / FR-04</td>\n                            <td><code>RR/ST-001/01</code> tự động tạo đơn mua <code>P00001</code> (230 ream) → <code>WH/IN/00001</code></td>\n                            <td><span class=\"tag-could\">PASS 100%</span></td>\n                        </tr>\n                        <tr>\n                            <td><strong>TC-06, 07 &amp; 08</strong></td>\n                            <td>UC-01 / FR-05, 08</td>\n                            <td><code>INV/2026/00001</code> đối soát 3 bên, hạn nợ Net 30, khớp Vietcombank (<code>In Payment</code>)</td>\n                            <td><span class=\"tag-could\">PASS 100%</span></td>\n                        </tr>\n                    </tbody>\n                </table>\n            </div>",
-          "\n            <div class=\"slide-header\">\n                <span class=\"slide-tag\">7. Tổng kết ROI &amp; Demo Hệ thống Trực tiếp</span>\n                <h2 class=\"slide-title\">Giá trị Kinh tế Định lượng &amp; Trình diễn Odoo Live</h2>\n            </div>\n            <div class=\"slide-content\">\n                <div class=\"grid-4\" style=\"display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;\">\n                    <div class=\"glass-card\" style=\"text-align: center; border-top: 4px solid var(--md-sys-color-primary);\">\n                        <div style=\"font-size: 2.3rem; font-weight: 800; color: var(--md-sys-color-primary);\">0%</div>\n                        <p class=\"card-text\"><strong>Lỗi Sai Giá</strong><br><small>Tiết kiệm ~50 triệu/tháng</small></p>\n                    </div>\n                    <div class=\"glass-card\" style=\"text-align: center; border-top: 4px solid var(--accent-emerald);\">\n                        <div style=\"font-size: 2.3rem; font-weight: 800; color: var(--accent-emerald);\">-95%</div>\n                        <p class=\"card-text\"><strong>Đứt Hàng</strong><br><small>ATP thực + Tự động PO</small></p>\n                    </div>\n                    <div class=\"glass-card\" style=\"text-align: center; border-top: 4px solid var(--accent-amber);\">\n                        <div style=\"font-size: 2.3rem; font-weight: 800; color: var(--accent-amber);\">-90%</div>\n                        <p class=\"card-text\"><strong>Giờ Kế toán</strong><br><small>15–20h/tuần → &lt; 2h/tuần</small></p>\n                    </div>\n                    <div class=\"glass-card\" style=\"text-align: center; border-top: 4px solid var(--accent-rose);\">\n                        <div style=\"font-size: 2.3rem; font-weight: 800; color: var(--accent-rose);\">100%</div>\n                        <p class=\"card-text\"><strong>Kiểm soát Nợ</strong><br><small>Phân quyền duyệt 2 cấp</small></p>\n                    </div>\n                </div>\n                <div class=\"glass-card\" style=\"background: var(--md-sys-color-primary); color: #FFFFFF; text-align: center; padding: 1.8rem;\">\n                    <h3 style=\"font-family: 'Outfit', sans-serif; font-size: 1.6rem; margin-bottom: 0.6rem; color: #FFFFFF;\">\n                        Sẵn sàng Trình diễn Odoo Trực tiếp &amp; Trả lời Phản biện Hội đồng\n                    </h3>\n                    <p style=\"font-size: 1.1rem; color: #E2E8F0; margin-bottom: 0.8rem;\">\n                        Hệ thống thực tế: <strong>https://edu-officeprodistribution.odoo.com/odoo</strong>\n                    </p>\n                    <p style=\"font-size: 1rem; color: #93C5FD;\">\n                        Võ Duy Bình (Sales S00001 &amp; Purchase P00001) &nbsp;|&nbsp; Phạm Nguyễn Gia Thuận (Delivery WH/OUT/00002, Invoice INV/2026/00001 &amp; Credit Alert S00003)\n                    </p>\n                </div>\n            </div>"
+          "\n            <div style=\"text-align: center; margin: auto; max-width: 1080px;\">\n                <span class=\"slide-tag\" style=\"font-size: 1.05rem;\">Khoa Công Nghệ Thông Tin — Đại Học Hoa Sen</span>\n                <h1 class=\"slide-title\" style=\"font-size: 3.3rem; margin: 0.7rem 0; color: var(--md-sys-color-primary);\">PHÂN TÍCH HỆ THỐNG NGHIỆP VỤ (BSA)</h1>\n                <p style=\"font-size: 1.4rem; color: var(--text-main); font-weight: 600; margin-bottom: 1.6rem;\">\n                    Bảo vệ Phase 2: 2 Sơ đồ Swimlane TO-BE, 2 Use Cases, Kiểm thử Odoo Thực tế &amp; Phân tích Gap\n                </p>\n                <div class=\"glass-card\" style=\"display: inline-block; text-align: left; padding: 1.8rem 2.8rem; border-radius: var(--radius-xl); width: 100%;\">\n                    <div class=\"grid-2\" style=\"gap: 1.8rem;\">\n                        <div>\n                            <p style=\"font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-title);\">\n                                Doanh nghiệp: Công ty TNHH Phân phối OfficePro\n                            </p>\n                            <p style=\"color: var(--text-muted); font-size: 1rem; margin-bottom: 0.5rem;\">\n                                Đề tài: <strong>Kịch bản B — Bán buôn &amp; Phân phối B2B Văn phòng phẩm</strong>\n                            </p>\n                            <p style=\"color: var(--text-muted); font-size: 0.96rem; line-height: 1.6; margin-bottom: 0.8rem;\">\n                                Hệ thống Odoo Cloud: <strong>edu-officeprodistribution.odoo.com</strong> (25 Apps, 10 Master SKUs, 20+ Giao dịch thật).\n                            </p>\n                            <div style=\"display: flex; gap: 0.5rem; flex-wrap: wrap;\">\n                                <span class=\"kpi-chip kpi-blue\">1 Người = 1 Luồng Trọn vẹn</span>\n                                <span class=\"kpi-chip kpi-green\">Đạt 100% Checklist Phase 2</span>\n                            </div>\n                        </div>\n                        <div style=\"border-left: 1px solid var(--md-sys-color-surface-container-highest); padding-left: 1.5rem;\">\n                            <p style=\"font-size: 0.92rem; color: var(--text-muted); margin-bottom: 0.3rem;\">Giảng viên Hướng dẫn:</p>\n                            <p style=\"font-size: 1.1rem; font-weight: 700; color: var(--md-sys-color-primary); margin-bottom: 0.9rem;\">ThS. Nguyễn Thị Thanh Thanh</p>\n                            <hr style=\"border-color: var(--md-sys-color-surface-container-highest); margin: 0.7rem 0;\">\n                            <p style=\"font-size: 1.05rem; color: var(--md-sys-color-primary); font-weight: 700;\">\n                                Thành viên 1: Võ Duy Bình (22301500) — 50%\n                            </p>\n                            <p style=\"font-size: 0.92rem; color: var(--text-muted); margin-top: 0.15rem;\">Slide 1–5: Luồng 1 (Swimlane BP1 → UC-01 → Odoo S00001/S00003)</p>\n                            <p style=\"font-size: 1.05rem; color: var(--accent-emerald); font-weight: 700; margin-top: 0.6rem;\">\n                                Thành viên 2: Phạm Nguyễn Gia Thuận (22204631) — 50%\n                            </p>\n                            <p style=\"font-size: 0.92rem; color: var(--text-muted); margin-top: 0.15rem;\">Slide 6–10: Luồng 2 (Swimlane BP2 → UC-02 → P00001, Gaps &amp; UAT)</p>\n                        </div>\n                    </div>\n                </div>\n            </div>",
+          "\n            <div class=\"slide-header\">\n                <span class=\"kpi-chip kpi-blue\" style=\"font-size: 0.85rem; padding: 0.25rem 0.7rem; float: right;\">Thành viên 1: Võ Duy Bình</span>\n                <span class=\"slide-tag\">1. Bối cảnh &amp; Truy vết Yêu cầu</span>\n                <h2 class=\"slide-title\">3 Nỗi đau Cốt lõi &amp; Chuỗi Dẫn xuất BR → FR → Use Case</h2>\n            </div>\n            <div class=\"slide-content\">\n                <div class=\"grid-3\">\n                    <div class=\"glass-card\" style=\"border-top: 4px solid var(--accent-rose);\">\n                        <h3 class=\"card-title\" style=\"color: var(--accent-rose);\">P-01: Sai giá Hợp đồng (5–8%)</h3>\n                        <p class=\"card-text\">Tra file Excel cá nhân gây mất <strong>~50 triệu/tháng</strong>.<br>➔ <strong>FR-01</strong> (Bảng giá Hợp đồng) → <code>UC-01</code></p>\n                    </div>\n                    <div class=\"glass-card\" style=\"border-top: 4px solid var(--accent-amber);\">\n                        <h3 class=\"card-title\" style=\"color: var(--accent-amber);\">P-02: Đứt hàng (3–4 vụ/tuần)</h3>\n                        <p class=\"card-text\">Nhập kho trễ 24–48h + đặt bù kho bằng giấy.<br>➔ <strong>FR-02, FR-04</strong> (ATP &amp; Auto PO) → <code>UC-01, UC-02</code></p>\n                    </div>\n                    <div class=\"glass-card\" style=\"border-top: 4px solid var(--md-sys-color-primary);\">\n                        <h3 class=\"card-title\">P-03: Vượt Nợ &amp; AR (15–20h/tuần)</h3>\n                        <p class=\"card-text\">Duyệt nợ bằng miệng + đối soát 3 bên thủ công.<br>➔ <strong>FR-03, FR-05</strong> (Khóa nợ &amp; 3-Way Match) → <code>UC-01</code></p>\n                    </div>\n                </div>\n                <div class=\"glass-card\">\n                    <h3 class=\"card-title\">Phạm vi Phân hệ Odoo &amp; Phân quyền Người dùng (Checklist 6.1 &amp; 6.3)</h3>\n                    <p class=\"card-text\">• <strong>4 Apps Chính:</strong> <strong>Sales</strong> (Bảng giá &amp; Nợ), <strong>Inventory</strong> (ATP liên kho &amp; Barcode), <strong>Purchase</strong> (Reordering Rule), <strong>Invoicing</strong> (Đối soát 3 bên &amp; Net 30)<br>• <strong>Phân quyền Vai trò:</strong> <em>Võ Duy Bình</em> (Sales/Purchase Admin) | <em>Phạm Nguyễn Gia Thuận</em> (Inventory/Invoicing Admin) | <em>NV Kinh doanh</em> (Chỉ tạo Draft — Không sửa giá, không tự duyệt vượt nợ)</p>\n                </div>\n            </div>",
+          "\n            <div class=\"slide-header\">\n                <span class=\"kpi-chip kpi-blue\" style=\"font-size: 0.85rem; padding: 0.25rem 0.7rem; float: right;\">Thành viên 1: Võ Duy Bình</span>\n                <span class=\"slide-tag\">2. Luồng 1 (Võ Duy Bình) — TO-BE Swimlane 1</span>\n                <h2 class=\"slide-title\">BP1: Tự động Xử lý Đơn hàng B2B, Kiểm tra Nợ &amp; Hóa đơn 3 bên</h2>\n            </div>\n            <div class=\"slide-content\">\n                <div class=\"img-card\" style=\"padding: 0.6rem; background: #ffffff;\">\n                    <img src=\"./assets/figure_3_3_to_be_swimlane.png\" alt=\"TO-BE Swimlane 1 BP1\" style=\"max-height: 390px; object-fit: contain;\">\n                </div>\n                <div class=\"glass-card\" style=\"padding: 0.85rem 1.2rem;\">\n                    <p class=\"card-text\" style=\"font-size: 1.05rem;\">\n                        <strong>5 Làn (Khách hàng → Hệ thống ERP → Sales → Kho → Kế toán):</strong> Hệ thống ERP tự động hóa <strong>Giá hợp đồng (FR-01)</strong>, <strong>Kiểm tra ATP liên kho (FR-02)</strong>, <strong>Cảnh báo nợ (FR-03)</strong>, <strong>Soạn hàng theo kệ (FR-07)</strong> và <strong>Đối soát 3 bên (FR-05)</strong>.\n                    </p>\n                </div>\n            </div>",
+          "\n            <div class=\"slide-header\">\n                <span class=\"kpi-chip kpi-blue\" style=\"font-size: 0.85rem; padding: 0.25rem 0.7rem; float: right;\">Thành viên 1: Võ Duy Bình</span>\n                <span class=\"slide-tag\">2. Luồng 1 (Võ Duy Bình) — Use Case 1 &amp; Tình huống Test</span>\n                <h2 class=\"slide-title\">UC-01: Xử lý Đơn bán B2B, Kiểm soát Nợ &amp; Hóa đơn 3 bên</h2>\n            </div>\n            <div class=\"slide-content\">\n                <div class=\"grid-2\" style=\"align-items: start;\">\n                    <div class=\"glass-card\">\n                        <h3 class=\"card-title\">Đặc tả Use Case chuẩn Cockburn (Checklist 5.3)</h3>\n                        <p class=\"card-text\" style=\"font-size: 1rem;\">\n                            • <strong>Tác nhân:</strong> NV Kinh doanh (Chính), Thủ kho, Kế toán AR<br>\n                            • <strong>Trigger:</strong> Khách hàng B2B gửi yêu cầu báo giá các mã hợp đồng<br>\n                            • <strong>Điều kiện tiên quyết:</strong> Khách gắn <code>Bảng giá Hợp đồng 2026</code> &amp; Net 30<br>\n                            • <strong>Luồng chính:</strong> Chọn khách ➔ Tự áp giá 65k ₫ ➔ Kiểm tra ATP ➔ Kiểm tra nợ ➔ Xác nhận SO ➔ Xuất kho ➔ Đối soát 3 bên xuất hóa đơn<br>\n                            • <strong>Ngoại lệ:</strong> Nợ vượt 50 triệu VNĐ bật cảnh báo Credit Hold\n                        </p>\n                    </div>\n                    <div class=\"glass-card\" style=\"border-top: 4px solid var(--md-sys-color-primary);\">\n                        <h3 class=\"card-title\">Tình huống Kiểm thử Cụ thể (Viết trong UC-01)</h3>\n                        <div style=\"background: var(--accent-cyan-bg); padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.98rem; line-height: 1.55;\">\n                            <strong>Tình huống 1A (Happy Path — S00001):</strong><br>\n                            Chọn <em>Tập đoàn ABC</em> + 50 ream <code>ST-001</code> → Tự áp giá <code>65.000 ₫</code> (Tổng 3.575.000 ₫) → Xác nhận <code>S00001</code> → Xuất kho <code>WH/OUT/00002</code> (Done) → Xuất &amp; khớp <code>INV/2026/00001</code> (In Payment VCB).<br><br>\n                            <strong>Tình huống 1B (Ngoại lệ / Gap — S00003):</strong><br>\n                            Chọn <em>Cty Hoàng Gia</em> (nợ &gt; 50 triệu), tạo <code>S00003</code> (8,25 triệu) → Kiểm chứng cảnh báo nợ &amp; phân quyền duyệt 2 cấp.\n                        </div>\n                    </div>\n                </div>\n            </div>",
+          "\n            <div class=\"slide-header\">\n                <span class=\"kpi-chip kpi-blue\" style=\"font-size: 0.85rem; padding: 0.25rem 0.7rem; float: right;\">Thành viên 1: Võ Duy Bình</span>\n                <span class=\"slide-tag\">2. Luồng 1 (Võ Duy Bình) — Minh chứng Chạy Odoo</span>\n                <h2 class=\"slide-title\">Thực thi UC-01 trên Odoo: S00001, WH/OUT/00002, INV/2026/00001 &amp; S00003</h2>\n            </div>\n            <div class=\"slide-content\">\n                <div class=\"grid-2\" style=\"gap: 0.9rem;\">\n                    <div class=\"img-card\">\n                        <img src=\"./assets/odoo/odoo_05_quotation_contract_price_applied.png\" alt=\"Sales Order S00001\" style=\"max-height: 175px;\">\n                        <div class=\"img-caption\" style=\"padding: 0.55rem 0.9rem; font-size: 0.95rem;\"><strong>1A. Đơn bán S00001:</strong> Tự động áp giá 65.000 ₫/ream (3.575.000 ₫, Net 30).</div>\n                    </div>\n                    <div class=\"img-card\">\n                        <img src=\"./assets/odoo/odoo_08_warehouse_delivery_order_waiting.png\" alt=\"Delivery WH/OUT/00002\" style=\"max-height: 175px;\">\n                        <div class=\"img-caption\" style=\"padding: 0.55rem 0.9rem; font-size: 0.95rem;\"><strong>1A. Xuất kho WH/OUT/00002:</strong> Đã xuất đủ 50/50 ream tại Bin-04 (<strong>Done</strong>).</div>\n                    </div>\n                    <div class=\"img-card\">\n                        <img src=\"./assets/odoo/odoo_09_customer_vat_invoice_posted_3way_match.png\" alt=\"Invoice INV/2026/00001\" style=\"max-height: 175px;\">\n                        <div class=\"img-caption\" style=\"padding: 0.55rem 0.9rem; font-size: 0.95rem;\"><strong>1A. Hóa đơn INV/2026/00001:</strong> Đối soát 3 bên, VCB <strong>In Payment</strong>.</div>\n                    </div>\n                    <div class=\"img-card\">\n                        <img src=\"./assets/odoo/odoo_quotation_credit_hold_s00003.png\" alt=\"Quotation S00003 Credit Warning\" style=\"max-height: 175px;\">\n                        <div class=\"img-caption\" style=\"padding: 0.55rem 0.9rem; font-size: 0.95rem;\"><strong>1B. Báo giá S00003:</strong> Cảnh báo <strong>Credit Limit Warning</strong> (GAP-03).</div>\n                    </div>\n                </div>\n            </div>",
+          "\n            <div class=\"slide-header\">\n                <span class=\"kpi-chip kpi-green\" style=\"font-size: 0.85rem; padding: 0.25rem 0.7rem; float: right;\">Thành viên 2: Phạm Nguyễn Gia Thuận</span>\n                <span class=\"slide-tag\">3. Luồng 2 (Phạm Nguyễn Gia Thuận) — TO-BE Swimlane 2</span>\n                <h2 class=\"slide-title\">BP2: Tự động Bù Tồn kho &amp; Thu mua Nhập kho 3 bên</h2>\n            </div>\n            <div class=\"slide-content\">\n                <div class=\"img-card\" style=\"padding: 0.6rem; background: #ffffff;\">\n                    <img src=\"./assets/figure_3_4_bp2_swimlane.png\" alt=\"TO-BE Swimlane 2 BP2\" style=\"max-height: 390px; object-fit: contain;\">\n                </div>\n                <div class=\"glass-card\" style=\"padding: 0.85rem 1.2rem;\">\n                    <p class=\"card-text\" style=\"font-size: 1.05rem;\">\n                        <strong>4 Làn (Kho → Hệ thống ERP → Thu mua &amp; Kế toán → Nhà cung cấp):</strong> Khi tồn kho <code>ST-001</code> dưới ngưỡng Min (100 ream), Quy tắc <code>RR/ST-001/01</code> tự sinh <strong>Đơn mua <code>P00001</code></strong> (230 ream) → Nhập kho <strong><code>WH/IN/00001</code></strong> → Hóa đơn NCC <strong><code>BILL/2026/11/0001</code></strong>.\n                    </p>\n                </div>\n            </div>",
+          "\n            <div class=\"slide-header\">\n                <span class=\"kpi-chip kpi-green\" style=\"font-size: 0.85rem; padding: 0.25rem 0.7rem; float: right;\">Thành viên 2: Phạm Nguyễn Gia Thuận</span>\n                <span class=\"slide-tag\">3. Luồng 2 (Phạm Nguyễn Gia Thuận) — Use Case 2 &amp; Tình huống Test</span>\n                <h2 class=\"slide-title\">UC-02: Tự động Bù kho &amp; Đối soát Nhập kho Mua hàng 3 bên</h2>\n            </div>\n            <div class=\"slide-content\">\n                <div class=\"grid-2\" style=\"align-items: start;\">\n                    <div class=\"glass-card\">\n                        <h3 class=\"card-title\">Đặc tả Use Case chuẩn Cockburn (Checklist 5.3)</h3>\n                        <p class=\"card-text\" style=\"font-size: 1rem;\">\n                            • <strong>Tác nhân:</strong> Hệ thống Scheduler (Chính), NV Thu mua, Thủ kho<br>\n                            • <strong>Trigger:</strong> Tồn kho khả dụng <code>ST-001</code> giảm dưới ngưỡng Min (100 ream)<br>\n                            • <strong>Điều kiện tiên quyết:</strong> Đã cài <code>RR/ST-001/01</code> (Min 100 / Max 300) &amp; bảng giá NCC<br>\n                            • <strong>Luồng chính:</strong> Phát hiện tồn &lt; 100 ➔ Tính SL bù (300 - 70 = 230) ➔ Tự tạo PO nháp ➔ Xác nhận PO ➔ Quét nhập kho <code>WH/IN</code> ➔ Khớp hóa đơn NCC<br>\n                            • <strong>Ngoại lệ:</strong> Thiếu bảng giá NCC cảnh báo NV Thu mua xử lý tay\n                        </p>\n                    </div>\n                    <div class=\"glass-card\" style=\"border-top: 4px solid var(--accent-emerald);\">\n                        <h3 class=\"card-title\" style=\"color: var(--accent-emerald);\">Tình huống Kiểm thử Cụ thể (Viết trong UC-02)</h3>\n                        <div style=\"background: var(--accent-emerald-bg); padding: 0.85rem 1rem; border-radius: 6px; font-size: 0.98rem; line-height: 1.6;\">\n                            <strong>Tình huống 2A (Tự động bù kho — P00001):</strong><br>\n                            1. Cấu hình <code>RR/ST-001/01</code> (Min: 100 / Max: 300) tại <code>WH/Stock</code>.<br>\n                            2. Xuất kho làm tồn <code>ST-001</code> giảm xuống còn 70 ream.<br>\n                            3. Chạy scheduler ➔ Odoo tự sinh đơn mua <strong><code>P00001</code></strong> đặt <strong>230 ream</strong> (<code>13.156.000 ₫</code>) từ <em>NCC Giấy Bến Cát</em>.<br>\n                            4. Xác nhận nhập kho <strong><code>WH/IN/00001</code></strong> (Done) &amp; khớp <strong><code>BILL/2026/11/0001</code></strong> (In Payment).\n                        </div>\n                    </div>\n                </div>\n            </div>",
+          "\n            <div class=\"slide-header\">\n                <span class=\"kpi-chip kpi-green\" style=\"font-size: 0.85rem; padding: 0.25rem 0.7rem; float: right;\">Thành viên 2: Phạm Nguyễn Gia Thuận</span>\n                <span class=\"slide-tag\">3. Luồng 2 (Phạm Nguyễn Gia Thuận) — Minh chứng Chạy Odoo</span>\n                <h2 class=\"slide-title\">Thực thi UC-02 trên Odoo: Đơn mua P00001 &amp; Sổ Tồn kho 10 SKUs</h2>\n            </div>\n            <div class=\"slide-content\">\n                <div class=\"grid-2\">\n                    <div class=\"img-card\">\n                        <img src=\"./assets/odoo/odoo_purchase_order_p00001.png\" alt=\"Purchase Order P00001\" style=\"max-height: 310px; object-fit: contain; background: #fff;\">\n                        <div class=\"img-caption\"><strong>Tình huống 2A (P00001):</strong> Tự động sinh từ <code>RR/ST-001/01</code> đặt mua 230 ream (13.156.000 ₫) từ <em>NCC Giấy Bến Cát</em>.</div>\n                    </div>\n                    <div class=\"img-card\">\n                        <img src=\"./assets/odoo/odoo_02_products_catalog_inventory.png\" alt=\"10 SKU Inventory Catalog\" style=\"max-height: 310px; object-fit: contain; background: #fff;\">\n                        <div class=\"img-caption\"><strong>Sổ Tồn kho Thời gian thực:</strong> Kiểm chứng số lượng On-Hand &amp; Dự báo của 10 SKUs (<code>ST-001</code>: 278 ream sau nhập kho).</div>\n                    </div>\n                </div>\n            </div>",
+          "\n            <div class=\"slide-header\">\n                <span class=\"kpi-chip kpi-green\" style=\"font-size: 0.85rem; padding: 0.25rem 0.7rem; float: right;\">Thành viên 2: Phạm Nguyễn Gia Thuận</span>\n                <span class=\"slide-tag\">4. Phân tích Khoảng trống ERP (Checklist 6.5)</span>\n                <h2 class=\"slide-title\">Các Gap phát hiện trên Odoo, Phân loại, Minh chứng &amp; Giải pháp</h2>\n            </div>\n            <div class=\"slide-content\">\n                <table>\n                    <thead>\n                        <tr>\n                            <th>Mã Gap &amp; UC</th>\n                            <th>Loại Gap</th>\n                            <th>Khác biệt giữa TO-BE và Odoo thực tế</th>\n                            <th>Minh chứng ảnh</th>\n                            <th>Giải pháp / Workaround</th>\n                        </tr>\n                    </thead>\n                    <tbody>\n                        <tr>\n                            <td><strong>GAP-01</strong><br><small>UC-01 / FR-01</small></td>\n                            <td><span class=\"tag-could\">Configuration</span></td>\n                            <td>Mặc định chỉ có 1 giá bán lẻ nếu chưa bật Pricelist.</td>\n                            <td><strong>Hình 6.5 &amp; 6.7</strong> (<code>S00001</code>)</td>\n                            <td>Cấu hình <em>Advanced Pricelists</em> &amp; khóa quyền sửa giá.</td>\n                        </tr>\n                        <tr>\n                            <td><strong>GAP-02</strong><br><small>UC-01 / FR-02</small></td>\n                            <td><span class=\"tag-should\">Process / UX</span></td>\n                            <td>NVKD có thể chốt đơn mà quên bấm biểu tượng xem ATP.</td>\n                            <td><strong>Hình 6.8</strong> (Cảnh báo ATP)</td>\n                            <td><strong>BPR:</strong> Chuẩn hóa SOP bắt buộc kiểm tra ATP trước khi báo giá.</td>\n                        </tr>\n                        <tr>\n                            <td><strong>GAP-03</strong><br><small>UC-01 / FR-03</small></td>\n                            <td><span class=\"tag-must\">Process &amp; Role</span></td>\n                            <td>Odoo chỉ cảnh báo mềm trên <code>S00003</code>, nút Confirm vẫn bấm được.</td>\n                            <td><strong>Hình 6.13</strong> (<code>S00003</code>)</td>\n                            <td><strong>Phân quyền 2 cấp:</strong> NV chỉ tạo Draft; Giám đốc duyệt đơn nợ (Không code!).</td>\n                        </tr>\n                        <tr>\n                            <td><strong>GAP-04</strong><br><small>UC-01 / FR-05</small></td>\n                            <td><span class=\"tag-could\">Configuration</span></td>\n                            <td>Dễ xuất hóa đơn khống theo lượng đặt nếu cấu hình sai.</td>\n                            <td><strong>Hình 6.10 &amp; 6.11</strong></td>\n                            <td>Thiết lập chính sách xuất hóa đơn theo <code>Delivered Quantities</code>.</td>\n                        </tr>\n                        <tr>\n                            <td><strong>GAP-05</strong><br><small>UC-01 / NFR-03</small></td>\n                            <td><span class=\"tag-must\">Integration</span></td>\n                            <td>Chưa tự ký số &amp; gửi XML lên Tổng cục Thuế (Thông tư 78).</td>\n                            <td><strong>Hình 6.11</strong> (<code>INV/00001</code>)</td>\n                            <td>Tích hợp RESTful API với VNPT / Viettel S-Invoice ở Giai đoạn 3.</td>\n                        </tr>\n                    </tbody>\n                </table>\n            </div>",
+          "\n            <div class=\"slide-header\">\n                <span class=\"kpi-chip kpi-green\" style=\"font-size: 0.85rem; padding: 0.25rem 0.7rem; float: right;\">Thành viên 2: Phạm Nguyễn Gia Thuận</span>\n                <span class=\"slide-tag\">5. Kết quả Kiểm thử UAT (Checklist 6.4)</span>\n                <h2 class=\"slide-title\">Đạt 8/8 Kịch bản UAT (Pass 100%) — Kỳ vọng vs. Thực tế</h2>\n            </div>\n            <div class=\"slide-content\">\n                <table>\n                    <thead>\n                        <tr>\n                            <th>Mã Test</th>\n                            <th>Use Case / FR</th>\n                            <th>Tình huống Thực thi &amp; Mã Chứng từ trên Odoo (Kỳ vọng = Thực tế)</th>\n                            <th>Kết quả</th>\n                        </tr>\n                    </thead>\n                    <tbody>\n                        <tr>\n                            <td><strong>TC-01</strong></td>\n                            <td>UC-01 / FR-01</td>\n                            <td>Tự động áp giá hợp đồng 65.000 ₫ cho <em>Tập đoàn ABC</em> trên đơn <code>S00001</code></td>\n                            <td><span class=\"tag-could\">PASS 100%</span></td>\n                        </tr>\n                        <tr>\n                            <td><strong>TC-02 &amp; TC-03</strong></td>\n                            <td>UC-01 / FR-02</td>\n                            <td>Kiểm tra dự báo ATP; xuất kho <code>WH/OUT/00002</code> đủ 50/50 ream (<code>Done</code>)</td>\n                            <td><span class=\"tag-could\">PASS 100%</span></td>\n                        </tr>\n                        <tr>\n                            <td><strong>TC-04</strong></td>\n                            <td>UC-01 / FR-03</td>\n                            <td><code>S00003</code> (Hoàng Gia) bật cảnh báo Credit Limit Warning; giữ trạng thái Draft</td>\n                            <td><span class=\"tag-could\">PASS 100%</span></td>\n                        </tr>\n                        <tr>\n                            <td><strong>TC-05</strong></td>\n                            <td>UC-02 / FR-04</td>\n                            <td><code>RR/ST-001/01</code> tự động tạo đơn mua <code>P00001</code> (230 ream) → <code>WH/IN/00001</code></td>\n                            <td><span class=\"tag-could\">PASS 100%</span></td>\n                        </tr>\n                        <tr>\n                            <td><strong>TC-06, 07 &amp; 08</strong></td>\n                            <td>UC-01 / FR-05, 08</td>\n                            <td><code>INV/2026/00001</code> đối soát 3 bên, hạn nợ Net 30, khớp Vietcombank (<code>In Payment</code>)</td>\n                            <td><span class=\"tag-could\">PASS 100%</span></td>\n                        </tr>\n                    </tbody>\n                </table>\n            </div>",
+          "\n            <div class=\"slide-header\">\n                <span class=\"kpi-chip kpi-amber\" style=\"font-size: 0.85rem; padding: 0.25rem 0.7rem; float: right;\">Đồng trình bày: Bình &amp; Thuận</span>\n                <span class=\"slide-tag\">6. Tổng kết ROI &amp; Demo Hệ thống Trực tiếp</span>\n                <h2 class=\"slide-title\">Giá trị Kinh tế Định lượng &amp; Trình diễn Odoo Live</h2>\n            </div>\n            <div class=\"slide-content\">\n                <div class=\"grid-4\" style=\"display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;\">\n                    <div class=\"glass-card\" style=\"text-align: center; border-top: 4px solid var(--md-sys-color-primary);\">\n                        <div style=\"font-size: 2.3rem; font-weight: 800; color: var(--md-sys-color-primary);\">0%</div>\n                        <p class=\"card-text\"><strong>Lỗi Sai Giá</strong><br><small>Tiết kiệm ~50 triệu/tháng</small></p>\n                    </div>\n                    <div class=\"glass-card\" style=\"text-align: center; border-top: 4px solid var(--accent-emerald);\">\n                        <div style=\"font-size: 2.3rem; font-weight: 800; color: var(--accent-emerald);\">-95%</div>\n                        <p class=\"card-text\"><strong>Đứt Hàng</strong><br><small>ATP thực + Tự động PO</small></p>\n                    </div>\n                    <div class=\"glass-card\" style=\"text-align: center; border-top: 4px solid var(--accent-amber);\">\n                        <div style=\"font-size: 2.3rem; font-weight: 800; color: var(--accent-amber);\">-90%</div>\n                        <p class=\"card-text\"><strong>Giờ Kế toán</strong><br><small>15–20h/tuần → &lt; 2h/tuần</small></p>\n                    </div>\n                    <div class=\"glass-card\" style=\"text-align: center; border-top: 4px solid var(--accent-rose);\">\n                        <div style=\"font-size: 2.3rem; font-weight: 800; color: var(--accent-rose);\">100%</div>\n                        <p class=\"card-text\"><strong>Kiểm soát Nợ</strong><br><small>Phân quyền duyệt 2 cấp</small></p>\n                    </div>\n                </div>\n                <div class=\"glass-card\" style=\"background: var(--md-sys-color-primary); color: #FFFFFF; text-align: center; padding: 1.8rem;\">\n                    <h3 style=\"font-family: 'Outfit', sans-serif; font-size: 1.6rem; margin-bottom: 0.6rem; color: #FFFFFF;\">\n                        Sẵn sàng Trình diễn Odoo Trực tiếp &amp; Trả lời Phản biện Hội đồng\n                    </h3>\n                    <p style=\"font-size: 1.1rem; color: #E2E8F0; margin-bottom: 0.8rem;\">\n                        Hệ thống thực tế: <strong>https://edu-officeprodistribution.odoo.com/odoo</strong>\n                    </p>\n                    <p style=\"font-size: 1rem; color: #93C5FD;\">\n                        Võ Duy Bình (Demo Luồng 1: S00001 &amp; Nợ S00003) &nbsp;|&nbsp; Phạm Nguyễn Gia Thuận (Demo Luồng 2: P00001, WH/OUT/00002 &amp; INV/2026/00001)\n                    </p>\n                </div>\n            </div>"
 ];
 
         function updateSlide() {
