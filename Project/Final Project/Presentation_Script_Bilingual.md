@@ -13,7 +13,13 @@
 | Diễn giả (Speaker) | Luồng Nghiệp vụ Phụ trách | Slide Trình bày | Phần Demo Odoo Trực tiếp (Live Demo) |
 | :--- | :--- | :---: | :--- |
 | **Thành viên 1: Võ Duy Bình**<br>*(MSSV: 22301500 — Team Leader / Lead BA)* | **Luồng 1 (`BP1` ➔ `UC-01`):**<br>Bán hàng B2B, Bảng giá hợp đồng & Cảnh báo nợ | **Slide 1, 2, 3, 4, 5**<br>+ Chốt ROI (**Slide 11**) | **Luồng 1 (~2 phút):**<br>1. Mở `Inventory → Products` (10 SKUs `ST-001..010`).<br>2. Mở **`S00001`** (*Tập đoàn ABC*, giá hợp đồng `65.000 ₫`).<br>3. Mở **`S00003`** (*Cty Hoàng Gia*, cảnh báo *Credit Limit Warning*). |
-| **Thành viên 2: Phạm Nguyễn Gia Thuận**<br>*(MSSV: 22204631 — QA & Configurator)* | **Luồng 2 (`BP2` ➔ `UC-02`), Gaps & UAT:**<br>Tự động Bù kho, Xuất kho, Hóa đơn 3 bên & Fit-Gap | **Slide 6, 7, 8, 9, 10**<br>+ Điều phối Q&A (**Slide 11**) | **Luồng 2 (~2 phút):**<br>1. Mở **`P00001`** (Tự động đặt mua 230 ream từ `RR/ST-001/01`).<br>2. Từ `S00001` bấm Smart Button **`1 Delivery`** ➔ **`WH/OUT/00002`** (*Done*).<br>3. Từ `S00001` bấm Smart Button **`1 Invoices`** ➔ **`INV/2026/00001`** (*In Payment* VCB). |
+| **Thành viên 2: Phạm Nguyễn Gia Thuận**<br>*(MSSV: 22204631 — QA & Configurator)* | **Luồng 2 (`BP2` ➔ `UC-02`), Gaps & UAT:**<br>Tự động Bù kho, Xuất kho, Hóa đơn 3 bên & Fit-Gap | **Slide 6, 7, 8, 9, 10**<br>+ Điều phối Q&A (**Slide 11**) | **Luồng 2 (~2 phút tại Slide 8):**<br>1. Mở **`P00001`** (Tự động đặt mua 230 ream từ `RR/ST-001/01`).<br>2. Từ `S00001` bấm Smart Button **`1 Delivery`** ➔ **`WH/OUT/00002`** (*Done*).<br>3. Từ `S00001` bấm Smart Button **`1 Invoices`** ➔ **`INV/2026/00001`** (*In Payment* VCB). |
+
+### 🔧 CHUẨN BỊ 4 TAB TRÌNH DUYỆT CHROME TRƯỚC KHI LÊN BỤC
+* **Tab 1 (Slide):** [Presentation_Slides.html](file:///d:/HSU/2631Semester%201(2026-2027)/BA/Project/Final%20Project/Presentation_Slides.html) hoặc link GitHub Pages *(Bấm **`F`** toàn màn hình, **`L`** đổi EN/VI)*.
+* **Tab 2 (Odoo Luồng 1):** [`https://edu-officeprodistribution.odoo.com/odoo/sales/1`](https://edu-officeprodistribution.odoo.com/odoo/sales/1) *(Đơn bán `S00001` — chứa sẵn 2 nút `1 Delivery` và `1 Invoices`)*.
+* **Tab 3 (Odoo Cảnh báo nợ):** [`https://edu-officeprodistribution.odoo.com/odoo/sales/3`](https://edu-officeprodistribution.odoo.com/odoo/sales/3) *(Báo giá `S00003` — hiện ruy-băng Credit Limit Warning)*.
+* **Tab 4 (Odoo Mua hàng & Kho):** [`https://edu-officeprodistribution.odoo.com/odoo/purchase`](https://edu-officeprodistribution.odoo.com/odoo/purchase) *(Danh sách PO `P00001`)*.
 
 ---
 
@@ -99,7 +105,14 @@
 * **🇻🇳 Lời nói Tiếng Việt:**
   > "Slide 5 là 4 bằng chứng chụp thực tế từ Odoo cho `UC-01`:  
   > Trên trái là đơn `S00001` tự áp giá 65.000 ₫/ream; trên phải là phiếu xuất `WH/OUT/00002` hoàn tất xuất 50/50 ream tại `Bin-04`; dưới trái là hóa đơn `INV/2026/00001` đã khớp Vietcombank (*In Payment*); và dưới phải là báo giá `S00003` bật cảnh báo vượt nợ—bằng chứng sống cho `GAP-03`.  
-  > Tiếp theo xin mời bạn Thuận trình bày Luồng 2."
+  > Ngay bây giờ em xin chuyển sang màn hình Odoo thực tế để chứng minh Luồng 1!"
+
+> **🖥️ THAO TÁC DEMO ODOO LIVE NGAY TẠI SLIDE 5 (VÕ DUY BÌNH — ~1.5 PHÚT):**
+> 1. **Chuyển sang Tab 2 (`S00001`):** Chỉ chuột vào ô **Pricelist** (`Bảng giá Hợp đồng 2026`) và cột **Unit Price** (`65,000.00`).  
+>    *Nói:* *"Dạ thưa cô, khi chọn khách hàng Tập đoàn ABC, Odoo tự động áp giá hợp đồng **65.000 ₫/ream** thay vì 75.000 ₫ cho 50 ream `ST-001`, tổng 3.575.000 ₫ và hạn thanh toán `30 Days`."*
+> 2. **Chuyển sang Tab 3 (`S00003`):** Chỉ vào dải ruy-băng cảnh báo màu cam **Credit Limit Warning** ở đầu đơn.  
+>    *Nói:* *"Còn ở Tình huống 1B, khi tạo báo giá `S00003` cho Cty Hoàng Gia đang nợ vượt 50 triệu, Odoo lập tức bật cảnh báo vượt hạn mức. Như nhóm thiết kế ở `GAP-03`, Sales Rep thường chỉ tạo nháp chứ không tự bấm Confirm được."*
+> 3. **Quay lại Tab 1 (Slide 6) & nhường mic:** *"Tiếp theo xin mời bạn Thuận trình bày Luồng 2 và phần xuất kho/hóa đơn 3 bên."*
 
 ---
 
@@ -144,7 +157,16 @@
   > On the right is our live 10-SKU Inventory ledger showing real-time On-Hand balances (with `ST-001` restored to 278 reams after inbound receipt)."
 
 * **🇻🇳 Lời nói Tiếng Việt:**
-  > "Slide 8 là ảnh thực tế trên Odoo cho `UC-02`: bên trái là đơn mua `P00001` tự động sinh 230 ream (13.156.000 ₫), và bên phải là sổ tồn kho thực tế của 10 mã SKUs (trong đó `ST-001` đã được bù lên 278 ream sau nhập kho)."
+  > "Slide 8 là ảnh thực tế trên Odoo cho `UC-02`: bên trái là đơn mua `P00001` tự động sinh 230 ream (13.156.000 ₫), và bên phải là sổ tồn kho thực tế của 10 mã SKUs (trong đó `ST-001` đã được bù lên 278 ream sau nhập kho). Em xin mở Odoo thao tác trực tiếp phần Kho, Hóa đơn 3 bên và Đơn mua tự động cho Cô xem!"
+
+> **🖥️ THAO TÁC DEMO ODOO LIVE NGAY TẠI SLIDE 8 (PHẠM NGUYỄN GIA THUẬN — ~2 PHÚT):**
+> 1. **Chuyển sang Tab 2 (`S00001`) → Bấm Smart Button `1 Delivery`:** Mở **`WH/OUT/00002`**.  
+>    *Nói:* *"Từ đơn `S00001`, kho tự nhận phiếu xuất `WH/OUT/00002`, xuất đủ 50/50 ream từ `WH/Stock` (`Aisle-02/Bin-04`) trạng thái **Done**, trừ tồn kho On-hand tức thời."*
+> 2. **Bấm quay lại `S00001` → Bấm Smart Button `1 Invoices`:** Mở **`INV/2026/00001`**.  
+>    *Nói:* *"Kế toán không cần nhập lại; hóa đơn `INV/2026/00001` tự động đối chiếu 3 bên theo lượng thực giao và đã khớp thanh toán Vietcombank (**In Payment**)."*
+> 3. **Chuyển sang Tab 4 (`Purchase`) → Mở đơn `P00001` & ghé qua `Inventory → Products` (`ST-001`):**  
+>    *Nói:* *"Và đây là đơn mua **`P00001`** do Reordering Rule `RR/ST-001/01` tự động sinh đặt 230 ream (13.156.000 ₫) từ NCC Giấy Bến Cát, đã nhập kho `WH/IN/00001` giúp `ST-001` lên lại 278 ream."*
+> 4. **Quay lại Tab 1 (Slide 9):** Tiếp tục trình bày Bảng Phân tích 5 Gaps & 8/8 UAT.
 
 ---
 
@@ -191,27 +213,7 @@
 
 ---
 
-## PHẦN B: HƯỚNG DẪN THAO TÁC DEMO ODOO TRỰC TIẾP (GOLDEN CLICKING PATH — 4 PHÚT)
-
-### 🔧 Chuẩn bị trước giờ lên bục (Mở sẵn 4 Tab trên Chrome):
-* **Tab 1:** [Presentation_Slides.html](file:///d:/HSU/2631Semester%201(2026-2027)/BA/Project/Final%20Project/Presentation_Slides.html) *(Bấm **`F`** toàn màn hình, **`L`** nếu muốn đổi EN/VI)*.
-* **Tab 2 (Odoo Luồng 1 — Bình & Thuận dùng chung):** [`https://edu-officeprodistribution.odoo.com/odoo/sales/1`](https://edu-officeprodistribution.odoo.com/odoo/sales/1) *(Đơn `S00001`)*.
-* **Tab 3 (Odoo Cảnh báo nợ — Bình):** [`https://edu-officeprodistribution.odoo.com/odoo/sales/3`](https://edu-officeprodistribution.odoo.com/odoo/sales/3) *(Báo giá `S00003`)*.
-* **Tab 4 (Odoo Mua hàng — Thuận):** [`https://edu-officeprodistribution.odoo.com/odoo/purchase`](https://edu-officeprodistribution.odoo.com/odoo/purchase) *(Danh sách PO `P00001`)*.
-
-### 🖱️ Kịch bản bấm chuột & Lời thoại khi Demo Live:
-
-| Thời gian | Người Demo | Thao tác bấm trên màn hình Odoo | Lời thoại nói trực tiếp với Cô |
-| :---: | :---: | :--- | :--- |
-| **0:00 – 0:40** | **Võ Duy Bình** | Vào `Inventory → Products` (hoặc mở sẵn danh mục 10 SKUs), gõ lọc **`ST-001`**. | *"Dạ thưa cô, đây là hệ thống Odoo Cloud của OfficePro với 25 ứng dụng và 10 mã SKU chủ lực. Mã `ST-001` Double A hiện có tồn thực tế 278 ream tại 2 kho Tân Bình & Biên Hòa."* |
-| **0:40 – 1:25** | **Võ Duy Bình** | Chuyển sang **Tab 2 (`S00001`)**. Chỉ chuột vào ô **Pricelist** (`Bảng giá Hợp đồng 2026`) và cột **Unit Price** (`65,000.00`). | *"Ở Tình huống 1A của `UC-01`, khi chọn khách hàng *Tập đoàn ABC*, Odoo tự động áp bảng giá hợp đồng **65.000 ₫/ream** thay vì 75.000 ₫, tổng 3.575.000 ₫ và hạn thanh toán `30 Days`."* |
-| **1:25 – 2:00** | **Võ Duy Bình** | Chuyển sang **Tab 3 (`S00003`)**. Chỉ vào dải cảnh báo màu cam **Credit Limit Warning** ở đầu đơn. | *"Ở Tình huống 1B, khi tạo báo giá `S00003` cho *Cty Hoàng Gia* đang nợ vượt 50 triệu, Odoo lập tức hiện cảnh báo mềm. Như em phân tích ở `GAP-03`, nhóm dùng **phân quyền 2 cấp** khóa nút Confirm với Sales Rep thường thay vì viết code."* |
-| **2:00 – 2:45** | **Phạm Nguyễn Gia Thuận** | Quay lại **Tab 2 (`S00001`)** → Bấm Smart Button **`1 Delivery`** ➔ Mở **`WH/OUT/00002`** → Quay lại bấm **`1 Invoices`** ➔ Mở **`INV/2026/00001`**. | *"Em xin tiếp nối Luồng 1 ở khâu Kho và Kế toán: từ đơn `S00001`, kho nhận phiếu xuất `WH/OUT/00002` đã giao đủ 50/50 ream trạng thái **Done** tại `Bin-04`. Kế toán không cần nhập tay, hóa đơn `INV/2026/00001` tự sinh theo lượng thực giao và khớp thanh toán Vietcombank (**In Payment**)."* |
-| **2:45 – 3:30** | **Phạm Nguyễn Gia Thuận** | Chuyển sang **Tab 4 (`Purchase`)** → Bấm mở đơn **`P00001`** (*NCC Giấy Bến Cát*). | *"Cuối cùng là Tình huống 2A của `UC-02` (Swimlane `BP2`): khi tồn kho chạm ngưỡng Min 100 ream, Reordering Rule `RR/ST-001/01` tự động sinh đơn mua **`P00001`** đặt 230 ream (13.156.000 ₫), đã nhập kho `WH/IN/00001` và khớp hóa đơn NCC `BILL/2026/11/0001`."* |
-
----
-
-## PHẦN C: 6 CÂU HỎI PHẢN BIỆN Q&A DỰ PHÒNG (KHỚP 100% TUẦN 12 & CHECKLIST)
+## PHẦN B: 6 CÂU HỎI PHẢN BIỆN Q&A DỰ PHÒNG (KHỚP 100% TUẦN 12 & CHECKLIST)
 
 1. **Tại sao `FR-01` (Bảng giá Hợp đồng) là Must-Have quan trọng nhất?** *(Bình trả lời)*  
    * **EN:** *"Manual Excel lookups caused a 5–8% billing error rate (~50M VND/month). By enforcing `Bảng giá Hợp đồng 2026` on `S00001` and restricting Sales Rep write access, Odoo locks the 65,000 VND rate with 0% human error."*
