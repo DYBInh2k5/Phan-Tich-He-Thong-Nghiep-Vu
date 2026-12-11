@@ -1112,11 +1112,20 @@ To validate the feasibility and operational integrity of the proposed TO-BE busi
 * **Operating Currency:** Vietnamese Dong (VND — `₫`)
 * **Standard Accounting Framework:** Vietnamese Chart of Accounts (Circular 200/2014/TT-BTC & Circular 133/2016/TT-BTC)
 
-### Core Deployed Application Modules:
-1. 🛒 **Odoo Sales Module:** Configured with advanced pricing rules, multi-tier B2B customer contract pricelists, discretionary discount ceilings, and automated Sales Order confirmation workflows.
-2. 📦 **Odoo Inventory Module:** Configured with multi-facility logistics routing (Tan Binh Central Hub and Bien Hoa Depot), automated stock reservation ledgers, and real-time Available-to-Promise (ATP) forecasting engines.
-3. 🛍️ **Odoo Purchase Module:** Configured with automated Min/Max reordering rules, vendor pricebook registries, lead-time tracking, and automated Purchase Requisition (PR) generation.
-4. 💳 **Odoo Invoicing & Accounting Module:** Configured with strict commercial Net 30 payment terms, automated hard credit hold controls, and zero-tolerance 3-way line item matching connecting SOs, Delivery Orders, and VAT Invoices.
+### Core Deployed Application Modules & Business Justification:
+
+To ensure disciplined ERP scoping—selecting modules strictly for validated Phase 1 business requirements rather than enabling unused Odoo apps (e.g., Manufacturing, CRM, or Website)—Group 6 scoped **4 core Odoo Enterprise applications** (Table 6.0).
+
+**Table 6.0:** Odoo Application Scope, Business Justification & Requirements Mapping
+
+| Selected Odoo Application | Business Justification (Why Selected) | Supported Business Process | Mapped Functional Requirements & Use Cases |
+| :--- | :--- | :--- | :--- |
+| **Odoo Sales** | Eliminates decentralized Excel pricebooks (`P-01`: 5–8% billing errors) via locked customer contract pricelists and real-time order-to-stock validation. | **BP1:** B2B Order-to-Cash | **FR-01, FR-02, FR-06**<br/>(`UC-SALES-01` to `04`) |
+| **Odoo Inventory** | Eliminates 24–48h dock-to-stock blindspots (`P-02`) through real-time ATP forecasting, bin-guided picking, and automated stock reservations. | **BP1 & BP2:** Fulfillment & Replenishment | **FR-02, FR-04**<br/>(`UC-SALES-02`, `UC-INV-01`) |
+| **Odoo Purchase** | Replaces reactive phone/paper restocking (`P-02`: 3–4 stockouts/wk) with Min/Max Reordering Rules (`RR/ST-001/01`) and vendor RFQ tracking. | **BP2:** Automated Replenishment | **FR-04, FR-07**<br/>(`UC-PURCH-01`, `UC-PURCH-02`) |
+| **Odoo Invoicing & Accounting** | Stops verbal credit bypasses (`P-03`) and 15–20h/wk manual invoice matching (`FR-05`) via Net 30 terms, credit warnings, and 3-way matching. | **BP1 & BP2:** AR/AP & Credit Control | **FR-03, FR-05, FR-08**<br/>(`UC-ACC-01` to `04`) |
+
+> **Out-of-Scope Exclusion Note:** *Odoo Manufacturing (MRP)*, *CRM*, *Point of Sale*, and *HR* were intentionally excluded because OfficePro is a pure B2B wholesale distributor (`BR-01`–`BR-05`) whose Phase 1 scope focuses exclusively on Sales, Inventory, Procurement, and AR/AP governance.
 
 ![Figure 6.1: Odoo ERP Operations Dashboard — OfficePro Distribution Co., Ltd.](./assets/odoo/odoo_00_home_dashboard.png)
 
@@ -1126,11 +1135,22 @@ To validate the feasibility and operational integrity of the proposed TO-BE busi
 
 ## 6.2. Mapping Business Processes and Requirements to Odoo Workflows
 
-The re-engineered TO-BE operational architecture transitions OfficePro from disconnected departmental silos into a seamless, automated end-to-end digital transaction pipeline:
+The re-engineered TO-BE operational architecture transitions OfficePro from disconnected departmental silos into a seamless, automated end-to-end digital transaction pipeline (Figure 6.2), while explicitly distinguishing automated ERP steps from manual operational handoffs (Table 6.0.1).
 
 ![Figure 6.2: End-to-End TO-BE Transaction Workflow Mapped to Odoo ERP Modules](./assets/figure_6_2_odoo_workflow.png)
 
 *Figure 6.2: End-to-End TO-BE Transaction Workflow Mapped to Odoo ERP Modules*
+
+**Table 6.0.1:** TO-BE Workflow Handoff, Automation vs. Manual Activity Matrix
+
+| Workflow Stage (TO-BE) | Odoo Module / Handoff | Execution Type | Automated Odoo System Action vs. Manual Human / SOP Activity |
+| :--- | :--- | :---: | :--- |
+| **1. B2B Quoting & Pricing (`FR-01`)** | **Odoo Sales** | **Automated** | System locks `Bảng giá Hợp đồng 2026` (65,000 VND for `ST-001`) upon selecting customer; rep manually enters requested SKU quantity. |
+| **2. Multi-Hub ATP Check (`FR-02`)** | **Sales ➔ Inventory** | **Hybrid** | Odoo auto-calculates real-time ATP (`OnHand - Outgoing + Incoming`); Sales Rep **manually** inspects the ATP forecast widget (`GAP-02` SOP). |
+| **3. Credit Limit Governance (`FR-03`)** | **Sales ➔ Accounting** | **Hybrid** | Odoo displays a **Soft Warning Ribbon** when debt > 50M VND (`S00003`); **Manual Two-Tier Approval** by Sales Director/Chief Accountant gates confirmation (`GAP-03`). |
+| **4. Warehouse Picking & Dispatch (`FR-02`)** | **Sales ➔ Inventory** | **Hybrid** | Odoo auto-generates `WH/OUT/00002` and reserves stock; Warehouse Picker **manually** picks from `Aisle-02/Bin-04` and clicks *Validate*. |
+| **5. 3-Way Match & AR Payment (`FR-05, FR-08`)** | **Inventory ➔ Accounting** | **Automated** | Odoo strictly restricts invoicing (`INV/2026/00001`) to delivered quantities (`WH/OUT/00002`) and reconciles Vietcombank payments. *(Circular 78 tax portal sync remains manual/external until Phase 3 — `GAP-05`)*. |
+| **6. Auto-Replenishment (`FR-04`)** | **Inventory ➔ Purchase** | **Automated** | Scheduler `RR/ST-001/01` auto-creates Draft RFQ/PO `P00001` when ATP < 100 reams; Procurement Officer **manually** reviews and confirms PO to vendor. |
 
 ---
 
@@ -1142,7 +1162,7 @@ To maintain academic rigor and prevent scope creep, Master Data configuration wa
 
 **Table 6.1:** Master Data Scope — 10 Primary SKUs Configured in Odoo
 
-| SKU Code | Full Product Description | Product Category | Base UoM | Standard Retail List Price | Contract Price (Saigon Tech Corp) | Unit Purchase Cost | Min / Max Reorder Rule | Primary Manufacturer / Vendor |
+| SKU Code | Full Product Description | Product Category | Base UoM | Standard Retail List Price | Contract Price (B2B Contract) | Unit Purchase Cost | Min / Max Reorder Rule | Primary Manufacturer / Vendor |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **ST-001** | A4 Copy Paper Double A 70gsm | Commercial Paper | Ream | 75,000 VND | **65,000 VND** | 52,000 VND | Min: 100 / Max: 300 | Double A Paper Mill Co., Ltd. |
 | **ST-002** | A4 Copy Paper IK Plus 70gsm | Commercial Paper | Ream | 72,000 VND | **63,000 VND** | 50,000 VND | Min: 100 / Max: 250 | APP International Marketing |
@@ -1184,14 +1204,14 @@ To resolve Problem **P-01** (5–8% billing error rate), an automated contract p
 
 To eliminate Problem **P-03** (verbal credit bypasses), commercial customer profiles were configured with linked payment terms and default pricelists under *Sales -> Orders -> Customers*.
 
-* **Customer Name:** `Corporate Account A - Saigon Tech Corp`
-* **Default Pricelist:** `B2B Corporate Contract Pricelist (Net 30)`
+* **Primary Live B2B Account:** `Tập đoàn ABC` (used in `S00001` / `TC-01`–`TC-08`) & `Cty TNHH Giấy & Bao Bì Hoàng Gia` (50,000,000 VND credit limit used in `S00003` / `TC-04` Credit Hold test; earlier Phase 1 template profile: `Corporate Account A - Saigon Tech Corp`).
+* **Default Pricelist:** `Bảng giá Hợp đồng 2026` / `B2B Corporate Contract Pricelist (Net 30)`
 * **Default Payment Terms:** `30 Days` (Net 30 calendar countdown initiated upon delivery date).
-* **Credit Limit Ceiling:** 200,000,000 VND with automated credit hold locking order confirmation if overdue debt exceeds 30 days.
+* **Credit Limit Ceiling:** `50,000,000 VND` configured on `Cty TNHH Giấy & Bao Bì Hoàng Gia` (`S00003`) to test automated credit limit alerts (`TC-04`), and `200,000,000 VND` standard Tier-1 corporate ceiling for `Tập đoàn ABC` (`S00001`).
 
 ![Figure 6.6: B2B Corporate Customer Master Profile Configured with Contract Pricelist & Net 30 Terms](./assets/odoo/odoo_04_b2b_customer_contract_profile.png)
 
-*Figure 6.6: B2B Corporate Customer Master Profile — Saigon Tech Corp Configured with Net 30 Terms & Linked Contract Pricelist*
+*Figure 6.6: B2B Corporate Customer Master Profile Template — Configured with Net 30 Terms & Linked Contract Pricelist*
 
 ### 6.3.4. User Accounts, Security Roles & Access Rights Configuration
 
@@ -1253,7 +1273,7 @@ The following high-resolution screenshots captured directly from Group 6's live 
 
 ![Figure 6.7: Quotation S00001 with Automated Contract Price Application](./assets/odoo/odoo_05_quotation_contract_price_applied.png)
 
-*Figure 6.7: Live Quotation S00001 — Odoo Pricing Engine Automatically Applies Framework Contract Rate (65,000 VND) upon Selecting Saigon Tech Corp (Test TC-01)*
+*Figure 6.7: Live Quotation S00001 — Odoo Pricing Engine Automatically Applies Framework Contract Rate (65,000 VND) upon Selecting Tập đoàn ABC (Test TC-01)*
 
 ![Figure 6.8: Real-Time Available-to-Promise (ATP) Inventory Forecast Warning](./assets/odoo/odoo_06_atp_inventory_forecast_warning.png)
 
