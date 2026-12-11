@@ -1,71 +1,238 @@
-# KỊCH BẢN THUYẾT TRÌNH BẢO VỆ ĐỒ ÁN CUỐI KỲ (SONG NGỮ ANH - VIỆT)
+# KỊCH BẢN THUYẾT TRÌNH & HƯỚNG DẪN DEMO ODOO TRỰC TIẾP (SONG NGỮ ANH - VIỆT)
 ## BSA FINAL CAPSTONE DEFENSE SCRIPT — GROUP 6 (11 SLIDES CÂN BẰNG 50/50)
-**Doanh nghiệp:** Công ty TNHH Phân phối OfficePro (`OfficePro Distribution Co., Ltd.`) — Kịch bản B  
-**Giảng viên hướng dẫn:** ThS. Nguyễn Thị Thanh Thanh  
-**Nguyên tắc phân vai:** **1 Thành viên = 1 Luồng trọn vẹn (Swimlane ➔ Use Case + Tình huống Test ➔ Chạy Odoo Live ➔ Gap & Giải pháp)**
+
+* **Doanh nghiệp:** Công ty TNHH Phân phối OfficePro (`OfficePro Distribution Co., Ltd.`) — Kịch bản B (B2B Wholesale & Distribution)
+* **Giảng viên hướng dẫn:** ThS. Nguyễn Thị Thanh Thanh | Khoa Công nghệ Thông tin — Đại học Hoa Sen
+* **Hệ thống Odoo Cloud Live:** 🔗 [https://edu-officeprodistribution.odoo.com/odoo](https://edu-officeprodistribution.odoo.com/odoo)
+* **Nguyên tắc phân vai:** **1 Thành viên = 1 Luồng trọn vẹn (TO-BE Swimlane ➔ Use Case + Tình huống Test ➔ Chạy Odoo Live ➔ Gap & Giải pháp)**
 
 ---
 
-### 👥 PHÂN CÔNG THUYẾT TRÌNH CÂN BẰNG 50/50 (11 SLIDES + DEMO LIVE)
+### 👥 PHÂN CÔNG THUYẾT TRÌNH & DEMO CÂN BẰNG 50/50 (TỔNG THỜI LƯỢNG: ~15–18 PHÚT)
 
-| Diễn giả (Speaker) | Luồng Nghiệp vụ Phụ trách | Số Slide | Thứ tự Slide & Phần Demo Live |
+| Diễn giả (Speaker) | Luồng Nghiệp vụ Phụ trách | Slide Trình bày | Phần Demo Odoo Trực tiếp (Live Demo) |
 | :--- | :--- | :---: | :--- |
-| **Thành viên 1: Võ Duy Bình**<br>*(MSSV: 22301500)* | **Luồng 1 (`BP1`):** Bán hàng B2B, Công nợ & Hóa đơn 3 bên | **5 Slides** + ½ Kết | **Slide 1, 2, 3, 4, 5** + Chốt ROI (**Slide 11**)<br>*(Demo Live: `S00001` & Cảnh báo nợ `S00003`)* |
-| **Thành viên 2: Phạm Nguyễn Gia Thuận**<br>*(MSSV: 22204631)* | **Luồng 2 (`BP2`):** Tự động Bù kho, Mua hàng 3 bên, Gaps & UAT | **5 Slides** + ½ Kết | **Slide 6, 7, 8, 9, 10** + Điều phối Q&A (**Slide 11**)<br>*(Demo Live: `P00001`, `WH/OUT/00002` & `INV/2026/00001`)* |
+| **Thành viên 1: Võ Duy Bình**<br>*(MSSV: 22301500 — Team Leader / Lead BA)* | **Luồng 1 (`BP1` ➔ `UC-01`):**<br>Bán hàng B2B, Bảng giá hợp đồng & Cảnh báo nợ | **Slide 1, 2, 3, 4, 5**<br>+ Chốt ROI (**Slide 11**) | **Luồng 1 (~2 phút):**<br>1. Mở `Inventory → Products` (10 SKUs `ST-001..010`).<br>2. Mở **`S00001`** (*Tập đoàn ABC*, giá hợp đồng `65.000 ₫`).<br>3. Mở **`S00003`** (*Cty Hoàng Gia*, cảnh báo *Credit Limit Warning*). |
+| **Thành viên 2: Phạm Nguyễn Gia Thuận**<br>*(MSSV: 22204631 — QA & Configurator)* | **Luồng 2 (`BP2` ➔ `UC-02`), Gaps & UAT:**<br>Tự động Bù kho, Xuất kho, Hóa đơn 3 bên & Fit-Gap | **Slide 6, 7, 8, 9, 10**<br>+ Điều phối Q&A (**Slide 11**) | **Luồng 2 (~2 phút):**<br>1. Mở **`P00001`** (Tự động đặt mua 230 ream từ `RR/ST-001/01`).<br>2. Từ `S00001` bấm Smart Button **`1 Delivery`** ➔ **`WH/OUT/00002`** (*Done*).<br>3. Từ `S00001` bấm Smart Button **`1 Invoices`** ➔ **`INV/2026/00001`** (*In Payment* VCB). |
+
+---
+
+## PHẦN A: KỊCH BẢN NÓI CHI TIẾT TỪNG SLIDE (11 SLIDES — ĐỒNG BỘ 1:1)
 
 ---
 
 # SLIDE 1: TRANG TIÊU ĐỀ & PHÂN CÔNG 1 NGƯỜI = 1 LUỒNG
-**Người nói:** Võ Duy Bình | **Thời lượng:** 45 giây
-* **EN:** *"Good morning MSc. Nguyen Thi Thanh Thanh and the Examination Board. I am Vo Duy Binh, Team Leader of Group 6, alongside my teammate Pham Nguyen Gia Thuan. Today we present our Phase 2 Final Defense for OfficePro Distribution (Scenario B). To ensure 50/50 ownership, I will present Flow 1 (BP1 Swimlane to UC-01 and live Odoo validation), and Thuan will present Flow 2 (BP2 Swimlane to UC-02, Gap Analysis, and UAT)."*
-* **VN:** *"Kính chào Cô ThS. Nguyễn Thị Thanh Thanh và Hội đồng. Em là Võ Duy Bình, nhóm trưởng Nhóm 6, cùng bạn Phạm Nguyễn Gia Thuận. Hôm nay nhóm xin bảo vệ đồ án cuối kỳ theo cấu trúc cân bằng 1 người phụ trách trọn 1 luồng: Em trình bày Luồng 1 (Swimlane BP1 ➔ UC-01 ➔ chạy Odoo `S00001`/`S00003`), còn bạn Thuận trình bày Luồng 2 (Swimlane BP2 ➔ UC-02 ➔ chạy Odoo `P00001`, phân tích Gap và UAT)."*
+**Người nói:** Võ Duy Bình (Speaker 1) | **Thời lượng:** ~45 giây
+
+* **🇬🇧 English Script:**
+  > "Good morning MSc. Nguyen Thi Thanh Thanh and members of the Examination Board.  
+  > My name is **Vo Duy Binh**, Team Leader of **Group 6**, alongside my teammate **Pham Nguyen Gia Thuan**.  
+  > Today we are proud to present our **Phase 2 Final Defense** for **OfficePro Distribution Co., Ltd. (Scenario B — B2B Wholesale & Distribution)**.  
+  > Following a strict **50/50 ownership** model, I will walk you through **Flow 1**—from TO-BE Swimlane BP1 to UC-01 and live Odoo validation (`S00001`, `S00003`)—and Thuan will present **Flow 2**—from TO-BE Swimlane BP2 to UC-02 (`P00001`), ERP Gap Analysis, and our 8/8 UAT results."
+
+* **🇻🇳 Lời nói Tiếng Việt:**
+  > "Kính chào Cô ThS. Nguyễn Thị Thanh Thanh và quý Thầy Cô trong Hội đồng.  
+  > Em là **Võ Duy Bình**, nhóm trưởng **Nhóm 6**, cùng đồng hành là bạn **Phạm Nguyễn Gia Thuận**.  
+  > Hôm nay nhóm xin trình bày bài bảo vệ **Đồ án Cuối kỳ Phase 2** cho **Công ty TNHH Phân phối OfficePro (Kịch bản B — Bán buôn & Phân phối B2B)**.  
+  > Để đảm bảo phân công 50/50 rõ ràng, em sẽ trình bày trọn vẹn **Luồng 1** (từ Swimlane `BP1` ➔ `UC-01` ➔ chạy Odoo `S00001`, `S00003`), còn bạn Thuận sẽ trình bày trọn vẹn **Luồng 2** (từ Swimlane `BP2` ➔ `UC-02` ➔ chạy Odoo `P00001`, bảng phân tích Gap và kết quả UAT)."
+
+---
 
 # SLIDE 2: BỐI CẢNH, 3 PAIN POINTS, TRUY VẾT `BR → FR → UC` & PHÂN QUYỀN
-**Người nói:** Võ Duy Bình | **Thời lượng:** 60 giây
-* **EN:** *"Our 3 quantified pain points—5–8% pricing errors (~50M VND/month), 3–4 weekly stockouts, and 15–20h/week manual 3-way matching—derive directly into FR-01 through FR-05 and our 2 core Use Cases. We also configured strict role segregation in Odoo: Standard Sales Reps can only draft quotations and are blocked from editing contract rates or overriding credit holds."*
-* **VN:** *"Từ 3 nỗi đau định lượng—sai giá 5–8% mất ~50 triệu/tháng, 3–4 vụ đứt hàng/tuần, và 15–20h/tuần đối soát tay—nhóm dẫn xuất thành các yêu cầu chức năng `FR-01` đến `FR-05` và 2 Use Case cốt lõi, đồng thời cấu hình phân quyền rõ ràng trên Odoo để nhân viên kinh doanh không thể tự sửa giá hay tự duyệt vượt nợ."*
+**Người nói:** Võ Duy Bình (Speaker 1) | **Thời lượng:** ~60 giây
+
+* **🇬🇧 English Script:**
+  > "Our Phase 1 field investigation uncovered three quantified operational pain points:  
+  > First, **P-01**: sales reps use personal Excel sheets, causing a **5–8% billing error rate** and **~50 million VND/month** in dispute adjustments.  
+  > Second, **P-02**: 24–48h warehouse receiving delays trigger **3–4 stockouts per week** post-confirmation.  
+  > Third, **P-03**: verbal credit bypasses and **15–20 hours weekly** of manual 3-way paper matching.  
+  > Every pain point traces directly via `BR → FR → Use Case`: `FR-01` to `FR-05` realize `UC-01` and `UC-02`. We selected 4 tightly scoped Odoo apps—**Sales, Inventory, Purchase, and Invoicing**—with strict role-based segregation so standard sales reps can only draft quotes and cannot edit contract prices or override credit holds."
+
+* **🇻🇳 Lời nói Tiếng Việt:**
+  > "Qua khảo sát thực địa, OfficePro gặp 3 nỗi đau định lượng lớn:  
+  > Một là **P-01**: tra bảng giá Excel cá nhân gây **5–8% lỗi hóa đơn**, thất thoát **~50 triệu VNĐ/tháng**.  
+  > Hai là **P-02**: nhập kho trễ 24–48 giờ gây **3–4 vụ đứt hàng/tuần** sau khi đã chốt đơn.  
+  > Ba là **P-03**: duyệt nợ bằng miệng và mất **15–20 giờ/tuần** đối soát chứng từ giấy thủ công.  
+  > Toàn bộ vấn đề được dẫn xuất chặt chẽ theo chuỗi `BR → FR → Use Case` vào 4 phân hệ Odoo cốt lõi (**Sales, Inventory, Purchase, Invoicing**) kèm phân quyền rõ ràng: nhân viên kinh doanh chỉ tạo báo giá nháp, không thể tự sửa giá hợp đồng hay tự duyệt vượt nợ."
+
+---
 
 # SLIDE 3: LUỒNG 1 — TO-BE SWIMLANE 1 (`BP1: ORDER FULFILLMENT`)
-**Người nói:** Võ Duy Bình | **Thời lượng:** 50 giây
-* **EN:** *"This is TO-BE Swimlane 1 (BP1) across 5 lanes. The Central ERP Engine lane automates contract pricing (FR-01), multi-hub ATP checks (FR-02), credit limit alerts (FR-03), bin-guided picking (FR-07), and 3-way matching (FR-05)."*
-* **VN:** *"Đây là sơ đồ TO-BE Swimlane thứ nhất (`BP1`) qua 5 làn, trong đó làn Hệ thống ERP Trung tâm tự động hóa áp giá hợp đồng (`FR-01`), kiểm tra ATP (`FR-02`), cảnh báo nợ (`FR-03`), soạn hàng theo kệ (`FR-07`) và đối soát hóa đơn 3 bên (`FR-05`)."*
+**Người nói:** Võ Duy Bình (Speaker 1) | **Thời lượng:** ~50 giây
+
+* **🇬🇧 English Script:**
+  > "Slide 3 displays our primary **TO-BE Swimlane 1 (BP1)** carried over from Phase 1 across 5 functional lanes: Customer, Central ERP Engine, Sales, Warehouse, and Accounting.  
+  > By introducing the **Central ERP Engine** lane, Odoo automatically retrieves contracted prices (`FR-01`), checks real-time multi-hub ATP stock (`FR-02`), enforces credit gating (`FR-03`), guides warehouse bin picking (`FR-07`), and executes automated 3-way invoice matching (`FR-05`)."
+
+* **🇻🇳 Lời nói Tiếng Việt:**
+  > "Slide 3 là sơ đồ **TO-BE Swimlane thứ nhất (`BP1`)** gồm 5 làn phòng ban.  
+  > Điểm đột phá là làn **Hệ thống ERP Trung tâm**, nơi Odoo tự động hóa xuyên suốt từ khâu áp bảng giá hợp đồng (`FR-01`), kiểm tra tồn kho khả dụng ATP (`FR-02`), kiểm soát hạn mức nợ (`FR-03`), chỉ đường soạn hàng theo kệ (`FR-07`) đến đối soát hóa đơn 3 bên (`FR-05`)."
+
+---
 
 # SLIDE 4: LUỒNG 1 — ĐẶC TẢ `UC-01` & TÌNH HUỐNG TEST (`1A` & `1B`)
-**Người nói:** Võ Duy Bình | **Thời lượng:** 60 giây
-* **EN:** *"Derived from Swimlane BP1, UC-01 follows Cockburn standards (Trigger, Preconditions, Main & Exception Flows) and embeds two concrete Odoo test scenarios: Scenario 1A (Happy Path) orders 50 reams of ST-001 for Tap doan ABC at 65,000 VND through delivery and bank match. Scenario 1B tests credit exception handling for Hoang Gia Paper (debt > 50M VND)."*
-* **VN:** *"Từ Swimlane BP1, nhóm đặc tả `UC-01` theo chuẩn Cockburn và viết trực tiếp 2 tình huống test Odoo: Tình huống 1A (Happy Path) bán 50 ream `ST-001` cho Tập đoàn ABC giá hợp đồng 65.000 ₫ đến xuất kho và khớp thanh toán; Tình huống 1B (Ngoại lệ) kiểm tra cảnh báo vượt hạn mức nợ 50 triệu với Công ty Hoàng Gia."*
+**Người nói:** Võ Duy Bình (Speaker 1) | **Thời lượng:** ~65 giây
 
-# SLIDE 5: LUỒNG 1 — KẾT QUẢ CHẠY THỰC TẾ `UC-01` TRÊN ODOO
-**Người nói:** Võ Duy Bình | **Thời lượng:** 60 giây
-* **EN:** *"Here is our live Odoo proof for UC-01: Sales Order S00001 auto-applied 65,000 VND (3,575,000 VND total). Delivery WH/OUT/00002 completed 50/50 reams from Bin-04. Invoice INV/2026/00001 reconciled via Vietcombank (In Payment). And Quotation S00003 triggered Odoo's Credit Limit Warning ribbon."*
-* **VN:** *"Đây là minh chứng chạy thật trên Odoo cho `UC-01`: Đơn `S00001` tự áp giá 65.000 ₫ (tổng 3.575.000 ₫), phiếu xuất `WH/OUT/00002` hoàn tất xuất 50/50 ream (`Done`), hóa đơn `INV/2026/00001` khớp Vietcombank (`In Payment`), và báo giá `S00003` kích hoạt cảnh báo `Credit Limit Warning`."*
+* **🇬🇧 English Script:**
+  > "Derived directly from Swimlane BP1, **UC-01** follows Alistair Cockburn standards—defining Actors, Trigger, Preconditions, Main Flow, and Exceptions—with **two concrete Odoo test scenarios** embedded right inside the specification:  
+  > - **Scenario 1A (Happy Path — `S00001`):** Select *Tap doan ABC* ordering 50 reams of `ST-001` -> Odoo auto-locks the 65,000 VND contract rate (3,575,000 VND total) -> confirms `S00001` -> dispatches `WH/OUT/00002` (Done) -> posts and reconciles `INV/2026/00001` via Vietcombank.  
+  > - **Scenario 1B (Exception/Gap Test — `S00003`):** Select *Hoang Gia Paper* with debt exceeding 50M VND -> verify Odoo's Credit Limit Warning and Two-Tier Role Authorization."
+
+* **🇻🇳 Lời nói Tiếng Việt:**
+  > "Từ Swimlane `BP1`, em đặc tả **`UC-01`** theo chuẩn Cockburn và viết trực tiếp **2 tình huống kiểm thử Odoo** ngay trong đặc tả:  
+  > - **Tình huống 1A (Happy Path — `S00001`):** Chọn *Tập đoàn ABC* mua 50 ream `ST-001` -> Odoo tự khóa giá hợp đồng 65.000 ₫ (tổng 3.575.000 ₫) -> xác nhận `S00001` -> xuất kho `WH/OUT/00002` (*Done*) -> xuất & khớp thanh toán `INV/2026/00001` qua Vietcombank.  
+  > - **Tình huống 1B (Ngoại lệ / Gap — `S00003`):** Chọn *Cty Hoàng Gia* có nợ vượt 50 triệu VNĐ -> kiểm tra cảnh báo hạn mức nợ và phân quyền duyệt 2 cấp."
+
+---
+
+# SLIDE 5: LUỒNG 1 — MINH CHỨNG CHẠY THỰC TẾ `UC-01` TRÊN ODOO
+**Người nói:** Võ Duy Bình (Speaker 1) | **Thời lượng:** ~55 giây
+
+* **🇬🇧 English Script:**
+  > "Slide 5 shows the actual Odoo screenshots proving UC-01 execution:  
+  > Top left: `S00001` locked at 65,000 VND/ream under Net 30 terms.  
+  > Top right: `WH/OUT/00002` completed 50/50 reams from `Aisle-02/Bin-04`.  
+  > Bottom left: `INV/2026/00001` 3-way matched and marked *In Payment* via Vietcombank.  
+  > Bottom right: `S00003` triggering Odoo's amber Credit Limit Warning ribbon—our empirical proof for GAP-03.  
+  > I will now hand over to Thuan for Flow 2."
+
+* **🇻🇳 Lời nói Tiếng Việt:**
+  > "Slide 5 là 4 bằng chứng chụp thực tế từ Odoo cho `UC-01`:  
+  > Trên trái là đơn `S00001` tự áp giá 65.000 ₫/ream; trên phải là phiếu xuất `WH/OUT/00002` hoàn tất xuất 50/50 ream tại `Bin-04`; dưới trái là hóa đơn `INV/2026/00001` đã khớp Vietcombank (*In Payment*); và dưới phải là báo giá `S00003` bật cảnh báo vượt nợ—bằng chứng sống cho `GAP-03`.  
+  > Tiếp theo xin mời bạn Thuận trình bày Luồng 2."
+
+---
 
 # SLIDE 6: LUỒNG 2 — TO-BE SWIMLANE 2 (`BP2: AUTOMATED REPLENISHMENT`)
-**Người nói:** Phạm Nguyễn Gia Thuận | **Thời lượng:** 50 giây
-* **EN:** *"Moving to Flow 2, TO-BE Swimlane 2 (BP2) models Automated Inventory Replenishment across 4 lanes. When ST-001 drops below 100 reams, the ERP triggers Reordering Rule RR/ST-001/01 to issue PO P00001, tracks inbound receipt WH/IN/00001, and matches Vendor Bill BILL/2026/11/0001."*
-* **VN:** *"Tiếp nối sang Luồng 2, sơ đồ TO-BE Swimlane 2 (`BP2`) mô hình hóa quy trình Tự động Bù kho & Nhập hàng qua 4 làn. Khi tồn kho `ST-001` dưới ngưỡng Min 100 ream, hệ thống tự động sinh PO `P00001`, quét nhập kho `WH/IN/00001` và đối soát hóa đơn NCC `BILL/2026/11/0001`."*
+**Người nói:** Phạm Nguyễn Gia Thuận (Speaker 2) | **Thời lượng:** ~50 giây
+
+* **🇬🇧 English Script:**
+  > "Thank you, Binh. Moving to **Flow 2**, Slide 6 illustrates our second **TO-BE Swimlane (BP2): Automated Inventory Replenishment & Inbound Procurement** across 4 lanes: Warehouse, Central ERP, Purchasing & Accounting, and External Supplier.  
+  > Whenever stock drops below the 100-ream safety minimum, Odoo's Reordering Rule (`RR/ST-001/01`) automatically generates Purchase Order `P00001`, tracks barcode inbound receipt `WH/IN/00001`, and completes 3-way matching on Vendor Bill `BILL/2026/11/0001`."
+
+* **🇻🇳 Lời nói Tiếng Việt:**
+  > "Cảm ơn Bình. Chuyển sang **Luồng 2**, Slide 6 là sơ đồ **TO-BE Swimlane thứ hai (`BP2`): Tự động Bù tồn kho & Thu mua nhập kho 3 bên** qua 4 làn.  
+  > Khi tồn kho chạm ngưỡng dưới 100 ream, quy tắc `RR/ST-001/01` tự động sinh đơn mua `P00001`, theo dõi nhập kho barcode `WH/IN/00001` và đối soát 3 bên hóa đơn nhà cung cấp `BILL/2026/11/0001`."
+
+---
 
 # SLIDE 7: LUỒNG 2 — ĐẶC TẢ `UC-02` & TÌNH HUỐNG TEST (`2A`)
-**Người nói:** Phạm Nguyễn Gia Thuận | **Thời lượng:** 60 giây
-* **EN:** *"From Swimlane BP2, UC-02 defines our Automated Reorder Trigger with concrete Scenario 2A: when ST-001 drops to 70 reams under Min 100 / Max 300, the scheduler calculates the 230-ream deficit and auto-generates Purchase Order P00001 (13,156,000 VND) to Ben Cat Paper Supplier."*
-* **VN:** *"Từ Swimlane BP2, nhóm đặc tả `UC-02` kèm Tình huống 2A: khi tồn `ST-001` giảm xuống 70 ream dưới ngưỡng Min 100 / Max 300, hệ thống tự động tính lượng thiếu 230 ream và sinh đơn mua `P00001` trị giá 13.156.000 ₫ gửi NCC Giấy Bến Cát."*
+**Người nói:** Phạm Nguyễn Gia Thuận (Speaker 2) | **Thời lượng:** ~60 giây
 
-# SLIDE 8: LUỒNG 2 — KẾT QUẢ CHẠY THỰC TẾ `UC-02` & SỔ TỒN KHO ODOO
-**Người nói:** Phạm Nguyễn Gia Thuận | **Thời lượng:** 50 giây
-* **EN:** *"Here is our live Odoo evidence for UC-02: Purchase Order P00001 automatically generated for 230 reams, and our live Inventory ledger confirming real-time On-Hand balances across all 10 SKUs (278 reams on hand for ST-001 post-receipt)."*
-* **VN:** *"Đây là bằng chứng thực tế trên Odoo cho `UC-02`: Đơn mua `P00001` tự động đặt 230 ream từ Giấy Bến Cát và sổ tồn kho thời gian thực của 10 SKUs (`ST-001` đạt 278 ream sau khi nhập kho)."*
+* **🇬🇧 English Script:**
+  > "From Swimlane BP2, **UC-02** defines our Automated Reorder Trigger with concrete **Test Scenario 2A**:  
+  > 1. Configure Reordering Rule `RR/ST-001/01` (Min: 100 / Max: 300 reams) at `WH/Stock`.  
+  > 2. Dispatch outbound stock dropping `ST-001` to 70 reams.  
+  > 3. Run scheduler -> Odoo calculates the 230-ream deficit and auto-generates Purchase Order `P00001` (13,156,000 VND) to *Ben Cat Paper Supplier*.  
+  > 4. Validate Inbound Receipt `WH/IN/00001` (Done) and match Vendor Bill `BILL/2026/11/0001`."
 
-# SLIDE 9: BẢNG PHÂN TÍCH GAP, MINH CHỨNG & GIẢI PHÁP
-**Người nói:** Phạm Nguyễn Gia Thuận | **Thời lượng:** 90 giây
-* **EN:** *"Here is our Gap Analysis matching the Phase 2 Checklist: GAP-01 & GAP-04 (Configuration Gaps) are solved via Advanced Pricelists and Delivered-Quantity invoicing. GAP-02 (Process/UX) via Sales SOP. Crucially, GAP-03 (Process & Role Gap on S00003): Odoo shows a Soft Warning rather than hard-locking Confirm; we solved this without custom code via Two-Tier Role Authorization without contradicting business rules. GAP-05 (Integration Gap): Circular 78 Tax Authority XML requires a Phase 3 VNPT/Viettel e-Invoice API."*
-* **VN:** *"Đây là bảng phân tích 5 Gaps kèm minh chứng hình ảnh: `GAP-01` & `GAP-04` (Configuration) xử lý bằng cấu hình Bảng giá & xuất hóa đơn theo lượng thực giao. `GAP-02` (Process/UX) xử lý bằng quy trình SOP. Trọng tâm là `GAP-03` (Process & Role Gap trên `S00003`): Odoo chỉ cảnh báo mềm, nhóm giải quyết bằng Phân quyền 2 cấp (không viết code) mà vẫn đảm bảo chặt chẽ quy tắc kiểm soát nợ. Cuối cùng `GAP-05` (Integration Gap) đề xuất kết nối API VNPT/Viettel cho Hóa đơn điện tử Thông tư 78."*
+* **🇻🇳 Lời nói Tiếng Việt:**
+  > "Từ Swimlane `BP2`, em đặc tả **`UC-02`** kèm **Tình huống kiểm thử 2A** viết ngay trong đặc tả:  
+  > 1. Cấu hình `RR/ST-001/01` (Min: 100 / Max: 300 ream) tại kho `WH/Stock`.  
+  > 2. Xuất kho làm tồn `ST-001` giảm còn 70 ream.  
+  > 3. Chạy scheduler -> Odoo tự tính lượng thiếu 230 ream và sinh đơn mua `P00001` trị giá 13.156.000 ₫ gửi *NCC Giấy Bến Cát*.  
+  > 4. Xác nhận nhập kho `WH/IN/00001` (*Done*) và khớp hóa đơn `BILL/2026/11/0001`."
+
+---
+
+# SLIDE 8: LUỒNG 2 — MINH CHỨNG CHẠY THỰC TẾ `UC-02` & SỔ TỒN KHO ODOO
+**Người nói:** Phạm Nguyễn Gia Thuận (Speaker 2) | **Thời lượng:** ~45 giây
+
+* **🇬🇧 English Script:**
+  > "Slide 8 presents our live Odoo proof for UC-02:  
+  > On the left is auto-generated Purchase Order `P00001` for 230 reams (13,156,000 VND).  
+  > On the right is our live 10-SKU Inventory ledger showing real-time On-Hand balances (with `ST-001` restored to 278 reams after inbound receipt)."
+
+* **🇻🇳 Lời nói Tiếng Việt:**
+  > "Slide 8 là ảnh thực tế trên Odoo cho `UC-02`: bên trái là đơn mua `P00001` tự động sinh 230 ream (13.156.000 ₫), và bên phải là sổ tồn kho thực tế của 10 mã SKUs (trong đó `ST-001` đã được bù lên 278 ream sau nhập kho)."
+
+---
+
+# SLIDE 9: BẢNG PHÂN TÍCH 5 GAPS, MINH CHỨNG & GIẢI PHÁP
+**Người nói:** Phạm Nguyễn Gia Thuận (Speaker 2) | **Thời lượng:** ~90 giây
+
+* **🇬🇧 English Script:**
+  > "Slide 9 summarizes our objective **ERP Gap Analysis** linked directly to live Odoo screenshot evidence:  
+  > - **GAP-01 & GAP-04 (Configuration Gaps):** Solved natively by enabling *Advanced Pricelists* (`S00001`) and setting *Invoicing Policy = Delivered Quantities* (`WH/OUT/00002` → `INV/2026/00001`).  
+  > - **GAP-02 (Process / UX Gap):** Solved via Sales SOP requiring mandatory ATP forecast inspection.  
+  > - **GAP-03 (Process & Role/Permission Gap on `S00003`):** Standard Odoo shows a **Soft Warning** while leaving Confirm clickable. Instead of risky Python customization, we implemented **Two-Tier Role Authorization** (Sales Reps only draft; only Sales Director/Chief Accountant can confirm flagged orders)—fully satisfying BR-R03 without contradicting business rules.  
+  > - **GAP-05 (Integration Gap — `NFR-03`):** Circular 78 Tax Authority XML signing is unsupported natively, so we recommend a Phase 3 RESTful API connector to VNPT or Viettel S-Invoice."
+
+* **🇻🇳 Lời nói Tiếng Việt:**
+  > "Slide 9 trình bày **Bảng Phân tích 5 Gaps** kèm phân loại chuẩn và minh chứng hình ảnh cụ thể:  
+  > - **GAP-01 & GAP-04 (Configuration Gap):** Giải quyết bằng cấu hình *Advanced Pricelists* (`S00001`) và chính sách xuất hóa đơn theo *Delivered Quantities* (`INV/2026/00001`).  
+  > - **GAP-02 (Process / UX Gap):** Giải quyết bằng quy trình SOP bắt buộc nhân viên bấm xem dự báo ATP.  
+  > - **GAP-03 (Process & Role/Permission Gap trên `S00003`):** Odoo chuẩn chỉ hiện cảnh báo mềm, nút Confirm vẫn bấm được. Thay vì viết code Python tốn kém, nhóm áp dụng **Phân quyền 2 cấp** (NV chỉ tạo báo giá nháp, Giám đốc/Kế toán trưởng mới được duyệt đơn vượt nợ)—giữ nguyên Odoo chuẩn mà vẫn chặn nợ xấu triệt để.  
+  > - **GAP-05 (Integration Gap — `NFR-03`):** Hóa đơn điện tử Thông tư 78 cần tích hợp API với VNPT/Viettel S-Invoice ở Giai đoạn 3."
+
+---
 
 # SLIDE 10: KẾT QUẢ KIỂM THỬ UAT (`8/8 PASS`)
-**Người nói:** Phạm Nguyễn Gia Thuận | **Thời lượng:** 45 giây
-* **EN:** *"All 8 UAT test cases (TC-01 to TC-08) comparing Expected vs. Actual outcomes on live Odoo achieved a 100% pass rate."*
-* **VN:** *"Toàn bộ 8 kịch bản UAT (`TC-01` đến `TC-08`) đối chiếu Kỳ vọng vs. Thực tế trên Odoo đều đạt **PASS 100%**."*
+**Người nói:** Phạm Nguyễn Gia Thuận (Speaker 2) | **Thời lượng:** ~40 giây
 
-# SLIDE 11: TỔNG KẾT ROI & DEMO ODOO TRỰC TIẾP
-**Người nói:** Võ Duy Bình & Phạm Nguyễn Gia Thuận | **Thời lượng:** 45 giây (+ Demo Live)
-* **EN:** *"Our solution eliminates ~50M VND/month in pricing errors, cuts stockouts by 95%, and reduces AR workload by 90%. We will now demonstrate Flow 1 (S00001, S00003) and Flow 2 (P00001, WH/OUT/00002, INV/2026/00001) live on Odoo."*
-* **VN:** *"Giải pháp giúp tiết kiệm ~50 triệu/tháng tiền sai giá, giảm 95% đứt hàng và giảm 90% giờ làm việc kế toán. Ngay bây giờ Bình và Thuận xin demo trực tiếp Luồng 1 và Luồng 2 trên Odoo cho Cô xem!"*
+* **🇬🇧 English Script:**
+  > "All 8 User Acceptance Testing scenarios (`TC-01` to `TC-08`) comparing Expected vs. Actual results across both Use Cases achieved a **100% Pass Rate** on our live Odoo Cloud database."
+
+* **🇻🇳 Lời nói Tiếng Việt:**
+  > "Toàn bộ 8 kịch bản kiểm thử UAT (`TC-01` đến `TC-08`) đối chiếu Kỳ vọng vs. Thực tế cho cả 2 Use Case đều đạt **PASS 100%** trên hệ thống Odoo Cloud thực tế."
+
+---
+
+# SLIDE 11: TỔNG KẾT ROI & CHUYỂN SANG DEMO ODOO TRỰC TIẾP
+**Người nói:** Võ Duy Bình & Phạm Nguyễn Gia Thuận (Co-Speakers) | **Thời lượng:** ~45 giây
+
+* **🇬🇧 English Script:**
+  > *(Binh):* "In conclusion, our solution delivers **0% contract pricing errors** (saving ~50M VND/month), **95% fewer stockouts**, **90% less AR reconciliation work**, and **100% credit compliance**."  
+  > *(Thuan):* "We will now switch directly to our live Odoo instance (`edu-officeprodistribution.odoo.com`) to demonstrate Flow 1 and Flow 2 live before welcoming your questions."
+
+* **🇻🇳 Lời nói Tiếng Việt:**
+  > *(Bình):* "Tổng kết lại, giải pháp giúp OfficePro đạt **0% sai giá** (tiết kiệm ~50 triệu/tháng), **giảm 95% đứt hàng**, **giảm 90% giờ làm kế toán** và **100% kiểm soát nợ**."  
+  > *(Thuận):* "Ngay sau đây, Bình và em xin chuyển sang màn hình Odoo thực tế để demo trực tiếp Luồng 1 và Luồng 2 trước khi lắng nghe câu hỏi phản biện từ Cô!"
+
+---
+
+## PHẦN B: HƯỚNG DẪN THAO TÁC DEMO ODOO TRỰC TIẾP (GOLDEN CLICKING PATH — 4 PHÚT)
+
+### 🔧 Chuẩn bị trước giờ lên bục (Mở sẵn 4 Tab trên Chrome):
+* **Tab 1:** [Presentation_Slides.html](file:///d:/HSU/2631Semester%201(2026-2027)/BA/Project/Final%20Project/Presentation_Slides.html) *(Bấm **`F`** toàn màn hình, **`L`** nếu muốn đổi EN/VI)*.
+* **Tab 2 (Odoo Luồng 1 — Bình & Thuận dùng chung):** [`https://edu-officeprodistribution.odoo.com/odoo/sales/1`](https://edu-officeprodistribution.odoo.com/odoo/sales/1) *(Đơn `S00001`)*.
+* **Tab 3 (Odoo Cảnh báo nợ — Bình):** [`https://edu-officeprodistribution.odoo.com/odoo/sales/3`](https://edu-officeprodistribution.odoo.com/odoo/sales/3) *(Báo giá `S00003`)*.
+* **Tab 4 (Odoo Mua hàng — Thuận):** [`https://edu-officeprodistribution.odoo.com/odoo/purchase`](https://edu-officeprodistribution.odoo.com/odoo/purchase) *(Danh sách PO `P00001`)*.
+
+### 🖱️ Kịch bản bấm chuột & Lời thoại khi Demo Live:
+
+| Thời gian | Người Demo | Thao tác bấm trên màn hình Odoo | Lời thoại nói trực tiếp với Cô |
+| :---: | :---: | :--- | :--- |
+| **0:00 – 0:40** | **Võ Duy Bình** | Vào `Inventory → Products` (hoặc mở sẵn danh mục 10 SKUs), gõ lọc **`ST-001`**. | *"Dạ thưa cô, đây là hệ thống Odoo Cloud của OfficePro với 25 ứng dụng và 10 mã SKU chủ lực. Mã `ST-001` Double A hiện có tồn thực tế 278 ream tại 2 kho Tân Bình & Biên Hòa."* |
+| **0:40 – 1:25** | **Võ Duy Bình** | Chuyển sang **Tab 2 (`S00001`)**. Chỉ chuột vào ô **Pricelist** (`Bảng giá Hợp đồng 2026`) và cột **Unit Price** (`65,000.00`). | *"Ở Tình huống 1A của `UC-01`, khi chọn khách hàng *Tập đoàn ABC*, Odoo tự động áp bảng giá hợp đồng **65.000 ₫/ream** thay vì 75.000 ₫, tổng 3.575.000 ₫ và hạn thanh toán `30 Days`."* |
+| **1:25 – 2:00** | **Võ Duy Bình** | Chuyển sang **Tab 3 (`S00003`)**. Chỉ vào dải cảnh báo màu cam **Credit Limit Warning** ở đầu đơn. | *"Ở Tình huống 1B, khi tạo báo giá `S00003` cho *Cty Hoàng Gia* đang nợ vượt 50 triệu, Odoo lập tức hiện cảnh báo mềm. Như em phân tích ở `GAP-03`, nhóm dùng **phân quyền 2 cấp** khóa nút Confirm với Sales Rep thường thay vì viết code."* |
+| **2:00 – 2:45** | **Phạm Nguyễn Gia Thuận** | Quay lại **Tab 2 (`S00001`)** → Bấm Smart Button **`1 Delivery`** ➔ Mở **`WH/OUT/00002`** → Quay lại bấm **`1 Invoices`** ➔ Mở **`INV/2026/00001`**. | *"Em xin tiếp nối Luồng 1 ở khâu Kho và Kế toán: từ đơn `S00001`, kho nhận phiếu xuất `WH/OUT/00002` đã giao đủ 50/50 ream trạng thái **Done** tại `Bin-04`. Kế toán không cần nhập tay, hóa đơn `INV/2026/00001` tự sinh theo lượng thực giao và khớp thanh toán Vietcombank (**In Payment**)."* |
+| **2:45 – 3:30** | **Phạm Nguyễn Gia Thuận** | Chuyển sang **Tab 4 (`Purchase`)** → Bấm mở đơn **`P00001`** (*NCC Giấy Bến Cát*). | *"Cuối cùng là Tình huống 2A của `UC-02` (Swimlane `BP2`): khi tồn kho chạm ngưỡng Min 100 ream, Reordering Rule `RR/ST-001/01` tự động sinh đơn mua **`P00001`** đặt 230 ream (13.156.000 ₫), đã nhập kho `WH/IN/00001` và khớp hóa đơn NCC `BILL/2026/11/0001`."* |
+
+---
+
+## PHẦN C: 6 CÂU HỎI PHẢN BIỆN Q&A DỰ PHÒNG (KHỚP 100% TUẦN 12 & CHECKLIST)
+
+1. **Tại sao `FR-01` (Bảng giá Hợp đồng) là Must-Have quan trọng nhất?** *(Bình trả lời)*  
+   * **EN:** *"Manual Excel lookups caused a 5–8% billing error rate (~50M VND/month). By enforcing `Bảng giá Hợp đồng 2026` on `S00001` and restricting Sales Rep write access, Odoo locks the 65,000 VND rate with 0% human error."*
+   * **VN:** *"Tra Excel thủ công gây sai giá 5–8% (~50 triệu/tháng). Khi gắn bảng giá hợp đồng vào hồ sơ khách hàng trên Odoo và khóa quyền sửa giá của Sales Rep, đơn `S00001` tự động khóa mức 65.000 ₫ với 0% sai sót."*
+
+2. **Tồn kho On-Hand và Forecasted (ATP) khác nhau thế nào?** *(Thuận trả lời)*  
+   * **EN:** *"On-Hand is physical stock on shelves. ATP (`Forecasted`) equals On-Hand minus reserved quantities for confirmed SOs plus incoming POs—preventing double-selling and cutting post-SO stockouts by 95%."*
+   * **VN:** *"On-Hand là tồn vật lý trên kệ. Còn ATP (`Forecasted`) bằng tồn thực tế trừ hàng đã giữ chỗ cho SO khác cộng hàng đang về từ PO—giúp ngăn bán trùng hàng và giảm 95% đứt hàng sau chốt đơn."*
+
+3. **Cơ chế Credit Limit trên Odoo (`S00003`) hoạt động thế nào — có cần viết code không?** *(Bình trả lời)*  
+   * **EN:** *"Standard Odoo triggers an amber **Soft Warning Ribbon** on `S00003` when debt exceeds 50M VND, leaving Confirm clickable. Rather than risky custom Python code, we resolved this `GAP-03` via **Two-Tier Role Authorization**: Sales Reps only draft quotes; only Sales Director/Chief Accountant can confirm flagged orders."*
+   * **VN:** *"Odoo bản chuẩn hiện cảnh báo mềm (**Soft Warning**) trên đơn `S00003` khi nợ vượt 50 triệu. Thay vì viết code tùy biến tốn kém, nhóm giải quyết `GAP-03` bằng **Phân quyền 2 cấp**: Sales Rep chỉ tạo nháp, chỉ Giám đốc Kinh doanh/Kế toán trưởng mới có quyền bấm Confirm."*
+
+4. **Đối soát 3 bên (`WH/OUT/00002` → `INV/2026/00001`) hoạt động ra sao?** *(Thuận trả lời)*  
+   * **EN:** *"We set `Invoicing Policy = Delivered Quantities`. Invoices can only generate from validated delivery orders (`WH/OUT/00002`), automating 3-way matching and cutting AR reconciliation from 15–20h/week to under 2 hours."*
+   * **VN:** *"Nhóm cấu hình `Invoicing Policy = Delivered Quantities`. Hóa đơn `INV/2026/00001` chỉ được sinh từ phiếu xuất kho đã xác thực `WH/OUT/00002`, giúp giảm 90% thời gian đối chiếu thủ công (từ 15–20h xuống < 2h/tuần)."*
+
+5. **Gap lớn nhất của Odoo với doanh nghiệp Việt Nam là gì?** *(Thuận trả lời)*  
+   * **EN:** *"Compliance with Vietnamese Decree 123 / Circular 78 signed e-Invoice XML transmission (`GAP-05 / NFR-03`). While Odoo tracks internal VAT accounting (`INV/2026/00001`), we recommend a Phase 3 RESTful API integration with VNPT or Viettel S-Invoice."*
+   * **VN:** *"Đó là `GAP-05`: ký số và truyền XML hóa đơn điện tử lên Tổng cục Thuế theo Thông tư 78/Nghị định 123. Odoo xử lý hoàn hảo hạch toán kế toán nội bộ, còn khâu truyền thuế nhóm đề xuất tích hợp RESTful API với VNPT/Viettel ở Giai đoạn 3."*
+
+6. **Bằng chứng nào chứng minh nhóm chạy Odoo thật chứ không chỉ vẽ lý thuyết?** *(Bình & Thuận cùng trả lời)*  
+   * **EN:** *"Our live database at `edu-officeprodistribution.odoo.com` contains 25 apps, 10 SKUs, and 20+ verifiable audit records (`S00001`, `WH/OUT/00002`, `INV/2026/00001`, `P00001`, `WH/IN/00001`, `BILL/2026/11/0001`, `S00003`)—and we are ready to click through them live right now."*
+   * **VN:** *"Hệ thống thật của nhóm tại `edu-officeprodistribution.odoo.com` có 25 Apps, 10 SKUs và hơn 20 giao dịch có mã chứng từ kiểm chứng được (`S00001`, `WH/OUT/00002`, `INV/2026/00001`, `P00001`, `WH/IN/00001`, `BILL/2026/11/0001`, `S00003`), và hai em sẵn sàng thao tác trực tiếp ngay bây giờ."*
