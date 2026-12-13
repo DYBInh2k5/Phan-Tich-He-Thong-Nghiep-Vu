@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 460" width="820" height="460" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#475569"/>
+    </marker>
+    <marker id="openArrow" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polyline points="0 0.5, 8 3.5, 0 6.5" fill="none" stroke="#64748b" stroke-width="1.4"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="820" height="460" rx="8" fill="#ffffff"/>
+
+  <!-- System Boundary -->
+  <rect x="195" y="20" width="605" height="420" rx="10" fill="#eef5ff" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="497" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="#0f2a4a">BP2: Automated Replenishment &amp; Inbound Procurement (Odoo ERP)</text>
+
+  <!-- Helper stick figure macro drawn explicitly for each actor -->
+  <!-- Actor 1: Warehouse Keeper -->
+  <g transform="translate(80,78)">
+    <circle cx="0" cy="-16" r="10" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <line x1="0" y1="-6" x2="0" y2="20" stroke="#334155" stroke-width="2"/>
+    <line x1="-16" y1="3" x2="16" y2="3" stroke="#334155" stroke-width="2"/>
+    <line x1="0" y1="20" x2="-12" y2="38" stroke="#334155" stroke-width="2"/>
+    <line x1="0" y1="20" x2="12" y2="38" stroke="#334155" stroke-width="2"/>
+    <text x="0" y="55" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">Warehouse Keeper</text>
+  </g>
+
+  <!-- Actor 2: Procurement Officer -->
+  <g transform="translate(80,195)">
+    <circle cx="0" cy="-16" r="10" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <line x1="0" y1="-6" x2="0" y2="20" stroke="#334155" stroke-width="2"/>
+    <line x1="-16" y1="3" x2="16" y2="3" stroke="#334155" stroke-width="2"/>
+    <line x1="0" y1="20" x2="-12" y2="38" stroke="#334155" stroke-width="2"/>
+    <line x1="0" y1="20" x2="12" y2="38" stroke="#334155" stroke-width="2"/>
+    <text x="0" y="55" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">Procurement Officer</text>
+  </g>
+
+  <!-- Actor 3: External Supplier -->
+  <g transform="translate(80,295)">
+    <circle cx="0" cy="-16" r="10" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <line x1="0" y1="-6" x2="0" y2="20" stroke="#334155" stroke-width="2"/>
+    <line x1="-16" y1="3" x2="16" y2="3" stroke="#334155" stroke-width="2"/>
+    <line x1="0" y1="20" x2="-12" y2="38" stroke="#334155" stroke-width="2"/>
+    <line x1="0" y1="20" x2="12" y2="38" stroke="#334155" stroke-width="2"/>
+    <text x="0" y="55" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">External Supplier</text>
+  </g>
+
+  <!-- Actor 4: Accountant -->
+  <g transform="translate(80,382)">
+    <circle cx="0" cy="-16" r="10" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <line x1="0" y1="-6" x2="0" y2="20" stroke="#334155" stroke-width="2"/>
+    <line x1="-16" y1="3" x2="16" y2="3" stroke="#334155" stroke-width="2"/>
+    <line x1="0" y1="20" x2="-12" y2="38" stroke="#334155" stroke-width="2"/>
+    <line x1="0" y1="20" x2="12" y2="38" stroke="#334155" stroke-width="2"/>
+    <text x="0" y="55" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">Accountant</text>
+  </g>
+
+  <!-- Use Cases -->
+  <!-- UC01 -->
+  <ellipse cx="340" cy="84" rx="108" ry="26" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+  <text x="340" y="80" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f2a4a">UC01: Record</text>
+  <text x="340" y="95" text-anchor="middle" font-size="11.5" fill="#1e293b">Outbound Dispatch</text>
+
+  <!-- UC02 -->
+  <ellipse cx="645" cy="84" rx="105" ry="26" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+  <text x="645" y="80" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f2a4a">UC02: Check Stock</text>
+  <text x="645" y="95" text-anchor="middle" font-size="11.5" fill="#1e293b">Threshold</text>
+
+  <!-- UC07 -->
+  <ellipse cx="340" cy="146" rx="108" ry="25" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+  <text x="340" y="142" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f2a4a">UC07: Receive and</text>
+  <text x="340" y="157" text-anchor="middle" font-size="11.5" fill="#1e293b">Scan Goods</text>
+
+  <!-- UC05 -->
+  <ellipse cx="340" cy="206" rx="108" ry="24" fill="#ffffff" stroke="#047857" stroke-width="1.6"/>
+  <text x="340" y="202" text-anchor="middle" font-size="11.5" font-weight="600" fill="#065f46">UC05: Confirm</text>
+  <text x="340" y="217" text-anchor="middle" font-size="11.5" fill="#1e293b">Purchase Order</text>
+
+  <!-- UC04 -->
+  <ellipse cx="340" cy="264" rx="108" ry="25" fill="#ffffff" stroke="#047857" stroke-width="1.6"/>
+  <text x="340" y="260" text-anchor="middle" font-size="11.5" font-weight="600" fill="#065f46">UC04: Generate</text>
+  <text x="340" y="275" text-anchor="middle" font-size="11.5" fill="#1e293b">Purchase Order</text>
+
+  <!-- UC03 -->
+  <ellipse cx="645" cy="264" rx="105" ry="25" fill="#ffffff" stroke="#047857" stroke-width="1.6"/>
+  <text x="645" y="260" text-anchor="middle" font-size="11.5" font-weight="600" fill="#065f46">UC03: Apply</text>
+  <text x="645" y="275" text-anchor="middle" font-size="11.5" fill="#1e293b">Reordering Rule</text>
+
+  <!-- UC06 -->
+  <ellipse cx="340" cy="324" rx="108" ry="23" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+  <text x="340" y="328" text-anchor="middle" font-size="11.5" font-weight="600" fill="#92400e">UC06: Deliver Goods</text>
+
+  <!-- UC08 -->
+  <ellipse cx="340" cy="390" rx="108" ry="26" fill="#ffffff" stroke="#991b1b" stroke-width="1.6"/>
+  <text x="340" y="386" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7f1d1d">UC08: Perform 3-Way</text>
+  <text x="340" y="401" text-anchor="middle" font-size="11.5" fill="#1e293b">Matching</text>
+
+  <!-- UC09 -->
+  <ellipse cx="645" cy="390" rx="105" ry="26" fill="#ffffff" stroke="#991b1b" stroke-width="1.6"/>
+  <text x="645" y="386" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7f1d1d">UC09: Post Vendor</text>
+  <text x="645" y="401" text-anchor="middle" font-size="11.5" fill="#1e293b">Bill</text>
+
+  <!-- Actor associations -->
+  <line x1="100" y1="84" x2="232" y2="84" stroke="#475569" stroke-width="1.5"/>
+  <polyline points="100,84 150,84 150,146 232,146" fill="none" stroke="#475569" stroke-width="1.5"/>
+
+  <line x1="100" y1="206" x2="232" y2="206" stroke="#475569" stroke-width="1.5"/>
+  <polyline points="100,206 150,206 150,264 232,264" fill="none" stroke="#475569" stroke-width="1.5"/>
+
+  <line x1="100" y1="305" x2="232" y2="324" stroke="#475569" stroke-width="1.5"/>
+
+  <line x1="100" y1="390" x2="232" y2="390" stroke="#475569" stroke-width="1.5"/>
+  <polyline points="120,390 120,428 645,428 645,416" fill="none" stroke="#475569" stroke-width="1.3"/>
+
+  <!-- <<include>> relationships -->
+  <line x1="448" y1="84" x2="538" y2="84" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+  <text x="493" y="76" text-anchor="middle" font-size="10.5" fill="#475569">&lt;&lt;include&gt;&gt;</text>
+
+  <line x1="448" y1="264" x2="538" y2="264" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+  <text x="493" y="256" text-anchor="middle" font-size="10.5" fill="#475569">&lt;&lt;include&gt;&gt;</text>
+
+  <line x1="448" y1="390" x2="538" y2="390" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+  <text x="493" y="382" text-anchor="middle" font-size="10.5" fill="#475569">&lt;&lt;include&gt;&gt;</text>
+</svg>
