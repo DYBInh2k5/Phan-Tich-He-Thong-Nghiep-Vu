@@ -1,5 +1,5 @@
 # KỊCH BẢN THUYẾT TRÌNH & HƯỚNG DẪN DEMO ODOO TRỰC TIẾP (SONG NGỮ ANH - VIỆT)
-## BSA FINAL CAPSTONE DEFENSE SCRIPT — GROUP 6 (11 SLIDES CÂN BẰNG 50/50)
+## BSA FINAL CAPSTONE DEFENSE SCRIPT — GROUP 6 (12 SLIDES CÂN BẰNG 50/50)
 
 * **Doanh nghiệp:** Công ty TNHH Phân phối OfficePro (`OfficePro Distribution Co., Ltd.`) — Kịch bản B (B2B Wholesale & Distribution)
 * **Giảng viên hướng dẫn:** ThS. Nguyễn Thị Thanh Thanh | Khoa Công nghệ Thông tin — Đại học Hoa Sen
@@ -12,8 +12,8 @@
 
 | Diễn giả (Speaker) | Luồng Nghiệp vụ Phụ trách | Slide Trình bày | Phần Demo Odoo Trực tiếp (Live Demo) |
 | :--- | :--- | :---: | :--- |
-| **Thành viên 1: Võ Duy Bình**<br>*(MSSV: 22301500 — Team Leader / Lead BA)* | **Luồng 1 (`BP1` ➔ `UC-01`):**<br>Bán hàng B2B, Bảng giá hợp đồng & Cảnh báo nợ | **Slide 1, 2, 3, 4, 5**<br>+ Chốt ROI (**Slide 11**) | **Luồng 1 (~2 phút):**<br>1. Mở `Inventory → Products` (10 SKUs `ST-001..010`).<br>2. Mở **`S00001`** (*Tập đoàn ABC*, giá hợp đồng `65.000 ₫`).<br>3. Mở **`S00003`** (*Cty Hoàng Gia*, cảnh báo *Credit Limit Warning*). |
-| **Thành viên 2: Phạm Nguyễn Gia Thuận**<br>*(MSSV: 22204631 — QA & Configurator)* | **Luồng 2 (`BP2` ➔ `UC-02`), Gaps & UAT:**<br>Tự động Bù kho, Xuất kho, Hóa đơn 3 bên & Fit-Gap | **Slide 6, 7, 8, 9, 10**<br>+ Điều phối Q&A (**Slide 11**) | **Luồng 2 (~2 phút tại Slide 8):**<br>1. Mở **`P00001`** (Tự động đặt mua 230 ream từ `RR/ST-001/01`).<br>2. Từ `S00001` bấm Smart Button **`1 Delivery`** ➔ **`WH/OUT/00002`** (*Done*).<br>3. Từ `S00001` bấm Smart Button **`1 Invoices`** ➔ **`INV/2026/00001`** (*In Payment* VCB). |
+| **Thành viên 1: Võ Duy Bình**<br>*(MSSV: 22301500 — Team Leader / Lead BA)* | **Luồng 1 (`BP1` ➔ `UC-01`):**<br>Sơ đồ Use Case tổng thể, Bán hàng B2B, Bảng giá hợp đồng & Cảnh báo nợ | **Slide 1, 2, 3, 4, 5, 6**<br>+ Chốt ROI (**Slide 12**) | **Luồng 1 (~2 phút tại Slide 6):**<br>1. Mở `Inventory → Products` (10 SKUs `ST-001..010`).<br>2. Mở **`S00001`** (*Tập đoàn ABC*, giá hợp đồng `65.000 ₫`).<br>3. Mở **`S00003`** (*Cty Hoàng Gia*, cảnh báo *Credit Limit Warning*). |
+| **Thành viên 2: Phạm Nguyễn Gia Thuận**<br>*(MSSV: 22204631 — QA & Configurator)* | **Luồng 2 (`BP2` ➔ `UC-02`), Gaps & UAT:**<br>Tự động Bù kho, Xuất kho, Hóa đơn 3 bên & Fit-Gap | **Slide 7, 8, 9, 10, 11**<br>+ Điều phối Q&A (**Slide 12**) | **Luồng 2 (~2 phút tại Slide 9):**<br>1. Mở **`P00001`** (Tự động đặt mua 230 ream từ `RR/ST-001/01`).<br>2. Từ `S00001` bấm Smart Button **`1 Delivery`** ➔ **`WH/OUT/00002`** (*Done*).<br>3. Từ `S00001` bấm Smart Button **`1 Invoices`** ➔ **`INV/2026/00001`** (*In Payment* VCB). |
 
 ### 🔧 CHUẨN BỊ 4 TAB TRÌNH DUYỆT CHROME TRƯỚC KHI LÊN BỤC
 * **Tab 1 (Slide):** [Presentation_Slides.html](file:///d:/HSU/2631Semester%201(2026-2027)/BA/Project/Final%20Project/Presentation_Slides.html) hoặc link GitHub Pages *(Bấm **`F`** toàn màn hình, **`L`** đổi EN/VI)*.
@@ -23,7 +23,7 @@
 
 ---
 
-## PHẦN A: KỊCH BẢN NÓI CHI TIẾT TỪNG SLIDE (11 SLIDES — ĐỒNG BỘ 1:1)
+## PHẦN A: KỊCH BẢN NÓI CHI TIẾT TỪNG SLIDE (12 SLIDES — ĐỒNG BỘ 1:1)
 
 ---
 
@@ -63,7 +63,18 @@
 
 ---
 
-# SLIDE 3: LUỒNG 1 — TO-BE SWIMLANE 1 (`BP1: ORDER FULFILLMENT`)
+# SLIDE 3: SƠ ĐỒ USE CASE TỔNG THỂ (SYSTEM BOUNDARY & ACTORS)
+**Người nói:** Võ Duy Bình (Speaker 1) | **Thời lượng:** ~30 giây
+
+* **🇬🇧 English Script:**
+  > "Slide 3 presents our **Enterprise Use Case Diagram**, defining the system boundary across four Odoo modules—Sales, Inventory, Purchase, and Invoicing—and mapping all external actors covering `FR-01` through `FR-08`. From this overall architecture, our defense deep-dives into the two core TO-BE flows: **BP1 (`UC-01`)** and **BP2 (`UC-02`)**."
+
+* **🇻🇳 Lời nói Tiếng Việt:**
+  > "Slide 3 là **Sơ đồ Use Case tổng thể** của hệ thống ERP OfficePro, thể hiện rõ biên hệ thống gồm 4 phân hệ (**Sales, Inventory, Purchase, Invoicing**) và toàn bộ tác nhân tương tác bao phủ `FR-01` đến `FR-08`. Từ bức tranh tổng thể này, hôm nay nhóm đi sâu trình bày 2 luồng TO-BE cốt lõi là **`BP1` (`UC-01`)** và **`BP2` (`UC-02`)**."
+
+---
+
+# SLIDE 4: LUỒNG 1 — TO-BE SWIMLANE 1 (`BP1: ORDER FULFILLMENT`)
 **Người nói:** Võ Duy Bình (Speaker 1) | **Thời lượng:** ~50 giây
 
 * **🇬🇧 English Script:**
@@ -76,7 +87,7 @@
 
 ---
 
-# SLIDE 4: LUỒNG 1 — ĐẶC TẢ `UC-01` & TÌNH HUỐNG TEST (`1A` & `1B`)
+# SLIDE 5: LUỒNG 1 — ĐẶC TẢ `UC-01` & TÌNH HUỐNG TEST (`1A` & `1B`)
 **Người nói:** Võ Duy Bình (Speaker 1) | **Thời lượng:** ~65 giây
 
 * **🇬🇧 English Script:**
@@ -91,7 +102,7 @@
 
 ---
 
-# SLIDE 5: LUỒNG 1 — MINH CHỨNG CHẠY THỰC TẾ `UC-01` TRÊN ODOO
+# SLIDE 6: LUỒNG 1 — MINH CHỨNG CHẠY THỰC TẾ `UC-01` TRÊN ODOO
 **Người nói:** Võ Duy Bình (Speaker 1) | **Thời lượng:** ~55 giây
 
 * **🇬🇧 English Script:**
@@ -136,7 +147,7 @@
 
 ---
 
-# SLIDE 6: LUỒNG 2 — TO-BE SWIMLANE 2 (`BP2: AUTOMATED REPLENISHMENT`)
+# SLIDE 7: LUỒNG 2 — TO-BE SWIMLANE 2 (`BP2: AUTOMATED REPLENISHMENT`)
 **Người nói:** Phạm Nguyễn Gia Thuận (Speaker 2) | **Thời lượng:** ~50 giây
 
 * **🇬🇧 English Script:**
@@ -149,7 +160,7 @@
 
 ---
 
-# SLIDE 7: LUỒNG 2 — ĐẶC TẢ `UC-02` & TÌNH HUỐNG TEST (`2A`)
+# SLIDE 8: LUỒNG 2 — ĐẶC TẢ `UC-02` & TÌNH HUỐNG TEST (`2A`)
 **Người nói:** Phạm Nguyễn Gia Thuận (Speaker 2) | **Thời lượng:** ~60 giây
 
 * **🇬🇧 English Script:**
@@ -168,7 +179,7 @@
 
 ---
 
-# SLIDE 8: LUỒNG 2 — MINH CHỨNG CHẠY THỰC TẾ `UC-02` & SỔ TỒN KHO ODOO
+# SLIDE 9: LUỒNG 2 — MINH CHỨNG CHẠY THỰC TẾ `UC-02` & SỔ TỒN KHO ODOO
 **Người nói:** Phạm Nguyễn Gia Thuận (Speaker 2) | **Thời lượng:** ~45 giây
 
 * **🇬🇧 English Script:**
@@ -190,7 +201,7 @@
 
 ---
 
-# SLIDE 9: BẢNG PHÂN TÍCH 5 GAPS, MINH CHỨNG & GIẢI PHÁP
+# SLIDE 10: BẢNG PHÂN TÍCH 5 GAPS, MINH CHỨNG & GIẢI PHÁP
 **Người nói:** Phạm Nguyễn Gia Thuận (Speaker 2) | **Thời lượng:** ~90 giây
 
 * **🇬🇧 English Script:**
@@ -209,7 +220,7 @@
 
 ---
 
-# SLIDE 10: KẾT QUẢ KIỂM THỬ UAT (`8/8 PASS`)
+# SLIDE 11: KẾT QUẢ KIỂM THỬ UAT (`8/8 PASS`)
 **Người nói:** Phạm Nguyễn Gia Thuận (Speaker 2) | **Thời lượng:** ~40 giây
 
 * **🇬🇧 English Script:**
@@ -220,7 +231,7 @@
 
 ---
 
-# SLIDE 11: TỔNG KẾT ROI & CHUYỂN SANG DEMO ODOO TRỰC TIẾP
+# SLIDE 12: TỔNG KẾT ROI & CHUYỂN SANG DEMO ODOO TRỰC TIẾP
 **Người nói:** Võ Duy Bình & Phạm Nguyễn Gia Thuận (Co-Speakers) | **Thời lượng:** ~45 giây
 
 * **🇬🇧 English Script:**
