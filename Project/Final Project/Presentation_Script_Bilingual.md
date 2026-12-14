@@ -12,8 +12,8 @@
 
 | Diễn giả (Speaker) | Luồng Nghiệp vụ Phụ trách | Slide Trình bày | Phần Demo Odoo Trực tiếp (Live Demo) |
 | :--- | :--- | :---: | :--- |
-| **Thành viên 1: Võ Duy Bình**<br>*(MSSV: 22301500 — Team Leader / Lead BA)* | **Luồng 1 (`BP1` ➔ `UC-01`):**<br>Sơ đồ Use Case tổng thể, Bán hàng B2B, Bảng giá hợp đồng & Cảnh báo nợ | **Slide 1, 2, 3, 4, 5, 6, 7**<br>+ Chốt ROI (**Slide 14**) | **Luồng 1 (~2 phút tại Slide 7):**<br>1. Mở `Inventory → Products` (10 SKUs `ST-001..010`).<br>2. Mở **`S00001`** (*Tập đoàn ABC*, giá hợp đồng `65.000 ₫`).<br>3. Mở **`S00003`** (*Cty Hoàng Gia*, cảnh báo *Credit Limit Warning*). |
-| **Thành viên 2: Phạm Nguyễn Gia Thuận**<br>*(MSSV: 22204631 — QA & Configurator)* | **Luồng 2 (`BP2` ➔ `UC-02`), Gaps BP1/BP2 & UAT:**<br>Tự động Bù kho, Xuất kho, Hóa đơn 3 bên & Fit-Gap | **Slide 8, 9, 10, 11, 12, 13**<br>+ Điều phối Q&A (**Slide 14**) | **Luồng 2 (~2 phút tại Slide 10):**<br>1. Mở **`P00001`** (Tự động đặt mua 230 ream từ `RR/ST-001/01`).<br>2. Từ `S00001` bấm Smart Button **`1 Delivery`** ➔ **`WH/OUT/00002`** (*Done*).<br>3. Từ `S00001` bấm Smart Button **`1 Invoices`** ➔ **`INV/2026/00001`** (*In Payment* VCB). |
+| **Thành viên 1: Võ Duy Bình**<br>*(MSSV: 22301500 — Team Leader / Lead BA)* | **Luồng 1 (`BP1` ➔ `UC-01` + Gap BP1):**<br>Sơ đồ Use Case tổng thể, Bán hàng B2B, Bảng giá hợp đồng, Cảnh báo nợ & Gap BP1 | **Slide 1, 2, 3, 4, 5, 6, 7, 8**<br>+ Chốt ROI (**Slide 14**) | **Luồng 1 (~2 phút tại Slide 7):**<br>1. Mở `Inventory → Products` (10 SKUs `ST-001..010`).<br>2. Mở **`S00001`** (*Tập đoàn ABC*, giá hợp đồng `65.000 ₫`).<br>3. Mở **`S00003`** (*Cty Hoàng Gia*, cảnh báo *Credit Limit Warning*). |
+| **Thành viên 2: Phạm Nguyễn Gia Thuận**<br>*(MSSV: 22204631 — QA & Configurator)* | **Luồng 2 (`BP2` ➔ `UC-02` + Gap BP2) & UAT:**<br>Tự động Bù kho, Xuất kho, Hóa đơn 3 bên, Gap BP2 & UAT 8/8 | **Slide 9, 10, 11, 12, 13**<br>+ Điều phối Q&A (**Slide 14**) | **Luồng 2 (~2 phút tại Slide 11):**<br>1. Mở **`P00001`** (Tự động đặt mua 230 ream từ `RR/ST-001/01`).<br>2. Từ `S00001` bấm Smart Button **`1 Delivery`** ➔ **`WH/OUT/00002`** (*Done*).<br>3. Từ `S00001` bấm Smart Button **`1 Invoices`** ➔ **`INV/2026/00001`** (*In Payment* VCB). |
 
 ### 🔧 CHUẨN BỊ 4 TAB TRÌNH DUYỆT CHROME TRƯỚC KHI LÊN BỤC
 * **Tab 1 (Slide):** [Presentation_Slides.html](file:///d:/HSU/2631Semester%201(2026-2027)/BA/Project/Final%20Project/Presentation_Slides.html) hoặc link GitHub Pages *(Bấm **`F`** toàn màn hình, **`L`** đổi EN/VI)*.
@@ -165,70 +165,72 @@
 > - **Xem Pricelist (`GAP-01`):** Trên thanh menu ngang của Sales bấm **`Products → Pricelists`** → click vào **`Bảng giá Hợp đồng 2026`** → chỉ vào bảng **`Price Rules`** có dòng `ST-001` đặt **Fixed Price = `65,000.00`**.
 > - **Xem 10 SKUs:** Trên thanh menu ngang của Sales bấm **`Products → Products`** → click vào thanh **`Search...`** → gõ **`ST-`** → nhấn **`Enter`** (hiện đủ 10 sản phẩm `ST-001` đến `ST-010`).
 >
-> **D. Chuyển tiếp:** Quay lại **Tab 1 (Slide 8)** & nhường mic: *"Tiếp theo xin mời bạn Thuận trình bày Luồng 2 và phần xuất kho/hóa đơn 3 bên."*
+> **D. Chuyển tiếp sang Slide 8 (Gap BP1):** Quay lại **Tab 1 (Slide 8)** để Bình chốt luôn 5 Gaps của Luồng 1.
 
 ---
 
-# SLIDE 8: LUỒNG 2 — TO-BE SWIMLANE 2 (`BP2: AUTOMATED REPLENISHMENT`)
+# SLIDE 8: LUỒNG 1 — BẢNG PHÂN TÍCH 5 GAPS BP1 (`GAP-01` → `GAP-05`)
+**Người nói:** Võ Duy Bình (Speaker 1) | **Thời lượng:** ~65 giây
+
+* **🇬🇧 English Script:**
+  > "Wrapping up Flow 1, Slide 8 summarizes our **BP1 ERP Gap Analysis** backed by the live Odoo records we just demonstrated:  
+  > - **GAP-01 & GAP-04 (Configuration Gaps):** Solved natively by enabling *Advanced Pricelists* (`S00001`) and setting *Invoicing Policy = Delivered Quantities* (`WH/OUT/00002` → `INV/2026/00001`).  
+  > - **GAP-02 (Process / UX Gap):** Solved via Sales SOP requiring mandatory ATP forecast inspection.  
+  > - **GAP-03 (Process & Role/Permission Gap on `S00003`):** Standard Odoo shows a **Soft Warning** while leaving Confirm clickable. Instead of risky Python customization, we implemented **Two-Tier Role Authorization** (Sales Reps only draft; only Sales Director/Chief Accountant can confirm flagged orders).  
+  > - **GAP-05 (Integration Gap — `NFR-03`):** Circular 78 Tax Authority XML signing requires a Phase 3 RESTful API connector to VNPT or Viettel S-Invoice.  
+  > Now I will hand over to Thuan for Flow 2."
+
+* **🇻🇳 Lời nói Tiếng Việt:**
+  > "Khép lại Luồng 1, Slide 8 trình bày **Bảng Phân tích 5 Gaps của BP1** gắn trực tiếp với các màn hình Odoo em vừa chạy:  
+  > - **GAP-01 & GAP-04 (Configuration Gap):** Giải quyết bằng *Advanced Pricelists* (`S00001`) và *Delivered Quantities* (`INV/2026/00001`).  
+  > - **GAP-02 (Process / UX Gap):** Chuẩn hóa SOP bắt buộc nhân viên bấm xem dự báo ATP.  
+  > - **GAP-03 (Process & Role/Permission Gap trên `S00003`):** Giải quyết bằng **Phân quyền 2 cấp** (NV chỉ tạo báo giá nháp, Giám đốc/Kế toán trưởng duyệt đơn vượt nợ)—không cần viết code.  
+  > - **GAP-05 (Integration Gap — `NFR-03`):** Hóa đơn điện tử Thông tư 78 cần tích hợp API với VNPT/Viettel S-Invoice ở Giai đoạn 3.  
+  > Tiếp theo xin mời bạn Thuận trình bày trọn vẹn Luồng 2!"
+
+---
+
+# SLIDE 9: LUỒNG 2 — TO-BE SWIMLANE 2 (`BP2: AUTOMATED REPLENISHMENT`)
 **Người nói:** Phạm Nguyễn Gia Thuận (Speaker 2) | **Thời lượng:** ~50 giây
 
 * **🇬🇧 English Script:**
-  > "Thank you, Binh. Moving to **Flow 2**, Slide 8 illustrates our second **TO-BE Swimlane (BP2): Automated Inventory Replenishment & Inbound Procurement** across 4 lanes: Warehouse, Central ERP, Purchasing & Accounting, and External Supplier.  
+  > "Thank you, Binh. Moving to **Flow 2**, Slide 9 illustrates our second **TO-BE Swimlane (BP2): Automated Inventory Replenishment & Inbound Procurement** across 4 lanes: Warehouse, Central ERP, Purchasing & Accounting, and External Supplier.  
   > Whenever stock drops below the 100-ream safety minimum, Odoo's Reordering Rule (`RR/ST-001/01`) automatically generates Purchase Order `P00001`, tracks barcode inbound receipt `WH/IN/00001`, and completes 3-way matching on Vendor Bill `BILL/2026/11/0001`."
 
 * **🇻🇳 Lời nói Tiếng Việt:**
-  > "Cảm ơn Bình. Chuyển sang **Luồng 2**, Slide 8 là sơ đồ **TO-BE Swimlane thứ hai (`BP2`): Tự động Bù tồn kho & Thu mua nhập kho 3 bên** qua 4 làn.  
+  > "Cảm ơn Bình. Chuyển sang **Luồng 2**, Slide 9 là sơ đồ **TO-BE Swimlane thứ hai (`BP2`): Tự động Bù tồn kho & Thu mua nhập kho 3 bên** qua 4 làn.  
   > Khi tồn kho chạm ngưỡng dưới 100 ream, quy tắc `RR/ST-001/01` tự động sinh đơn mua `P00001`, theo dõi nhập kho barcode `WH/IN/00001` và đối soát 3 bên hóa đơn nhà cung cấp `BILL/2026/11/0001`."
 
 ---
 
-# SLIDE 9: LUỒNG 2 — ĐẶC TẢ `UC-02` & SƠ ĐỒ USE CASE BP2
+# SLIDE 10: LUỒNG 2 — ĐẶC TẢ `UC-02` & SƠ ĐỒ USE CASE BP2
 **Người nói:** Phạm Nguyễn Gia Thuận (Speaker 2) | **Thời lượng:** ~60 giây
 
 * **🇬🇧 English Script:**
-  > "Slide 9 combines our Cockburn specification for **UC-02** with the dedicated **BP2 Use Case Diagram** on the right—mapping Warehouse Keeper, Procurement Officer, External Supplier, and Accountant across `UC01` to `UC09` and three `<<include>>` relationships. Under **Test Scenario 2A**, running `RR/ST-001/01` (Min 100 / Max 300) auto-creates Purchase Order `P00001` for 230 reams (13,156,000 VND) to *Ben Cat Paper Supplier*."
+  > "Slide 10 combines our Cockburn specification for **UC-02** with the dedicated **BP2 Use Case Diagram** on the right—mapping Warehouse Keeper, Procurement Officer, External Supplier, and Accountant across `UC01` to `UC09` and three `<<include>>` relationships. Under **Test Scenario 2A**, running `RR/ST-001/01` (Min 100 / Max 300) auto-creates Purchase Order `P00001` for 230 reams (13,156,000 VND) to *Ben Cat Paper Supplier*."
 
 * **🇻🇳 Lời nói Tiếng Việt:**
-  > "Slide 9 kết hợp đặc tả **`UC-02`** chuẩn Cockburn bên trái và **Sơ đồ Use Case BP2** bên phải gồm 4 tác nhân (*Warehouse Keeper, Procurement Officer, External Supplier, Accountant*), 9 use cases (`UC01–UC09`) và 3 quan hệ `<<include>>`. Với **Tình huống 2A**, khi chạy `RR/ST-001/01` (Min 100 / Max 300), Odoo tự động sinh đơn mua `P00001` đặt 230 ream (13.156.000 ₫) từ *NCC Giấy Bến Cát*."
+  > "Slide 10 kết hợp đặc tả **`UC-02`** chuẩn Cockburn bên trái và **Sơ đồ Use Case BP2** bên phải gồm 4 tác nhân (*Warehouse Keeper, Procurement Officer, External Supplier, Accountant*), 9 use cases (`UC01–UC09`) và 3 quan hệ `<<include>>`. Với **Tình huống 2A**, khi chạy `RR/ST-001/01` (Min 100 / Max 300), Odoo tự động sinh đơn mua `P00001` đặt 230 ream (13.156.000 ₫) từ *NCC Giấy Bến Cát*."
 
 ---
 
-# SLIDE 10: LUỒNG 2 — MINH CHỨNG CHẠY THỰC TẾ `UC-02` & SỔ TỒN KHO ODOO
+# SLIDE 11: LUỒNG 2 — MINH CHỨNG CHẠY THỰC TẾ `UC-02` & SỔ TỒN KHO ODOO
 **Người nói:** Phạm Nguyễn Gia Thuận (Speaker 2) | **Thời lượng:** ~45 giây
 
 * **🇬🇧 English Script:**
-  > "Slide 10 presents our live Odoo proof for UC-02: on the left is auto-generated Purchase Order `P00001` for 230 reams (13,156,000 VND); on the right is our live 10-SKU Inventory ledger showing real-time On-Hand balances (with `ST-001` restored to 278 reams after inbound receipt)."
+  > "Slide 11 presents our live Odoo proof for UC-02: on the left is auto-generated Purchase Order `P00001` for 230 reams (13,156,000 VND); on the right is our live 10-SKU Inventory ledger showing real-time On-Hand balances (with `ST-001` restored to 278 reams after inbound receipt)."
 
 * **🇻🇳 Lời nói Tiếng Việt:**
-  > "Slide 10 là ảnh thực tế trên Odoo cho `UC-02`: bên trái là đơn mua `P00001` tự động sinh 230 ream (13.156.000 ₫), và bên phải là sổ tồn kho thực tế của 10 mã SKUs (`ST-001` đã được bù lên 278 ream sau nhập kho). Em xin mở Odoo thao tác trực tiếp phần Kho, Hóa đơn 3 bên và Đơn mua tự động cho Cô xem!"
+  > "Slide 11 là ảnh thực tế trên Odoo cho `UC-02`: bên trái là đơn mua `P00001` tự động sinh 230 ream (13.156.000 ₫), và bên phải là sổ tồn kho thực tế của 10 mã SKUs (`ST-001` đã được bù lên 278 ream sau nhập kho). Em xin mở Odoo thao tác trực tiếp phần Kho, Hóa đơn 3 bên và Đơn mua tự động cho Cô xem!"
 
-> **🖥️ THAO TÁC DEMO ODOO LIVE NGAY TẠI SLIDE 10 (PHẠM NGUYỄN GIA THUẬN — ~2 PHÚT):**
+> **🖥️ THAO TÁC DEMO ODOO LIVE NGAY TẠI SLIDE 11 (PHẠM NGUYỄN GIA THUẬN — ~2 PHÚT):**
 > 1. **Chuyển sang Tab 2 (`S00001`) → Bấm Smart Button `1 Delivery`:** Mở **`WH/OUT/00002`**.  
 >    *Nói:* *"Từ đơn `S00001`, kho tự nhận phiếu xuất `WH/OUT/00002`, xuất đủ 50/50 ream từ `WH/Stock` (`Aisle-02/Bin-04`) trạng thái **Done**, trừ tồn kho On-hand tức thời."*
 > 2. **Bấm quay lại `S00001` → Bấm Smart Button `1 Invoices`:** Mở **`INV/2026/00001`**.  
 >    *Nói:* *"Kế toán không cần nhập lại; hóa đơn `INV/2026/00001` tự động đối chiếu 3 bên theo lượng thực giao và đã khớp thanh toán Vietcombank (**In Payment**)."*
 > 3. **Chuyển sang Tab 4 (`Purchase`) → Mở đơn `P00001` & ghé qua `Inventory → Products` (`ST-001`):**  
 >    *Nói:* *"Và đây là đơn mua **`P00001`** do Reordering Rule `RR/ST-001/01` tự động sinh đặt 230 ream (13.156.000 ₫) từ NCC Giấy Bến Cát, đã nhập kho `WH/IN/00001` giúp `ST-001` lên lại 278 ream."*
-> 4. **Quay lại Tab 1 (Slide 11):** Tiếp tục trình bày 2 Bảng Phân tích Gap (BP1 & BP2) và kết quả UAT 8/8.
-
----
-
-# SLIDE 11: BẢNG PHÂN TÍCH 5 GAPS — BP1 (ORDER-TO-CASH & CREDIT)
-**Người nói:** Phạm Nguyễn Gia Thuận (Speaker 2) | **Thời lượng:** ~70 giây
-
-* **🇬🇧 English Script:**
-  > "Slide 11 summarizes our **BP1 ERP Gap Analysis** linked directly to live Odoo screenshot evidence:  
-  > - **GAP-01 & GAP-04 (Configuration Gaps):** Solved natively by enabling *Advanced Pricelists* (`S00001`) and setting *Invoicing Policy = Delivered Quantities* (`WH/OUT/00002` → `INV/2026/00001`).  
-  > - **GAP-02 (Process / UX Gap):** Solved via Sales SOP requiring mandatory ATP forecast inspection.  
-  > - **GAP-03 (Process & Role/Permission Gap on `S00003`):** Standard Odoo shows a **Soft Warning** while leaving Confirm clickable. Instead of risky Python customization, we implemented **Two-Tier Role Authorization** (Sales Reps only draft; only Sales Director/Chief Accountant can confirm flagged orders).  
-  > - **GAP-05 (Integration Gap — `NFR-03`):** Circular 78 Tax Authority XML signing requires a Phase 3 RESTful API connector to VNPT or Viettel S-Invoice."
-
-* **🇻🇳 Lời nói Tiếng Việt:**
-  > "Slide 11 trình bày **Bảng Phân tích 5 Gaps của BP1** kèm minh chứng hình ảnh cụ thể:  
-  > - **GAP-01 & GAP-04 (Configuration Gap):** Giải quyết bằng *Advanced Pricelists* (`S00001`) và *Delivered Quantities* (`INV/2026/00001`).  
-  > - **GAP-02 (Process / UX Gap):** Chuẩn hóa SOP bắt buộc nhân viên bấm xem dự báo ATP.  
-  > - **GAP-03 (Process & Role/Permission Gap trên `S00003`):** Giải quyết bằng **Phân quyền 2 cấp** (NV chỉ tạo báo giá nháp, Giám đốc/Kế toán trưởng duyệt đơn vượt nợ)—không cần viết code.  
-  > - **GAP-05 (Integration Gap — `NFR-03`):** Hóa đơn điện tử Thông tư 78 cần tích hợp API với VNPT/Viettel S-Invoice ở Giai đoạn 3."
+> 4. **Quay lại Tab 1 (Slide 12):** Tiếp tục trình bày Bảng Phân tích Gap BP2 và kết quả UAT 8/8.
 
 ---
 

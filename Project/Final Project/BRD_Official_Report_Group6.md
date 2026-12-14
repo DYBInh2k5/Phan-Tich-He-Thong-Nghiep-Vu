@@ -1434,8 +1434,8 @@ Both active group members (**Vo Duy Binh - Student ID: 22301500** and **Pham Ngu
 
 | Presenter | Assigned Role & Domain | Assigned Slides (14 Total) | Live Odoo Demo Walkthrough Scope |
 | :--- | :--- | :---: | :--- |
-| **Vo Duy Binh** *(22301500)* | **Speaker 1 — Flow 1 Owner (`BP1` ➔ `UC-01`)**<br/>*(Lead BA & Sales/Purchase Admin: Sales, Pricelists, Credit Hold)* | **7 Slides:**<br/>`1, 2, 3, 4, 5, 6, 7` + Co-Lead `14` (ROI) | Presents **Use Case Diagram (`Fig 5.1`)**, **BP1 Swimlane (`Fig 3.3`)**, **UC-01** (`Scenario 1A & 1B`), and live demos **`S00001`**, **`S00003`**, **Pricelist**, & **User Roles**. |
-| **Pham Nguyen Gia Thuan** *(22204631)* | **Speaker 2 — Flow 2 Owner (`BP2` ➔ `UC-02`), Gaps & UAT**<br/>*(Inventory/Invoicing Admin: Procurement, Warehouse, AR & Fit-Gap)* | **6 Slides:**<br/>`8, 9, 10, 11, 12, 13` + Co-Lead `14` (Q&A) | Presents **BP2 Swimlane (`Fig 3.4`)**, **UC-02 + BP2 Use Case Diagram**, **BP1 & BP2 Gap Tables & UAT**, and live demos **`P00001`**, **`WH/OUT/00002`**, and **`INV/2026/00001`**. |
+| **Vo Duy Binh** *(22301500)* | **Speaker 1 — Flow 1 Owner (`BP1` ➔ `UC-01` + BP1 Gaps)**<br/>*(Lead BA & Sales/Purchase Admin: Sales, Pricelists, Credit Hold)* | **8 Slides:**<br/>`1, 2, 3, 4, 5, 6, 7, 8` + Co-Lead `14` (ROI) | Presents **Use Case Diagram (`Fig 5.1`)**, **BP1 Swimlane (`Fig 3.3`)**, **UC-01**, **BP1 Gap Table**, and live demos **`S00001`**, **`S00003`**, **Pricelist**, & **User Roles**. |
+| **Pham Nguyen Gia Thuan** *(22204631)* | **Speaker 2 — Flow 2 Owner (`BP2` ➔ `UC-02` + BP2 Gaps) & UAT**<br/>*(Inventory/Invoicing Admin: Procurement, Warehouse, AR & Fit-Gap)* | **5 Slides:**<br/>`9, 10, 11, 12, 13` + Co-Lead `14` (Q&A) | Presents **BP2 Swimlane (`Fig 3.4`)**, **UC-02 + BP2 Use Case Diagram**, **BP2 Gap Table & UAT**, and live demos **`P00001`**, **`WH/OUT/00002`**, and **`INV/2026/00001`**. |
 
 ---
 
