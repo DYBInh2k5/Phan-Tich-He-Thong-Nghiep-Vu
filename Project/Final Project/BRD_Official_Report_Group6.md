@@ -1430,12 +1430,12 @@ Both active group members (**Vo Duy Binh - Student ID: 22301500** and **Pham Ngu
 | **Vo Duy Binh** | **22301500** | **Team Leader / Lead BA & Systems Analyst:**<br/>• Scope & Governance, 5-Whys Root Cause Analysis.<br/>• AS-IS & TO-BE Sales/Procurement BPMN Modeling.<br/>• Use Cases UC-SALES-01 to 04 & UC-PURCH-01, 02.<br/>• Odoo Sales & Purchase Setup, TC-01, 03, 05, 07.<br/>• Master BRD Authoring & Defense Lead. | **50%** | **100% (Outstanding - All Milestones Delivered)** | *Vo Duy Binh* |
 | **Pham Nguyen Gia Thuan** | **22204631** | **QA Specialist & Solution Configurator:**<br/>• Master Data 10 SKUs & Multi-Facility Logistics.<br/>• AS-IS & TO-BE Warehouse/Invoicing BPMN Modeling.<br/>• Use Cases UC-INV-01 to 04 & UC-ACC-01 to 04.<br/>• Odoo Inventory & Invoicing Setup, TC-02, 04, 06, 08.<br/>• Traceability RTM, Fit-Gap Analysis & QA Review. | **50%** | **100% (Outstanding - All Milestones Delivered)** | *Pham Nguyen Gia Thuan* |
 
-**Table B.2:** Final Capstone Defense Presentation Assignment (50/50 Balance — 11 Focused Slides & Live Odoo Demo)
+**Table B.2:** Final Capstone Defense Presentation Assignment (50/50 Balance — 14 Focused Slides & Live Odoo Demo)
 
-| Presenter | Assigned Role & Domain | Assigned Slides (11 Total) | Live Odoo Demo Walkthrough Scope |
+| Presenter | Assigned Role & Domain | Assigned Slides (14 Total) | Live Odoo Demo Walkthrough Scope |
 | :--- | :--- | :---: | :--- |
-| **Vo Duy Binh** *(22301500)* | **Speaker 1 — Flow 1 Owner (`BP1` ➔ `UC-01`)**<br/>*(Sales, Credit Hold & Order-to-Cash)* | **5 Slides:**<br/>`1, 2, 3, 4, 5` + Co-Lead `11` (ROI) | Presents **BP1 Swimlane (`Fig 3.3`)**, **UC-01** (`Scenario 1A & 1B`), and live demos **`S00001`** & **`S00003`**. |
-| **Pham Nguyen Gia Thuan** *(22204631)* | **Speaker 2 — Flow 2 Owner (`BP2` ➔ `UC-02`), Gaps & UAT**<br/>*(Procurement, Inventory, AR & Fit-Gap)* | **5 Slides:**<br/>`6, 7, 8, 9, 10` + Co-Lead `11` (Q&A) | Presents **BP2 Swimlane (`Fig 3.4`)**, **UC-02** (`Scenario 2A`), **Gap Table & UAT**, and live demos **`P00001`**, **`WH/OUT/00002`**, and **`INV/2026/00001`**. |
+| **Vo Duy Binh** *(22301500)* | **Speaker 1 — Flow 1 Owner (`BP1` ➔ `UC-01`)**<br/>*(Lead BA & Sales/Purchase Admin: Sales, Pricelists, Credit Hold)* | **7 Slides:**<br/>`1, 2, 3, 4, 5, 6, 7` + Co-Lead `14` (ROI) | Presents **Use Case Diagram (`Fig 5.1`)**, **BP1 Swimlane (`Fig 3.3`)**, **UC-01** (`Scenario 1A & 1B`), and live demos **`S00001`**, **`S00003`**, **Pricelist**, & **User Roles**. |
+| **Pham Nguyen Gia Thuan** *(22204631)* | **Speaker 2 — Flow 2 Owner (`BP2` ➔ `UC-02`), Gaps & UAT**<br/>*(Inventory/Invoicing Admin: Procurement, Warehouse, AR & Fit-Gap)* | **6 Slides:**<br/>`8, 9, 10, 11, 12, 13` + Co-Lead `14` (Q&A) | Presents **BP2 Swimlane (`Fig 3.4`)**, **UC-02 + BP2 Use Case Diagram**, **BP1 & BP2 Gap Tables & UAT**, and live demos **`P00001`**, **`WH/OUT/00002`**, and **`INV/2026/00001`**. |
 
 ---
 

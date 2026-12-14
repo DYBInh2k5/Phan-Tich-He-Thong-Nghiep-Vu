@@ -124,16 +124,24 @@
 
 > **🖥️ HƯỚNG DẪN CHI TIẾT TỪNG CÚ CLICK CHUỘT TRÊN ODOO (VÕ DUY BÌNH — ~1.5–2 PHÚT TẠI SLIDE 7):**
 >
+> **0. Vai trò (Role) & Phân quyền của Võ Duy Bình trên Odoo (khớp `Table 6.1.1` trong BRD):**
+> - **Tài khoản & Badge:** `Võ Duy Bình` (`binh.vd22301500@sinhvien.hoasen.edu.vn`) | Badge ID: **`041223015001`**
+> - **Chức danh:** *Administrator / Lead BA & Sales Lead*
+> - **Nhóm quyền Odoo:** **`Sales: Administrator`** | **`Purchase: Administrator`** | **`Settings: System Admin`**
+> - **Phạm vi được phép thao tác:** Cấu hình Bảng giá (`Bảng giá Hợp đồng 2026`) & Quy tắc bù kho (`RR/ST-001/01`), xác nhận `S00001` & `P00001`, kiểm tra & duyệt ngoại lệ vượt nợ `S00003`.
+> - **Nguyên tắc tách quyền (Segregation of Duties):** Không tự bấm *Validate* phiếu xuất kho `WH/OUT/00002` và không tự hạch toán hóa đơn `INV/2026/00001` (phần này do **Phạm Nguyễn Gia Thuận** — *Inventory Admin & Invoicing/Accountant* — demo ở Slide 10).
+>
 > **A. Demo chuẩn trên chứng từ có sẵn (`S00001` & `S00003`):**
-> 1. **Chuyển sang Tab 2 (`S00001` — Tình huống 1A):** Chỉ chuột lần lượt theo đúng 5 vị trí trên màn hình:
+> 1. **Chuyển sang Tab 2 (`S00001` — Tình huống 1A):** Chỉ chuột lần lượt theo đúng 6 vị trí trên màn hình:
 >    - **Góc trên trái form — ô `Customer`:** Chỉ vào dòng **`Tập đoàn ABC`**.
 >    - **Góc trên phải form — 2 ô `Pricelist` & `Payment Terms`:** Chỉ vào **`Bảng giá Hợp đồng 2026 - Tập đoàn ABC (VND)`** và **`30 Days`**.
 >    - **Ở giữa màn hình — tab `Order Lines`:** Chỉ vào dòng **`[ST-001] A4 Copy Paper Double A 70gsm`** → cột **`Quantity`** (`50.00`) → cột **`Unit Price`** (**`65,000.00`** — nhấn mạnh giá bán lẻ là `75,000 ₫`) → cột **`Taxes`** (`10%`) → góc dưới phải **`Total: 3,575,000 ₫`**.
 >    - **Ngay bên cạnh số `50.00` ở cột `Quantity`:** **Click chuột trái vào icon biểu đồ cột nhỏ (Forecast / ATP)** để bật pop-up tồn kho khả dụng (`FR-02` & `GAP-02` — nhấn mạnh SOP bắt buộc bấm kiểm tra ATP trước khi chốt đơn).
+>    - **Cột phải màn hình (Chatter / Lịch sử hệ thống):** Chỉ vào dòng log tự động **`Quotation -> Sales Order`** ghi nhận ngày giờ và người thực hiện *Võ Duy Bình* để chứng minh dấu vết kiểm toán (*Audit Trail*).
 >    - **Góc trên phải màn hình (Smart Buttons):** Chỉ vào 2 nút **`Delivery`** (`WH/OUT/00002`) và **`Invoices`** (`INV/2026/00001`).
->    - *Nói:* *"Dạ thưa cô, khi chọn Tập đoàn ABC, Odoo tự khóa giá hợp đồng **65.000 ₫/ream** thay vì 75.000 ₫ (`FR-01`), kiểm tra tồn kho ATP trực tiếp tại icon biểu đồ (`FR-02`), và sau khi bấm Confirm sẽ tự sinh phiếu xuất kho & hóa đơn 3 bên."*
+>    - *Nói:* *"Dạ thưa cô, khi chọn Tập đoàn ABC, Odoo tự khóa giá hợp đồng **65.000 ₫/ream** thay vì 75.000 ₫ (`FR-01`), kiểm tra tồn kho ATP trực tiếp tại icon biểu đồ (`FR-02`), lưu dấu vết Chatter tự động, và sau khi bấm Confirm sẽ tự sinh phiếu xuất kho & hóa đơn 3 bên."*
 > 2. **Chuyển sang Tab 3 (`S00003` — Tình huống 1B / `GAP-03`):**
->    - **Ngay phía trên form đơn hàng:** Chỉ chuột vào khung/chú thích cảnh báo **`Credit Limit Warning`** / **`CẢNH BÁO TÍN DỤNG UC-ACC-02`** (Khách *Cty TNHH Giấy & Bao Bì Hoàng Gia* đang nợ vượt 50 triệu VNĐ, tổng đơn `8,250,000 ₫`).
+>    - **Ngay phía trên / ghi chú đơn hàng:** Chỉ chuột vào cảnh báo **`Credit Limit Warning`** / **`CẢNH BÁO TÍN DỤNG UC-ACC-02`** (Khách *Cty TNHH Giấy & Bao Bì Hoàng Gia* đang nợ vượt 50 triệu VNĐ, tổng đơn `8,250,000 ₫`).
 >    - **Góc trên phải:** Chỉ vào thanh trạng thái đang dừng ở chữ **`Quotation`** (chưa chuyển sang `Sales Order`).
 >    - **Góc trên trái:** Chỉ vào nút **`Confirm`**.
 >    - *Nói:* *"Ở Tình huống 1B, Odoo lập tức bật cảnh báo vượt nợ. Tuy nhiên theo `GAP-03`, bản chuẩn chỉ cảnh báo mềm nên nút Confirm vẫn bấm được với quyền Admin. Nhóm xử lý bằng **Phân quyền 2 cấp**: Sales Rep chỉ tạo Draft `Quotation`, chỉ Sales Director / Kế toán trưởng mới có quyền bấm Confirm — không cần viết code."*
@@ -151,9 +159,11 @@
 >    - Nếu cô chỉ xem tới báo giá: bấm icon mũi tên hoàn tác **`↶` (Discard)** ngay cạnh nút `New` để hủy bản nháp, không tạo rác dữ liệu.
 >    - Nếu cô bảo xác nhận luôn: bấm nút tím **`Confirm`** (góc trên trái) → chỉ vào Smart Button **`Delivery`** vừa tự sinh ở góc trên phải.
 >
-> **C. Dự phòng nếu Cô hỏi xem Cấu hình Pricelist hoặc 10 Master SKUs:**
-> - **Xem Pricelist (`GAP-01`):** Trên thanh menu ngang trên cùng bấm **`Products → Pricelists`** → click vào **`Bảng giá Hợp đồng 2026`** → chỉ vào bảng **`Price Rules`** có dòng `ST-001` đặt **Fixed Price = `65,000.00`**.
-> - **Xem 10 SKUs:** Trên thanh menu ngang trên cùng bấm **`Products → Products`** → click vào thanh **`Search...`** → gõ **`ST-`** → nhấn **`Enter`** (hiện đủ 10 sản phẩm `ST-001` đến `ST-010`).
+> **C. Thao tác dự phòng nếu Cô hỏi kiểm chứng Phân quyền, Hạn mức nợ, Pricelist hoặc 10 SKUs:**
+> - **Xem cài đặt Hạn mức nợ 50 triệu (`S00003`):** Trên đơn `S00003`, bấm thẳng vào tên xanh **`Cty TNHH Giấy & Bao Bì Hoàng Gia`** ở ô `Customer` → bấm tab **`Accounting`** → chỉ vào mục **`Credit Limits` / `Sales Credit Limit = 50,000,000 ₫`**.
+> - **Xem Phân quyền 2 cấp (`Table 6.1.1` & `GAP-03`):** Bấm **icon 9 ô vuông** góc trên trái → chọn **`Settings`** → menu trên cùng bấm **`Users & Companies → Users`** → mở dòng **`Võ Duy Bình`** để chỉ rõ quyền `Sales: Administrator`, `Purchase: Administrator`, `Administration: Settings` (và giải thích tài khoản *Sales Rep* chỉ gắn `User: Own Documents Only`).
+> - **Xem Pricelist (`GAP-01`):** Trên thanh menu ngang của Sales bấm **`Products → Pricelists`** → click vào **`Bảng giá Hợp đồng 2026`** → chỉ vào bảng **`Price Rules`** có dòng `ST-001` đặt **Fixed Price = `65,000.00`**.
+> - **Xem 10 SKUs:** Trên thanh menu ngang của Sales bấm **`Products → Products`** → click vào thanh **`Search...`** → gõ **`ST-`** → nhấn **`Enter`** (hiện đủ 10 sản phẩm `ST-001` đến `ST-010`).
 >
 > **D. Chuyển tiếp:** Quay lại **Tab 1 (Slide 8)** & nhường mic: *"Tiếp theo xin mời bạn Thuận trình bày Luồng 2 và phần xuất kho/hóa đơn 3 bên."*
 
