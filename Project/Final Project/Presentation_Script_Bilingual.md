@@ -122,30 +122,38 @@
 * **🇻🇳 Lời nói Tiếng Việt:**
   > "Slide 7 là 2 bằng chứng tiếp theo của `UC-01`: bên trái là hóa đơn `INV/2026/00001` đối soát 3 bên đã khớp Vietcombank (*In Payment*); bên phải là báo giá `S00003` bật cảnh báo vượt nợ—bằng chứng sống cho `GAP-03`. Ngay bây giờ em xin chuyển sang màn hình Odoo thực tế để thao tác Luồng 1!"
 
-> **🖥️ HƯỚNG DẪN CHI TIẾT THAO TÁC DEMO ODOO LIVE NGAY TẠI SLIDE 7 (VÕ DUY BÌNH — ~1.5–2 PHÚT):**
+> **🖥️ HƯỚNG DẪN CHI TIẾT TỪNG CÚ CLICK CHUỘT TRÊN ODOO (VÕ DUY BÌNH — ~1.5–2 PHÚT TẠI SLIDE 7):**
 >
 > **A. Demo chuẩn trên chứng từ có sẵn (`S00001` & `S00003`):**
-> 1. **Chuyển sang Tab 2 (`S00001` — Tình huống 1A):** Chỉ chuột lần lượt 5 điểm trên màn hình:
->    - Ô **Customer:** `Tập đoàn ABC` → **Pricelist:** `Bảng giá Hợp đồng 2026` → **Payment Terms:** `30 Days`.
->    - Bảng **Order Lines** → dòng `[ST-001] A4 Copy Paper Double A 70gsm` → **Quantity:** `50.00` → **Unit Price:** `65,000.00` (giá lẻ là 75.000 ₫, tổng `3,575,000 ₫` đã gồm 10% VAT).
->    - **Click vào icon biểu đồ nhỏ (Forecast / ATP)** ngay bên cạnh số `50.00` để bật pop-up tồn kho khả dụng (`FR-02` & `GAP-02` — nhấn mạnh SOP bắt buộc bấm xem ATP).
->    - Chỉ lên 2 nút Smart Buttons góc trên phải: **`1 Delivery`** (`WH/OUT/00002`) & **`1 Invoices`** (`INV/2026/00001`) để giới thiệu phần bạn Thuận sẽ demo tiếp ở Slide 8.
->    - *Nói:* *"Dạ thưa cô, khi chọn Tập đoàn ABC, Odoo tự khóa giá hợp đồng **65.000 ₫/ream** thay vì 75.000 ₫ (`FR-01`), hiển thị tồn kho ATP trực tiếp (`FR-02`), và sau khi xác nhận `S00001` sẽ tự sinh phiếu xuất kho & hóa đơn 3 bên."*
+> 1. **Chuyển sang Tab 2 (`S00001` — Tình huống 1A):** Chỉ chuột lần lượt theo đúng 5 vị trí trên màn hình:
+>    - **Góc trên trái form — ô `Customer`:** Chỉ vào dòng **`Tập đoàn ABC`**.
+>    - **Góc trên phải form — 2 ô `Pricelist` & `Payment Terms`:** Chỉ vào **`Bảng giá Hợp đồng 2026 - Tập đoàn ABC (VND)`** và **`30 Days`**.
+>    - **Ở giữa màn hình — tab `Order Lines`:** Chỉ vào dòng **`[ST-001] A4 Copy Paper Double A 70gsm`** → cột **`Quantity`** (`50.00`) → cột **`Unit Price`** (**`65,000.00`** — nhấn mạnh giá bán lẻ là `75,000 ₫`) → cột **`Taxes`** (`10%`) → góc dưới phải **`Total: 3,575,000 ₫`**.
+>    - **Ngay bên cạnh số `50.00` ở cột `Quantity`:** **Click chuột trái vào icon biểu đồ cột nhỏ (Forecast / ATP)** để bật pop-up tồn kho khả dụng (`FR-02` & `GAP-02` — nhấn mạnh SOP bắt buộc bấm kiểm tra ATP trước khi chốt đơn).
+>    - **Góc trên phải màn hình (Smart Buttons):** Chỉ vào 2 nút **`Delivery`** (`WH/OUT/00002`) và **`Invoices`** (`INV/2026/00001`).
+>    - *Nói:* *"Dạ thưa cô, khi chọn Tập đoàn ABC, Odoo tự khóa giá hợp đồng **65.000 ₫/ream** thay vì 75.000 ₫ (`FR-01`), kiểm tra tồn kho ATP trực tiếp tại icon biểu đồ (`FR-02`), và sau khi bấm Confirm sẽ tự sinh phiếu xuất kho & hóa đơn 3 bên."*
 > 2. **Chuyển sang Tab 3 (`S00003` — Tình huống 1B / `GAP-03`):**
->    - Chỉ chuột vào dải ruy-băng cảnh báo màu cam/đỏ **Credit Limit Warning** ở đầu đơn (khách *Cty TNHH Giấy & Bao Bì Hoàng Gia* nợ vượt 50 triệu VNĐ, tổng đơn `8,250,000 ₫`).
->    - Chỉ vào trạng thái **Quotation** (góc trên phải) và nút **Confirm** (góc trên trái).
->    - *Nói:* *"Ở Tình huống 1B, Odoo lập tức bật cảnh báo vượt nợ. Tuy nhiên theo `GAP-03`, bản chuẩn chỉ cảnh báo mềm nên nút Confirm vẫn bấm được với quyền Admin. Nhóm xử lý bằng **Phân quyền 2 cấp**: Sales Rep chỉ tạo Draft `Quotation`, chỉ Sales Director / Kế toán trưởng mới có quyền duyệt — không cần viết code."*
+>    - **Ngay phía trên form đơn hàng:** Chỉ chuột vào khung/chú thích cảnh báo **`Credit Limit Warning`** / **`CẢNH BÁO TÍN DỤNG UC-ACC-02`** (Khách *Cty TNHH Giấy & Bao Bì Hoàng Gia* đang nợ vượt 50 triệu VNĐ, tổng đơn `8,250,000 ₫`).
+>    - **Góc trên phải:** Chỉ vào thanh trạng thái đang dừng ở chữ **`Quotation`** (chưa chuyển sang `Sales Order`).
+>    - **Góc trên trái:** Chỉ vào nút **`Confirm`**.
+>    - *Nói:* *"Ở Tình huống 1B, Odoo lập tức bật cảnh báo vượt nợ. Tuy nhiên theo `GAP-03`, bản chuẩn chỉ cảnh báo mềm nên nút Confirm vẫn bấm được với quyền Admin. Nhóm xử lý bằng **Phân quyền 2 cấp**: Sales Rep chỉ tạo Draft `Quotation`, chỉ Sales Director / Kế toán trưởng mới có quyền bấm Confirm — không cần viết code."*
 >
-> **B. Thao tác tạo thử đơn mới từ đầu (nếu Cô yêu cầu làm trực tiếp tại chỗ):**
-> 1. Trên `S00001`, bấm chữ **`Quotations`** (góc trên trái) → bấm nút tím **`New`**.
-> 2. Click ô **`Customer`** → gõ **`Tập đoàn ABC`** → chọn (kiểm tra **Pricelist** tự nhảy `Bảng giá Hợp đồng 2026`, **Payment Terms** tự nhảy `30 Days`).
-> 3. Bấm **`Add a product`** → chọn **`[ST-001] A4 Copy Paper Double A 70gsm`** → nhập **`Quantity = 10`** → nhấn `Tab` (cột **Unit Price** tự nhảy **`65,000.00`**).
-> 4. Bấm **icon biểu đồ nhỏ** bên cạnh số `10` để cho cô xem pop-up **ATP Forecast**.
-> 5. Bấm **`Discard`** (nếu chỉ xem báo giá nháp) hoặc bấm **`Confirm`** → chỉ vào nút **`1 Delivery`** vừa tự sinh (nếu cô bảo xác nhận).
+> **B. Thao tác tạo thử đơn mới từ đầu tại chỗ (nếu Cô yêu cầu "làm thử 1 đơn mới"):**
+> 1. Trên màn hình `S00001`, nhìn góc trên trái thanh breadcrumb → bấm chữ **`Quotations`** (hoặc thanh menu trên cùng bấm **`Orders → Quotations`**).
+> 2. Bấm nút màu tím **`New`** (góc trên bên trái).
+> 3. Click chuột vào ô trống bên phải chữ **`Customer`** → gõ **`Tập đoàn ABC`** → bấm chọn dòng **`Tập đoàn ABC`** hiện ra.
+>    - *Chỉ cho cô thấy ngay:* Ô **`Pricelist`** tự nhảy sang `Bảng giá Hợp đồng 2026...`, ô **`Payment Terms`** tự nhảy **`30 Days`**.
+> 4. Di chuyển xuống bảng **`Order Lines`** → bấm vào dòng chữ xanh **`Add a product`** → gõ **`ST-001`** → bấm chọn **`[ST-001] A4 Copy Paper Double A 70gsm`**.
+> 5. Bấm sang ô **`Quantity`** → gõ **`10`** → nhấn phím **`Tab`** (hoặc click chuột ra ngoài).
+>    - *Chỉ cho cô thấy:* Cột **`Unit Price`** tự động điền **`65,000.00`** và góc dưới phải tự cộng **`Total: 715,000 ₫`**.
+> 6. Click chuột vào **icon biểu đồ cột nhỏ** ngay bên cạnh số `10` → cho cô xem pop-up **ATP Forecast** (`On Hand` / `Forecasted`).
+> 7. **Kết thúc đơn test:**
+>    - Nếu cô chỉ xem tới báo giá: bấm icon mũi tên hoàn tác **`↶` (Discard)** ngay cạnh nút `New` để hủy bản nháp, không tạo rác dữ liệu.
+>    - Nếu cô bảo xác nhận luôn: bấm nút tím **`Confirm`** (góc trên trái) → chỉ vào Smart Button **`Delivery`** vừa tự sinh ở góc trên phải.
 >
 > **C. Dự phòng nếu Cô hỏi xem Cấu hình Pricelist hoặc 10 Master SKUs:**
-> - **Xem Pricelist (`GAP-01`):** Menu **`Products → Pricelists`** → mở `Bảng giá Hợp đồng 2026` → chỉ dòng rule `ST-001` có **Fixed Price = `65,000.00`**.
-> - **Xem 10 SKUs:** Menu **`Products → Products`** → gõ `ST-` vào ô Search → Enter (hiện đủ `ST-001` đến `ST-010`).
+> - **Xem Pricelist (`GAP-01`):** Trên thanh menu ngang trên cùng bấm **`Products → Pricelists`** → click vào **`Bảng giá Hợp đồng 2026`** → chỉ vào bảng **`Price Rules`** có dòng `ST-001` đặt **Fixed Price = `65,000.00`**.
+> - **Xem 10 SKUs:** Trên thanh menu ngang trên cùng bấm **`Products → Products`** → click vào thanh **`Search...`** → gõ **`ST-`** → nhấn **`Enter`** (hiện đủ 10 sản phẩm `ST-001` đến `ST-010`).
 >
 > **D. Chuyển tiếp:** Quay lại **Tab 1 (Slide 8)** & nhường mic: *"Tiếp theo xin mời bạn Thuận trình bày Luồng 2 và phần xuất kho/hóa đơn 3 bên."*
 
